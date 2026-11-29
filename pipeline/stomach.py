@@ -298,6 +298,9 @@ def main():
             return
         lay['tubes'].append(dict(key=key, layer=layer, group=group, col=col, r=r_, pts=F.tf(P).round(2).tolist()))
         lay['anchors'][key] = F.tf(P[len(P) // 2]).round(2).tolist()
+        if layer in ('art', 'vag'):
+            for q_ in (P[0], P[-1]):
+                lay['spheres'].append(dict(key=key, p=F.tf(q_).round(2).tolist(), r=round(r_ * 1.02, 2), col=col, layer=layer, group=group))
         if mk is not None:
             q = P[int((len(P) - 1) * mk)]
             lm(key, q, [0, -1, 0], show)
@@ -374,12 +377,23 @@ def main():
         ART_PTS[key] = out
         tube(key, out, col, r_, 'art', 'art', mk, 'blood')
     # ১) aorta-র শুধু coeliac-এর আশপাশের অংশ (শুরু বোঝাতে)
-    am = nb['aorta']; keep = (np.abs(am.vertices[:, 2] - c0[2]) < 30)[am.faces].all(1)
-    aseg = trimesh.Trimesh(am.vertices, am.faces[keep], process=False); aseg.remove_unreferenced_vertices()
-    ee = pack(F, 'aortaSeg', 'artery', aseg.vertices, aseg.faces, key='aorta'); ee['layer'] = 'art'; lay['meshes'].append(ee)
+    # aorta: coeliac-এর আশপাশের অংশ মসৃণ নল হিসেবে (কাটা মেশের এবড়োখেবড়ো কিনারা নয়)
+    zs_ = np.arange(c0[2] - 35, c0[2] + 36, 5.0)
+    acl, arr = [], []
+    for z in zs_:
+        sl = ao[np.abs(ao[:, 2] - z) < 2.5]
+        if len(sl) > 6:
+            c_ = sl.mean(0); acl.append(c_); arr.append(np.median(np.linalg.norm(sl[:, :2] - c_[:2], axis=1)))
+    acl = np.array(acl)
+    # সোজা-মসৃণ: z-এর ওপর x, y-কে দ্বিঘাত বহুপদীতে মেলানো (slice-এর গড়ের ঝাঁকুনি বাদ)
+    zz = acl[:, 2]; acl = np.stack([np.polyval(np.polyfit(zz, acl[:, 0], 2), zz), np.polyval(np.polyfit(zz, acl[:, 1], 2), zz), zz], 1)
+    lay['tubes'].append(dict(key='aorta', layer='art', group='art', col='#c62828', r=round(float(np.median(arr)), 1), pts=F.tf(acl[::-1]).round(2).tolist()))
+    for q_ in (acl[0], acl[-1]):
+        lay['spheres'].append(dict(key='aorta', p=F.tf(q_).round(2).tolist(), r=round(float(np.median(arr)), 1), col='#c62828', layer='art', group='art'))
+    aopt = acl[np.argmin(np.abs(acl[:, 2] - c0[2]))]                 # coeliac-এর লেভেলে aorta-র কেন্দ্র: trunk এখান থেকে
     lm('aortaO', aopt + (aopt - c0) * 0 + np.array([0, -3, 22]), [0, -1, 0], 'blood')
     # ১) aorta → coeliac trunk
-    art('aCT', np.vstack([aopt + (c0 - aopt) * .2, CT]), AC['CT'], 3.2, .5, 2)
+    art('aCT', np.vstack([aopt, CT]), AC['CT'], 3.0, .5, 2)
     # ২) splenic artery (মাপা): coeliac থেকে বাঁয়ে spleen-এর hilum পর্যন্ত
     art('aSPL', np.vstack([tri, SPL]), AC['SPL'], 2.6, .45, 4)
     # ৩) common hepatic (মাপা): coeliac থেকে ডানে
@@ -392,7 +406,8 @@ def main():
     # ৫) gastro-duodenal (স্কিম্যাটিক): common hepatic-এর শেষ থেকে duodenum-এর প্রথম অংশের পেছন দিয়ে নিচে
     duo = nb['duo'].vertices
     d1 = duo[np.argmin(np.linalg.norm(duo - (pylorus + [-18, 8, -2]), axis=1))]
-    gda_end = d1 + np.array([0, -2, -16])
+    gp_ = GCp[-1]                                                   # greater curvature-এর pylorus প্রান্ত
+    gda_end = v[gp_] + vn[gp_] * (OFF + 2) + np.array([-10, 3, -8])   # duodenum-এর প্রথম অংশের নিচের কিনারা, pylorus-এর ঠিক নিচে-ডানে
     GDA = spl(np.vstack([cha_end, cha_end + [-4, 4, -8], d1 + [0, 10, -4], gda_end]), 30, 0)
     art('aGDA', GDA, AC['GDA'], 1.9, .5, 0)
     art('aSPD', spl(np.vstack([gda_end, gda_end + [-6, 6, -14], gda_end + [-10, 8, -30]]), 20, 0), AC['SPD'], 1.2, .7, 0)
@@ -414,7 +429,7 @@ def main():
     lm('anaL', A_L, [0, -1, 0], 'blood')
     # ৮) right gastro-epiploic: gastro-duodenal-এর শেষ থেকে greater curvature বরাবর বাঁয়ে (greater omentum-এ)
     gside = GCp[s[GCp] >= s_gmid][::-1]
-    RGE = np.vstack([gda_end, gda_end + [6, -6, -4], offline(gside[2:-2], OFF + 1), A_G])
+    RGE = np.vstack([gda_end, offline(gside[7:-2], OFF + 1), A_G])
     art('aRGE', RGE, AC['RGE'], 1.6, .45, 12)
     # ৯) left gastro-epiploic: splenic artery-র শেষ দিক থেকে gastro-splenic ligament দিয়ে greater curvature বরাবর ডানে
     lside = GCp[(s[GCp] < s_gmid) & (s[GCp] > s[fund_i] + .06)]
@@ -492,6 +507,7 @@ def main():
     if 'aPG' in ART_PTS:
         chk['PG_from_SPL'] = near(ART_PTS['aPG'][0], 'aSPL')
     print('artery check (mm):', {k: round(x, 1) for k, x in chk.items()})
+    np.save('/tmp/artpts.npy', {k: v_ for k, v_ in ART_PTS.items()}, allow_pickle=True)
     twigs(path, lambda i: AC['LG'] if s[i] < s_inc else AC['RG'], 'L')
     twigs(GCp[s[GCp] > s[fund_i] + .06], lambda i: AC['LGE'] if s[i] < s_gmid else AC['RGE'], 'G')
     # ---------------- vagus (স্কিম্যাটিক): anterior trunk সামনে, posterior পেছনে
