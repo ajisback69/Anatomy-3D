@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spleen 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>Spleen <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span></h1>
+  <p class="lead">End, surface, border, angle; impression ও hilum, rib-এর সম্পর্ক, aorta থেকে splenic artery ও segment, ligament; স্ক্যান থেকে মাপা।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="true">Parts</button>
+     <button class="btn" data-mode="feat" aria-pressed="false">Visceral surface</button>
+     <button class="btn" data-mode="ribs" aria-pressed="false">Rib ও surface</button>
+     <button class="btn" data-mode="blood" aria-pressed="false">Blood supply</button>
+     <button class="btn" data-mode="lig" aria-pressed="false">Ligament</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="llat">বাঁ পাশ</button>
+     <button class="btn" data-view="med">ভেতর থেকে</button>
+     <button class="btn" data-view="sup">উপরে</button>
+     <button class="btn" data-view="inf">নিচে</button>
+     <button class="btn" data-view="vis">Visceral দিক</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="art"><i class="dot" style="background:#e0443e"></i>Aorta থেকে artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#5a189a"></i>Splenic vein</label>
+     <label class="tog"><input type="checkbox" data-layer="border"><i class="dot" style="background:#ffb703"></i>Border</label>
+     <label class="tog"><input type="checkbox" data-layer="lig"><i class="dot" style="background:#cdb4db"></i>Ligament</label>
+     <label class="tog"><input type="checkbox" data-layer="lymph"><i class="dot" style="background:#70e000"></i>Lymph node</label>
+     <label class="tog"><input type="checkbox" data-layer="ribs"><i class="dot" style="background:#e8dfc9"></i>Left 8–12 rib, T10</label>
+     <label class="tog"><input type="checkbox" data-layer="lung"><i class="dot" style="background:#f4acb7"></i>Left lung</label>
+     <label class="tog"><input type="checkbox" data-layer="gi"><i class="dot" style="background:#e8a87c"></i>Stomach, colon</label>
+     <label class="tog"><input type="checkbox" data-layer="retro"><i class="dot" style="background:#b0413e"></i>Kidney, suprarenal, pancreas</label>
+     <label class="tog"><input type="checkbox" data-layer="dia"><i class="dot" style="background:#8e2a23"></i>Diaphragm</label>
+     <label class="tog"><input type="checkbox" data-layer="liver"><i class="dot" style="background:#9c4a3a"></i>Liver</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-sum">এক নজরে</a><a href="#s-viva">Applied ও viva</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-sum"><div class="wrap two">
+ <div>
+  <h2>এক নজরে (Harris-এর বিজোড় সংখ্যা)</h2>
+  <table class="cmp"><thead><tr><th>সংখ্যা</th><th>অর্থ</th></tr></thead><tbody>
+   <tr><td>1</td><td>পুরুত্ব ১ ইঞ্চি</td></tr><tr><td>3</td><td>প্রস্থ ৩ ইঞ্চি</td></tr><tr><td>5</td><td>দৈর্ঘ্য ৫ ইঞ্চি</td></tr>
+   <tr><td>7</td><td>ওজন ৭ আউন্স</td></tr><tr><td>9–11</td><td>left ৯–১১ rib</td></tr><tr><td>10 (একমাত্র জোড়)</td><td>অক্ষ ১০ম rib বরাবর</td></tr>
+  </tbody></table><p class="ref">Datta I, পৃ. 228</p>
+ </div>
+ <div>
+  <h2>গঠন</h2>
+  <ul>
+   <li><b>White pulp:</b> central arteriole ঘিরে lymphocyte (T কেন্দ্রে PALS, B মাঝে, antigen-presenting cell কিনারায়)।</li>
+   <li><b>Red pulp:</b> ~৭৫%; venous sinusoid (stave cell) আর Billroth's cord (macrophage পুরোনো RBC সরায়)।</li>
+   <li>শরীরের ~১/৩ platelet আর অনেক neutrophil জমা থাকে। (পৃ. 228, 230–231)</li>
+  </ul>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap two">
+ <div>
+  <h2>Applied</h2>
+  <ul>
+   <li>Splenomegaly: anterior basal angle costal margin-এর নিচে লাগে; spleen umbilicus-এর দিকে বাড়ে, notch আঙুলে লাগে। (পৃ. 229)</li>
+   <li>Segmental artery end artery: বন্ধ হলে infarction। (পৃ. 231)</li>
+   <li>আংশিক কেটে বাদ দিলে আবার তৈরি হয়। (পৃ. 228)</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Viva</h2>
+ <details><summary>Spleen-এর visceral surface-এর impression?</summary><p>Gastric, renal, colic, (কখনো) pancreatic; gastric-এর নিচে hilum।</p></details>
+ <details><summary>Clinical angle কোনটা?</summary><p>Anterior basal angle: ৯ম intercostal space, mid-axillary line।</p></details>
+ <details><summary>Spleen-এর pedicle?</summary><p>Gastro-splenic আর lieno-renal ligament।</p></details>
+ <details><summary>Sustentaculum lienis?</summary><p>Phrenico-colic ligament: নিচ থেকে spleen ধরে রাখে।</p></details>
+ <details><summary>Splenic artery আঁকাবাঁকা কেন?</summary><p>রক্তপ্রবাহ নিয়ন্ত্রণ, spleen-এর নড়াচড়া, stomach ফোলা সত্ত্বেও প্রবাহ চালু।</p></details>
+ </div>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, The Alimentary System: Spleen, পৃ. 227–233। নিজের ভাষায় লেখা।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। Spleen, splenic artery ও vein, coeliac trunk, rib আর চারপাশের organ স্ক্যানের; impression, border, rib-এর সম্পর্ক মাপা। Segmental ভাগ, short gastric, left gastro-epiploic, ligament আর lymph node স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>
