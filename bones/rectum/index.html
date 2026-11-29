@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rectum ও anal canal 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>Rectum ও anal canal <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span></h1>
+  <p class="lead">অংশ ও বাঁক, Houston's valve, pectinate line, sphincter, সম্পর্ক, peritoneum, aorta থেকে সব artery, vein ও piles, lymph, nerve, development; স্ক্যান থেকে মাপা।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="true">Parts</button>
+     <button class="btn" data-mode="curves" aria-pressed="false">Curves</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">Relations (সামনে)</button>
+     <button class="btn" data-mode="relP" aria-pressed="false">Relations (পেছনে)</button>
+     <button class="btn" data-mode="peri" aria-pressed="false">Peritoneum ও support</button>
+     <button class="btn" data-mode="blood" aria-pressed="false">Artery</button>
+     <button class="btn" data-mode="vein" aria-pressed="false">Vein ও piles</button>
+     <button class="btn" data-mode="lymph" aria-pressed="false">Lymph</button>
+     <button class="btn" data-mode="nerve" aria-pressed="false">Nerve</button>
+     <button class="btn" data-mode="dev" aria-pressed="false">Development</button>
+     <button class="btn" data-mode="inside" aria-pressed="false">Interior</button>
+     <button class="btn" data-mode="sph" aria-pressed="false">Sphincters</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="rlat">ডান পাশ</button>
+     <button class="btn" data-view="llat">বাঁ পাশ</button>
+     <button class="btn" data-view="inf">নিচ থেকে</button>
+     <button class="btn" data-view="sup">উপরে</button>
+     <button class="btn" data-view="aobl">সামনে-ডানে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="art"><i class="dot" style="background:#e0443e"></i>Aorta থেকে সব artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#4361ee"></i>Venous plexus, superior rectal vein</label>
+     <label class="tog"><input type="checkbox" data-layer="lymph"><i class="dot" style="background:#70e000"></i>Lymph node</label>
+     <label class="tog"><input type="checkbox" data-layer="inside"><i class="dot" style="background:#ff006e"></i>Valve, column, pectinate, Hilton's line</label>
+     <label class="tog"><input type="checkbox" data-layer="sph"><i class="dot" style="background:#f77f00"></i>Sphincter, puborectalis</label>
+     <label class="tog"><input type="checkbox" data-layer="lev"><i class="dot" style="background:#bc4749"></i>Levator ani</label>
+     <label class="tog"><input type="checkbox" data-layer="pmus"><i class="dot" style="background:#8e2a23"></i>Piriformis, coccygeus</label>
+     <label class="tog"><input type="checkbox" data-layer="fascia"><i class="dot" style="background:#cdb4db"></i>Waldeyer's fascia, lateral ligament</label>
+     <label class="tog"><input type="checkbox" data-layer="uro"><i class="dot" style="background:#ffd6a5"></i>Bladder, prostate, seminal vesicle, urethra, ureter</label>
+     <label class="tog"><input type="checkbox" data-layer="gi"><i class="dot" style="background:#e2a98f"></i>Sigmoid colon, ileum</label>
+     <label class="tog"><input type="checkbox" data-layer="pelvis"><i class="dot" style="background:#e8dfc9"></i>Sacrum, L5</label>
+     <label class="tog"><input type="checkbox" data-layer="hip"><i class="dot" style="background:#e8dfc9"></i>Hip bone</label>
+     <label class="tog"><input type="checkbox" data-layer="vess"><i class="dot" style="background:#7209b7"></i>Iliac vessels (মেশ)</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-sum">এক নজরে</a><a href="#s-viva">Applied ও viva</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-sum"><div class="wrap two">
+ <div>
+  <h2>এক নজরে</h2>
+  <table class="cmp"><thead><tr><th></th><th>Pectinate-এর উপরে</th><th>Pectinate-এর নিচে</th></tr></thead><tbody>
+   <tr><td>Development</td><td>Endodermal cloaca</td><td>Ectodermal proctodeum</td></tr>
+   <tr><td>Artery</td><td>Superior rectal</td><td>Inferior rectal</td></tr>
+   <tr><td>Vein</td><td>Superior rectal → portal</td><td>Inferior rectal → systemic</td></tr>
+   <tr><td>Lymph</td><td>Internal iliac</td><td>Superficial inguinal</td></tr>
+   <tr><td>Nerve</td><td>Autonomic (ব্যথা টের পায় না)</td><td>Somatic (inferior rectal nerve)</td></tr>
+   <tr><td>Piles</td><td>Internal</td><td>External</td></tr>
+  </tbody></table><p class="ref">Datta I, পৃ. 200</p>
+ </div>
+ <div>
+  <h2>মাপ</h2>
+  <ul>
+   <li><b>Rectum:</b> ১২ সেমি; উপরে ৪ সেমি চওড়া, নিচে ampulla। (পৃ. 193)</li>
+   <li><b>Anal canal:</b> ৩.৮ সেমি: upper ১৫ মিমি, intermediate ১৫ মিমি, lower ৮ মিমি। (পৃ. 199)</li>
+   <li><b>Pouch:</b> recto-vesical তলা anus থেকে ৭.৫ সেমি; recto-uterine ৫.৫ সেমি। (পৃ. 194)</li>
+   <li><b>Houston's valve:</b> ১ম ১২–১৪ সেমি উপরে; ২য় ও ৪র্থ ৩য়-এর ২.৫ সেমি উপরে-নিচে। (পৃ. 196)</li>
+  </ul>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap two">
+ <div>
+  <h2>Applied</h2>
+  <ul>
+   <li>Internal piles: portal obstruction-এ ৩, ৭, ১১ টায়; injection pectinate-এর উপরে দেওয়া হয় কারণ সেখানে ব্যথা নেই। (পৃ. 197, 200)</li>
+   <li>Anal fissure, sentinel pile; anal fistula সাধারণত intersphincteric anal gland থেকে। (পৃ. 200–201)</li>
+   <li>Ano-rectal ring কাটলে incontinence। (পৃ. 202)</li>
+   <li>Rectal examination: male-এ prostate, seminal vesicle, bladder; female-এ uterus, vagina। (পৃ. 202)</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Viva</h2>
+ <details><summary>Rectum কোথায় শুরু ও শেষ?</summary><p>S3-এর সামনে sigmoid থেকে; coccyx-এর tip-এর ২–৩ সেমি সামনে-নিচে ano-rectal junction-এ anal canal।</p></details>
+ <details><summary>সবচেয়ে বড় Houston's valve?</summary><p>তৃতীয়টা: সামনে-ডান দেয়াল, ampulla-র ঠিক উপরে।</p></details>
+ <details><summary>Rectum-এর পাঁচটা artery?</summary><p>Superior rectal (IMA), দুই middle rectal (internal iliac), দুই inferior rectal (internal pudendal)।</p></details>
+ <details><summary>Pectinate line কেন গুরুত্বপূর্ণ?</summary><p>Development, artery, vein, lymph আর nerve উপর-নিচে আলাদা: watershed।</p></details>
+ <details><summary>External sphincter-এর তিন অংশ?</summary><p>Subcutaneous, superficial, deep।</p></details>
+ </div>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, The Alimentary System: Rectum, Anal canal, পৃ. 193–202। নিজের ভাষায় লেখা।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। Rectum (anal canal সহ), external sphincter, puborectalis, levator ani আর চারপাশের organ স্ক্যানের। Houston's valve, anal column/valve, pectinate ও Hilton's line, internal sphincter, venous plexus, rectal artery-র পথ, fascia আর lymph node স্ক্যানে নেই: স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>
