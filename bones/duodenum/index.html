@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duodenum 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>Duodenum <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span></h1>
+  <p class="lead">চার অংশ ও flexure, papilla, সামনে-পেছনের সম্পর্ক, peritoneum, development, aorta থেকে সব artery আর suspensory muscle; স্ক্যান থেকে মাপা।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="true">Parts</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">Relations (সামনে)</button>
+     <button class="btn" data-mode="relP" aria-pressed="false">Relations (পেছনে)</button>
+     <button class="btn" data-mode="blood" aria-pressed="false">Artery</button>
+     <button class="btn" data-mode="peri" aria-pressed="false">Peritoneum</button>
+     <button class="btn" data-mode="dev" aria-pressed="false">Development</button>
+     <button class="btn" data-mode="inside" aria-pressed="false">Interior (papilla)</button>
+     <button class="btn" data-mode="treitz" aria-pressed="false">Suspensory muscle ও recess</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="sup">উপরে</button>
+     <button class="btn" data-view="inf">নিচে</button>
+     <button class="btn" data-view="rlat">ডান পাশ</button>
+     <button class="btn" data-view="llat">বাঁ পাশ</button>
+     <button class="btn" data-view="aobl">সামনে-ডানে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="art"><i class="dot" style="background:#e0443e"></i>Aorta থেকে সব artery</label>
+     <label class="tog"><input type="checkbox" data-layer="lymph"><i class="dot" style="background:#9be15d"></i>Lymph node</label>
+     <label class="tog"><input type="checkbox" data-layer="treitz"><i class="dot" style="background:#8e2a23"></i>Suspensory muscle</label>
+     <label class="tog"><input type="checkbox" data-layer="inside"><i class="dot" style="background:#ffd166"></i>Papilla, circular fold</label>
+     <label class="tog"><input type="checkbox" data-layer="liver"><i class="dot" style="background:#8d5a3c"></i>Liver, gall bladder</label>
+     <label class="tog"><input type="checkbox" data-layer="panc"><i class="dot" style="background:#e6c27a"></i>Pancreas</label>
+     <label class="tog"><input type="checkbox" data-layer="kid"><i class="dot" style="background:#b0413e"></i>Kidney, renal vessels, ureter</label>
+     <label class="tog"><input type="checkbox" data-layer="great"><i class="dot" style="background:#4a78e0"></i>Aorta, IVC</label>
+     <label class="tog"><input type="checkbox" data-layer="vess"><i class="dot" style="background:#c1121f"></i>SMA, SMV, coeliac (মেশ)</label>
+     <label class="tog"><input type="checkbox" data-layer="gi"><i class="dot" style="background:#f0b7a4"></i>Stomach, jejunum, colon</label>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#8e2a23"></i>Psoas</label>
+     <label class="tog"><input type="checkbox" data-layer="dia"><i class="dot" style="background:#8e2a23"></i>Diaphragm</label>
+     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>Vertebrae</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-sum">এক নজরে</a><a href="#s-viva">Applied ও viva</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-sum"><div class="wrap two">
+ <div>
+  <h2>এক নজরে</h2>
+  <table class="cmp"><thead><tr><th>অংশ</th><th>দৈর্ঘ্য</th><th>লেভেল</th></tr></thead><tbody>
+   <tr><td>First (superior)</td><td>৫ সেমি</td><td>Pylorus (L1) → superior flexure</td></tr>
+   <tr><td>Second (descending)</td><td>৮–১০ সেমি</td><td>L1 → L3-এর নিচের কিনারা</td></tr>
+   <tr><td>Third (horizontal)</td><td>১০ সেমি</td><td>L3, aorta-র সামনে পর্যন্ত</td></tr>
+   <tr><td>Fourth (ascending)</td><td>২.৫ সেমি</td><td>DJ flexure: L2-এর বাঁয়ে, ২.৫ সেমি বাঁয়ে</td></tr>
+  </tbody></table><p class="ref">Datta I, পৃ. 173–176</p>
+ </div>
+ <div>
+  <h2>গঠন</h2>
+  <ul>
+   <li><b>চার coat:</b> serous (অসম্পূর্ণ), muscular (বাইরে longitudinal, ভেতরে circular, মাঝে Auerbach's plexus), submucous (Meissner's plexus, Brunner's gland: bicarbonate আর trypsinogen সক্রিয়কারী enzyme), mucous (villi, crypts of Lieberkühn)। (পৃ. 176)</li>
+   <li><b>বাকি small gut থেকে পার্থক্য:</b> fixed, mesentery নেই; দুই সারি vasa recta; Brunner's gland। (পৃ. 177)</li>
+  </ul>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap two">
+ <div>
+  <h2>Applied</h2>
+  <ul>
+   <li>First part end artery দিয়ে supply: peptic ulcer; পেছনের gastro-duodenal artery ক্ষয়ে মারাত্মক রক্তক্ষরণ। (পৃ. 177)</li>
+   <li>Second part সবচেয়ে সুরক্ষিত (vertebral column-এর বাঁকের পেছনে paravertebral gutter-এ): তাই bile আর pancreatic duct এখানে খোলে। Papilla-য় পাথর আটকে obstructive jaundice। Annular pancreas বা head-এর cancer-এ duodenal obstruction। (পৃ. 177)</li>
+   <li>Third part সামনের আঘাতে vertebral column-এর সাথে চাপা পড়ে। (পৃ. 177)</li>
+   <li>Fourth part-এর চারপাশের recess-এ internal hernia। (পৃ. 177)</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Viva</h2>
+ <details><summary>Duodenum-এর চার অংশ আর দৈর্ঘ্য?</summary><p>First ৫, second ৮–১০, third ১০, fourth ২.৫ সেমি; মোট ~২৫ সেমি (১২ আঙুল)।</p></details>
+ <details><summary>Major duodenal papilla কোথায়?</summary><p>Second part-এর posteromedial দেয়ালে, pylorus থেকে ৮–১০ সেমি; ampulla of Vater খোলে।</p></details>
+ <details><summary>Duodenum-এর artery?</summary><p>First part: supra-duodenal (Wilkie), retro-duodenal, infra-duodenal; বাকিটা superior (GDA থেকে) আর inferior (SMA থেকে) pancreatico-duodenal-এর ventral ও dorsal arch।</p></details>
+ <details><summary>Ligament of Treitz কী?</summary><p>Suspensory muscle of duodenum: right crus থেকে DJ flexure; উপরে striated, মাঝে elastic, নিচে smooth muscle।</p></details>
+ <details><summary>Duodenal cap কী?</summary><p>Barium meal-এ first part-এর শুরুর ত্রিকোণ ছায়া; ulcer-এ বিকৃত।</p></details>
+ </div>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, The Alimentary System: Duodenum, পৃ. 173–177। নিজের ভাষায় লেখা।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। Duodenum আর চারপাশের organ স্ক্যানের; অংশ, সম্পর্ক, দৈর্ঘ্য মাপা। Pancreatico-duodenal artery, papilla, circular fold, suspensory muscle আর recess স্ক্যানে নেই: স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে অ্যানাটমি বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>
