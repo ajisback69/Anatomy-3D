@@ -155,7 +155,7 @@ function paint(){
  for(const s of bone){
   const g=s.geometry,c=g.attributes.color,r=g.userData.r,pa=g.userData.p,tt=g.userData.t,pc=new THREE.Color(B.PARTS[s.name]?.c||'#ece4d4'),tmp=new THREE.Color();
   for(let i=0;i<r.length;i++){
-   const inner=pa&&pa[i]>=10;let col=inner?INNER_C:BONE_C;
+   const inner=B.innerP!==false&&pa&&pa[i]>=10;let col=inner?INNER_C:BONE_C;
    if(pk==='parts')col=pa?tmp.set(B.PARTS[pa[i]]?.c||'#ccc'):pc;
    else if(pk==='terr'&&tt&&B.TERR[tt[i]]){col=tmp.set(B.TERR[tt[i]].c);if(inner)col.lerp(INNER_C,.5);if(focus&&tt[i]!==focus)col.lerp(BONE_C,.75)}
    else if(pk==='reg'&&r[i]&&B.REG[RM(r[i])]){const q=RM(r[i]);col=tmp.set(B.REG[q].c);if(focus&&q!==focus)col.lerp(BONE_C,.78)}

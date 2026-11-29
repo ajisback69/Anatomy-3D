@@ -36,9 +36,21 @@ P_ST, P_CR, P_CL, P_RCR, P_LCR, P_MAR, P_MAL, P_LAR, P_LAL, P_TM, P_TR, P_TL = 1
 
 def main():
     raw = load('FMA13295')
-    v, f = decimate(raw, 64000)
+    v, f = decimate(raw, 100000)
     d = trimesh.Trimesh(v, f, process=True)
-    trimesh.smoothing.filter_taubin(d, iterations=6)
+    # decimation-এ তৈরি ভাঁজ (fold, পর্দায় ফাটলের মতো দেখায়) শুধু সেখানে মসৃণ করা; global smoothing ভাঁজ বাড়ায়
+    for _ in range(40):
+        sh = d.face_adjacency_angles > np.radians(70)
+        if not sh.any():
+            break
+        bad = set(d.face_adjacency_edges[sh].ravel())
+        for i in list(bad):
+            bad |= set(d.vertex_neighbors[i])
+        V = d.vertices.copy()
+        for i in bad:
+            V[i] = d.vertices[d.vertex_neighbors[i]].mean(0) * .7 + V[i] * .3
+        d = trimesh.Trimesh(V, d.faces, process=False)
+    assert d.is_watertight
     v, f = d.vertices, d.faces
     assert len(v) < 65535, len(v)
     vn = d.vertex_normals
@@ -167,7 +179,7 @@ def main():
     p = np.array(ids)[np.argmin(GD, axis=0)].astype(np.uint8)
     # crus: শুধু vertebral column-এর কাছের অংশ; দূরের dome-এ পরের সবচেয়ে কাছের origin
     jR, jL = ids.index(P_RCR), ids.index(P_LCR)
-    farc = np.isin(p, [P_RCR, P_LCR]) & (np.abs(v[:, 0] - xm) > 38)
+    farc = np.isin(p, [P_RCR, P_LCR]) & ((np.abs(v[:, 0] - xm) > 38) | (v[:, 1] < eso_c[1] - 18))
     G2 = GD.copy(); G2[[jR, jL]] = np.inf
     p[farc] = np.array(ids)[np.argmin(G2[:, farc], axis=0)]
     # sternal: xiphoid-এর পেছন থেকে দুই সরু slip; চওড়ায় xiphoid-এর মতো
@@ -275,7 +287,7 @@ def main():
         tck, _ = splprep(P.T, s=0, k=min(3, len(P) - 1))
         return np.array(splev(np.linspace(0, 1, n), tck)).T
 
-    def tube(key, pts, col='#f1e7c8', r=1.7):
+    def tube(key, pts, col='#fff4cf', r=2.6):
         lay['tubes'].append(dict(key=key, layer='lig', group='lig', col=col, r=r, pts=F.tf(pts).round(2).tolist()))
         lay['anchors'][key] = F.tf(pts[len(pts) // 2]).round(2).tolist()
         lm(key, pts[len(pts) // 2], [0, -1, 0], show=['lm', 'open'])
@@ -308,7 +320,7 @@ def main():
     cR = cr[cr[:, 0] < ao_c[0]]; cL = cr[cr[:, 0] >= ao_c[0]]
     pr = cR[np.argmin(np.linalg.norm(cR - [ao_c[0] - ao_r - 2, ao_c[1], ma_z], axis=1))]
     pl = cL[np.argmin(np.linalg.norm(cL - [ao_c[0] + ao_r + 2, ao_c[1], ma_z], axis=1))]
-    tube('ligMed', spl([pr + [0, -1, -3], [ao_c[0], ao_yf - 3, ma_z + 1], pl + [0, -1, -3]]), r=1.5)
+    tube('ligMed', spl([pr + [0, -1, -3], [ao_c[0], ao_yf - 3, ma_z + 1], pl + [0, -1, -3]]), r=2.2)
 
     # region/part বিন্দু
     for rid in np.unique(r):
