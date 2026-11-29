@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oesophagus 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>Oesophagus <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span></h1>
+  <p class="lead">তিন অংশ, চারপাশের প্রতিটা structure-এর সাথে ছোঁয়া, চারটা constriction আর দুই বাঁক; সব স্ক্যান থেকে মাপা।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="true">Parts</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">Relations</button>
+     <button class="btn" data-mode="cons" aria-pressed="false">Constrictions</button>
+     <button class="btn" data-mode="curve" aria-pressed="false">Curvatures</button>
+     <button class="btn" data-mode="cut" aria-pressed="false">Cut section</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="rlat">ডান পাশ</button>
+     <button class="btn" data-view="llat">বাঁ পাশ</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="organ"><i class="dot" style="background:#cfd6dc"></i>Trachea, bronchi, heart</label>
+     <label class="tog"><input type="checkbox" data-layer="great"><i class="dot" style="background:#e0443e"></i>Aorta ও vessels</label>
+     <label class="tog"><input type="checkbox" data-layer="lung"><i class="dot" style="background:#f0b8b2"></i>Lungs</label>
+     <label class="tog"><input type="checkbox" data-layer="pulm"><i class="dot" style="background:#6c63d9"></i>Pulmonary vessels</label>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#8e2a23"></i>Diaphragm</label>
+     <label class="tog"><input type="checkbox" data-layer="abd"><i class="dot" style="background:#e8a87c"></i>Stomach, liver</label>
+     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>Vertebrae</label>
+     <label class="tog"><input type="checkbox" data-layer="curve"><i class="dot" style="background:#ffd43b"></i>কেন্দ্ররেখা</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-sum">এক নজরে</a><a href="#s-viva">Applied ও viva</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-sum"><div class="wrap two">
+ <div>
+  <h2>এক নজরে</h2>
+  <table class="cmp"><thead><tr><th></th><th>তথ্য</th></tr></thead><tbody>
+   <tr><td>বিস্তার</td><td>C6 (cricoid-এর নিচে) থেকে T11 (cardiac orifice, মধ্যরেখার ২.৫ সেমি বাঁয়ে)</td></tr>
+   <tr><td>দৈর্ঘ্য</td><td>২৫ সেমি: cervical ৪, thoracic ২০, abdominal ১.২৫</td></tr>
+   <tr><td>Incisor থেকে</td><td>শুরু ১৫ সেমি, cardiac end ~৪০ সেমি</td></tr>
+   <tr><td>Constriction</td><td>C6 (১৫), T4 arch (২২.৫), T5 left bronchus (২৭.৫), T10 diaphragm (৩৭.৫–৪০) সেমি</td></tr>
+   <tr><td>Diaphragm ফোঁড়ে</td><td>T10</td></tr>
+  </tbody></table><p class="ref">Datta I, পৃ. 93</p>
+ </div>
+ <div>
+  <h2>গঠন, রক্ত, nerve</h2>
+  <ul>
+   <li><b>চার coat:</b> fibrous, muscular (উপরের ১/৩ voluntary, মাঝের ১/৩ মিশ্র, নিচের ১/৩ involuntary), submucous (glands), mucous (non-keratinised stratified squamous)। (পৃ. 94)</li>
+   <li><b>Artery:</b> inferior thyroid, descending aorta, bronchial, left gastric, left inferior phrenic। (পৃ. 94)</li>
+   <li><b>Vein:</b> cervical → inferior thyroid; thoracic → azygos, hemiazygos; abdominal → left gastric (portal) ও hemiazygos (caval): portal hypertension-এ oesophageal varix। (পৃ. 94)</li>
+   <li><b>Lymph:</b> deep cervical, posterior mediastinal, coeliac। (পৃ. 94)</li>
+   <li><b>Nerve:</b> vagus ও recurrent laryngeal (parasympathetic), sympathetic; নিচে oesophageal plexus → anterior (left vagus) ও posterior (right vagus) vagal trunk। Myenteric ganglion না থাকলে achalasia cardia। (পৃ. 94)</li>
+   <li><b>Development:</b> foregut; tracheo-oesophageal septum-এর ত্রুটিতে tracheo-oesophageal fistula ও atresia। (পৃ. 94–95)</li>
+  </ul>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap two">
+ <div>
+  <h2>Applied</h2>
+  <ul>
+   <li>Left atrium বড় হলে (mitral stenosis) oesophagus চাপে।</li>
+   <li>Constriction-গুলোতে foreign body আটকায়, corrosive stricture আর carcinoma বেশি।</li>
+   <li>Portal hypertension-এ নিচের অংশে varix; ফেটে রক্তবমি।</li>
+   <li>Achalasia cardia: myenteric plexus-এর nerve cell না থাকায় নিচের অংশ খোলে না।</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Viva</h2>
+ <details><summary>Oesophagus কোথা থেকে কোথা পর্যন্ত?</summary><p>C6 (cricoid-এর নিচের কিনারা) থেকে T11-এ cardiac orifice।</p></details>
+ <details><summary>Constriction কয়টা, কোথায়?</summary><p>চারটা: C6, arch of aorta (T4), left bronchus (T5), diaphragm (T10); incisor থেকে ১৫, ২২.৫, ২৭.৫, ৩৭.৫–৪০ সেমি।</p></details>
+ <details><summary>Oesophagus-এর বাঁক?</summary><p>দুইবার বাঁয়ে সরে (root of neck আর T7-এর নিচে), T5-এ মধ্যরেখায়।</p></details>
+ <details><summary>Portosystemic anastomosis কোথায়?</summary><p>নিচের অংশে left gastric (portal) আর hemiazygos/azygos (caval) শিরার মাঝে।</p></details>
+ </div>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, Chapter 8: Oesophagus, পৃ. 93–95 (abdominal part পৃ. 160)। নিজের ভাষায় লেখা।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। Oesophagus আর চারপাশের সব structure স্ক্যানের; কেন্দ্ররেখা আর ছোঁয়ার রঙ স্ক্যান থেকে মাপা।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে অ্যানাটমি বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>
