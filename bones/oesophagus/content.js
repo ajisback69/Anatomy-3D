@@ -16,7 +16,7 @@ const REG={
  5:{c:'#e0443e',t:'Contact with descending thoracic aorta',b:'',d:`উপরে aorta oesophagus-এর বাঁয়ে-পেছনে; নিচে oesophagus aorta-র সামনে দিয়ে বাঁয়ে যায়। T8–T9-এ meso-oesophagus দিয়ে যুক্ত। ${DT('93')}`},
  6:{c:'#c97a6d',t:'Contact with pericardium (left atrium)',b:'',d:`সামনে fibrous pericardium, তার পেছনে oblique sinus আর left atrium। Left atrium বড় হলে (mitral stenosis) oesophagus চাপে: barium swallow-এ দেখা যায়, গিলতে কষ্ট। ${DT('93')}`},
  7:{c:'#d9c39a',t:'Contact with vertebral column',b:'',d:`পেছনে thoracic vertebra আর disc (anterior longitudinal ligament), right posterior intercostal artery, azygos, hemiazygos-এর শেষ অংশ, thoracic duct। ${DT('93')}`},
- 9:{c:'#7a2a24',t:'Oesophageal opening of diaphragm',b:'',d:`T10-এর লেভেলে right crus-এর fibre-এ তৈরি; সাথে দুই vagal trunk আর left gastric vessel-এর oesophageal শাখা। ৪র্থ constriction (incisor থেকে ~৪০ সেমি)। ${DT('93, 144')}`},
+ 9:{c:'#7a2a24',t:'Oesophageal opening of diaphragm',b:'',d:`T10-এর লেভেলে right crus-এর fibre-এ তৈরি; সাথে দুই vagal trunk আর left gastric vessel-এর oesophageal শাখা। ৪র্থ constriction (incisor থেকে ~৪০ সেমি)। ${DT("93, 147")}`},
  10:{c:'#f6b8b0',t:'Contact with right lung and pleura',b:'',d:`Right lung-এর medial surface-এ hilum-এর পেছনে oesophagus-এর groove। Azygos ও thoracic duct-এর পেছনে pleura-র একটা recess। ${DT('35, 93')}`},
  11:{c:'#f4c7b6',t:'Contact with left lung and pleura',b:'',d:`Left lung দুই জায়গায় ছোঁয়: arch-এর উপরে আর নিচে aorta ও pulmonary ligament-এর মাঝে। ${DT('35, 94')}`},
  12:{c:'#e8a87c',t:'Junction with stomach',b:'',d:`Cardiac orifice; গোল পেশি এখানে মোটা হয়ে anatomical sphincter তৈরি করে না, তবে physiological sphincter থাকে। ${DT('94')}`},
