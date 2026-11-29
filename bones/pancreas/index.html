@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pancreas 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>Pancreas <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span></h1>
+  <p class="lead">Head, uncinate, neck, body, tail; surface ও peritoneum, সামনে-পেছনের সম্পর্ক, duct ও papilla, aorta থেকে artery, vein, lymph; স্ক্যান থেকে মাপা।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="true">Parts</button>
+     <button class="btn" data-mode="surf" aria-pressed="false">Surfaces</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">Relations (সামনে)</button>
+     <button class="btn" data-mode="relP" aria-pressed="false">Relations (পেছনে)</button>
+     <button class="btn" data-mode="blood" aria-pressed="false">Blood supply</button>
+     <button class="btn" data-mode="duct" aria-pressed="false">Ducts</button>
+     <button class="btn" data-mode="lymph" aria-pressed="false">Lymph</button>
+     <button class="btn" data-mode="inside" aria-pressed="false">ভেতর (কাটা)</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="sup">উপরে</button>
+     <button class="btn" data-view="inf">নিচে</button>
+     <button class="btn" data-view="rlat">ডান পাশ</button>
+     <button class="btn" data-view="llat">বাঁ পাশ</button>
+     <button class="btn" data-view="aobl">সামনে-উপরে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="art"><i class="dot" style="background:#e0443e"></i>Aorta থেকে artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#5a189a"></i>Splenic vein, SMV, portal vein</label>
+     <label class="tog"><input type="checkbox" data-layer="duct"><i class="dot" style="background:#e9c46a"></i>Duct, papilla, bile duct</label>
+     <label class="tog"><input type="checkbox" data-layer="lymph"><i class="dot" style="background:#70e000"></i>Lymph node</label>
+     <label class="tog"><input type="checkbox" data-layer="duo"><i class="dot" style="background:#c9a227"></i>Duodenum</label>
+     <label class="tog"><input type="checkbox" data-layer="gi"><i class="dot" style="background:#e8a87c"></i>Stomach</label>
+     <label class="tog"><input type="checkbox" data-layer="colon"><i class="dot" style="background:#9cc5a1"></i>Colon, jejunum</label>
+     <label class="tog"><input type="checkbox" data-layer="great"><i class="dot" style="background:#4a78e0"></i>IVC</label>
+     <label class="tog"><input type="checkbox" data-layer="retro"><i class="dot" style="background:#b0413e"></i>Kidney, suprarenal, psoas</label>
+     <label class="tog"><input type="checkbox" data-layer="renal"><i class="dot" style="background:#3a86ff"></i>Renal vessels</label>
+     <label class="tog"><input type="checkbox" data-layer="spleen"><i class="dot" style="background:#7b2d26"></i>Spleen</label>
+     <label class="tog"><input type="checkbox" data-layer="dia"><i class="dot" style="background:#8e2a23"></i>Diaphragm</label>
+     <label class="tog"><input type="checkbox" data-layer="liver"><i class="dot" style="background:#9c4a3a"></i>Liver, gall bladder</label>
+     <label class="tog"><input type="checkbox" data-layer="vmesh"><i class="dot" style="background:#e0443e"></i>Left gastric (মেশ)</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-sum">এক নজরে</a><a href="#s-viva">Applied ও viva</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-sum"><div class="wrap two">
+ <div>
+  <h2>এক নজরে</h2>
+  <table class="cmp"><thead><tr><th>অংশ</th><th>অবস্থান</th><th>পেছনে</th></tr></thead><tbody>
+   <tr><td>Head</td><td>Duodenum-এর C-তে, L1–L2</td><td>IVC, renal vein, bile duct</td></tr>
+   <tr><td>Uncinate</td><td>SMV/SMA-র পেছনে</td><td>Aorta</td></tr>
+   <tr><td>Neck</td><td>Portal vein গঠনের সামনে</td><td>SMV, portal vein</td></tr>
+   <tr><td>Body</td><td>Aorta থেকে left kidney</td><td>Aorta, left kidney, suprarenal, splenic vein</td></tr>
+   <tr><td>Tail</td><td>Lieno-renal ligament, T12</td><td>Spleen, splenic vessel</td></tr>
+  </tbody></table><p class="ref">Datta I, পৃ. 221–224</p>
+ </div>
+ <div>
+  <h2>সীমানা</h2>
+  <ul>
+   <li><b>Head–neck:</b> সামনে GDA-র খাঁজ, পেছনে portal খাঁজের ডান কিনারা।</li>
+   <li><b>Neck–body:</b> সামনে আলাদা করা যায় না, পেছনে portal খাঁজের বাঁ কিনারা।</li>
+   <li><b>Body–tail:</b> পেছনে peritoneal আর non-peritoneal অংশের সংযোগ। (পৃ. 221)</li>
+  </ul>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap two">
+ <div>
+  <h2>Applied</h2>
+  <ul>
+   <li>Annular pancreas duodenum ঘিরে obstruction। (পৃ. 227)</li>
+   <li>Head-এর carcinoma: bile duct চেপে jaundice, portal vein চেপে ascites, pylorus চেপে obstruction। (পৃ. 227)</li>
+   <li>Pancreatic cyst সামনে ঠেলে stomach আর colon সরায়; শ্বাসে নড়ে না। (পৃ. 227)</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Viva</h2>
+ <details><summary>Pancreas-এর অংশ?</summary><p>Head (uncinate process সহ), neck, body, tail।</p></details>
+ <details><summary>Neck-এর পেছনে কী?</summary><p>SMV আর splenic vein মিলে portal vein।</p></details>
+ <details><summary>Main duct কোথায় খোলে?</summary><p>Bile duct-এর সাথে ampulla of Vater হয়ে major papilla-য়; accessory duct minor papilla-য়।</p></details>
+ <details><summary>Pancreas-এর artery?</summary><p>Superior ও inferior pancreatico-duodenal (head); splenic artery-র pancreatic branch, arteria pancreatica magna (body, tail)।</p></details>
+ <details><summary>Islet-এর cell?</summary><p>B ৬৮% (insulin), α ২০% (glucagon), δ ১০%, PP ২%।</p></details>
+ </div>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, The Alimentary System: Pancreas, পৃ. 220–227। নিজের ভাষায় লেখা।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। Pancreas, main pancreatic duct, splenic ও common hepatic artery, coeliac trunk, SMA, SMV, splenic vein আর চারপাশের organ স্ক্যানের। অংশের সীমা, accessory duct, bile duct, pancreatico-duodenal arch, pancreatic branch আর lymph node স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>
