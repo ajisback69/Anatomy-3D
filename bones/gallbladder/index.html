@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gall bladder ও biliary apparatus 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>Gall bladder ও biliary apparatus <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span></h1>
+  <p class="lead">Fundus, body, neck, সম্পর্ক, peritoneum, hepatic থেকে bile duct ও ampulla, Calot's triangle, aorta থেকে artery, sphincter; স্ক্যান থেকে মাপা।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="true">Parts</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">Relations</button>
+     <button class="btn" data-mode="peri" aria-pressed="false">Peritoneum</button>
+     <button class="btn" data-mode="ducts" aria-pressed="false">Biliary ducts</button>
+     <button class="btn" data-mode="calot" aria-pressed="false">Calot's triangle</button>
+     <button class="btn" data-mode="blood" aria-pressed="false">Blood supply</button>
+     <button class="btn" data-mode="sph" aria-pressed="false">Ampulla ও sphincter</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="inf">নিচ থেকে</button>
+     <button class="btn" data-view="rlat">ডান পাশ</button>
+     <button class="btn" data-view="llat">বাঁ পাশ</button>
+     <button class="btn" data-view="aobl">সামনে-নিচে-ডানে</button>
+     <button class="btn" data-view="pm">পেছনে-বাঁয়ে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="duct"><i class="dot" style="background:#2a9d8f"></i>Bile duct, pancreatic duct</label>
+     <label class="tog"><input type="checkbox" data-layer="art"><i class="dot" style="background:#e0443e"></i>Aorta থেকে artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#5a189a"></i>Portal vein</label>
+     <label class="tog"><input type="checkbox" data-layer="calot"><i class="dot" style="background:#ffd59e"></i>Calot's triangle, cystic node</label>
+     <label class="tog"><input type="checkbox" data-layer="sph"><i class="dot" style="background:#ef476f"></i>Sphincter</label>
+     <label class="tog"><input type="checkbox" data-layer="inside"><i class="dot" style="background:#b7e4c7"></i>Spiral valve</label>
+     <label class="tog"><input type="checkbox" data-layer="surface"><i class="dot" style="background:#ff4d6d"></i>Surface marking</label>
+     <label class="tog"><input type="checkbox" data-layer="liver"><i class="dot" style="background:#9c4a3a"></i>Liver</label>
+     <label class="tog"><input type="checkbox" data-layer="gi"><i class="dot" style="background:#c9a227"></i>Duodenum, stomach</label>
+     <label class="tog"><input type="checkbox" data-layer="colon"><i class="dot" style="background:#9cc5a1"></i>Colon</label>
+     <label class="tog"><input type="checkbox" data-layer="panc"><i class="dot" style="background:#e6c27a"></i>Pancreas</label>
+     <label class="tog"><input type="checkbox" data-layer="great"><i class="dot" style="background:#4a78e0"></i>IVC</label>
+     <label class="tog"><input type="checkbox" data-layer="retro"><i class="dot" style="background:#b0413e"></i>Right kidney</label>
+     <label class="tog"><input type="checkbox" data-layer="wall"><i class="dot" style="background:#8e2a23"></i>Rectus abdominis</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-sum">এক নজরে</a><a href="#s-viva">Applied ও viva</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-sum"><div class="wrap two">
+ <div>
+  <h2>এক নজরে</h2>
+  <table class="cmp"><thead><tr><th></th><th>দৈর্ঘ্য</th><th>ব্যাস</th></tr></thead><tbody>
+   <tr><td>Gall bladder</td><td>৭–১০ সেমি</td><td>৩ সেমি (৩০–৫০ মিলি)</td></tr>
+   <tr><td>Common hepatic duct</td><td>৩ সেমি</td><td>৪ মিমি</td></tr>
+   <tr><td>Cystic duct</td><td>৩–৪ সেমি</td><td>২ মিমি</td></tr>
+   <tr><td>Bile duct</td><td>৭.৫ সেমি</td><td>৬ মিমি</td></tr>
+   <tr><td>Intra-duodenal part / ampulla</td><td>২ সেমি / ৫ মিমি</td><td></td></tr>
+  </tbody></table><p class="ref">Datta I, পৃ. 215–218</p>
+ </div>
+ <div>
+  <h2>মনে রাখার কথা</h2>
+  <ul>
+   <li><b>Gall bladder-এর pedicle (neck-এর কাছে সামনে থেকে পেছনে):</b> cystic duct, artery, vein। (পৃ. 218)</li>
+   <li><b>Anomaly:</b> agenesis, double, septate, intra-hepatic, floating gall bladder, Phrygian cap। (পৃ. 217)</li>
+   <li><b>Position:</b> চওড়া শরীরে উঁচুতে-পাশে (L1), লম্বা-পাতলা শরীরে নিচে, মধ্যরেখার কাছে। (পৃ. 219)</li>
+  </ul>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap two">
+ <div>
+  <h2>Applied</h2>
+  <ul>
+   <li>Cholecystitis: "fair, fat, fertile, female, forty"; পাথর পার হলে biliary colic; ampulla-য় আটকালে obstructive jaundice, white bile। (পৃ. 219)</li>
+   <li>Referred pain ডান কাঁধে (right phrenic nerve)। (পৃ. 217)</li>
+   <li>Jaundice: plasma bilirubin ২ mg/dl-এর বেশি। (পৃ. 219)</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Viva</h2>
+ <details><summary>Gall bladder-এর artery?</summary><p>Cystic artery, সাধারণত right hepatic থেকে; superficial ও deep branch।</p></details>
+ <details><summary>Calot's triangle-এর সীমা?</summary><p>Cystic duct, common hepatic duct আর liver-এর segment V-এর নিচের পৃষ্ঠ।</p></details>
+ <details><summary>Bile duct-এর চার অংশ?</summary><p>Supra-, retro-, infra- আর intra-duodenal।</p></details>
+ <details><summary>Sphincter of Oddi-র তিন অংশ?</summary><p>Sphincter choledochus (Boyden), sphincter pancreaticus, sphincter of Oddi proper।</p></details>
+ <details><summary>Fundus-এর surface marking?</summary><p>Right ৯ম costal cartilage-এর tip: rectus-এর lateral border আর costal margin-এর ছেদ।</p></details>
+ </div>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, The Alimentary System: Biliary apparatus, Gall bladder, পৃ. 214–219। নিজের ভাষায় লেখা।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। Gall bladder, main pancreatic duct আর চারপাশের organ স্ক্যানের। Hepatic, cystic ও bile duct, ampulla, sphincter, spiral valve, Calot's triangle, artery-র পথ আর lymph node স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>
