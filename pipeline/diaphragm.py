@@ -345,9 +345,9 @@ def main():
         lay['meshes'].append(ee)
     GRP = dict(ivc=('vein', 'great'), eso=('eso', 'great'), aorta=('artery', 'great'), coeliac=('artery', 'great'), liver=('liver', 'abd'),
                stomach=('stomach', 'abd'), spleen=('spleen', 'abd'), kidR=('kidney', 'kid'), kidL=('kidney', 'kid'), adrR=('adrenal', 'kid'),
-               adrL=('adrenal', 'kid'), heart=('heart', 'thor'), psoasR=('muscle', 'muscle'), psoasL=('muscle', 'muscle'), qlR=('muscle', 'muscle'),
-               qlL=('muscle', 'muscle'), taR=('muscle', 'wall'), taL=('muscle', 'wall'), xiph=('clav', 'rib'), stBody=('clav', 'rib'),
-               ccR=('cart', 'rib'), ccL=('cart', 'rib'), lRL=('lung', 'thor'), lRM=('lung', 'thor'), lRU=('lung', 'thor'), lLL=('lung', 'thor'),
+               adrL=('adrenal', 'kid'), heart=('heart', 'heart'), psoasR=('muscle', 'muscle'), psoasL=('muscle', 'muscle'), qlR=('muscle', 'muscle'),
+               qlL=('muscle', 'muscle'), taR=('muscle', 'wall'), taL=('muscle', 'wall'), xiph=('clav', 'stern'), stBody=('clav', 'stern'),
+               ccR=('cart', 'stern'), ccL=('cart', 'stern'), lRL=('lung', 'thor'), lRM=('lung', 'thor'), lRU=('lung', 'thor'), lLL=('lung', 'thor'),
                lLU=('lung', 'thor'))
     KEYN = dict(kidR='kidney', kidL='kidney', adrR='adrenal', adrL='adrenal', psoasR='psoas', psoasL='psoas', qlR='ql', qlL='ql', taR='ta', taL='ta',
                 ccR='cart', ccL='cart', lRL='lung', lRM='lung', lRU='lung', lLL='lung', lLU='lung')
@@ -363,6 +363,7 @@ def main():
         addl(k, m, 'vert', 'vert', 1500)
     for k, m in disc.items():
         addl('disc' + k.replace('/', ''), m, 'disc', 'vert', 400, key='disc')
+    meas['nerve'] = nerve_trace(lay, F, v, vn, thor, p, t, nb, vert, xm, ivc_c, ivc_z, LM, unit)
     meas['C0'] = C0.round(1).tolist()
     meas['cut'] = dict(ivcX=round(float(F.tf(ivc_c)[0]), 1), esoX=round(float(F.tf(eso_c)[0]), 1), aoX=round(float(F.tf(ao_c)[0]), 1),
                        vfront=round(float(-(body(vert['T12'])[:, 1].min() - C0[1])), 1), t10=round(float(np.mean(BZ['T10']) - C0[2]), 1))
@@ -370,6 +371,209 @@ def main():
     write_js(os.path.join(OUT, 'layers.js'), 'window.LAYERS', lay)
     print('মাপ:', json.dumps(meas, ensure_ascii=False))
     print('part:', dict(zip(*[x.tolist() for x in np.unique(p, return_counts=True)])))
+
+
+NECK = dict(c3='FMA12521', c4='FMA12522', c5='FMA12523', c6='FMA12524', scaR='FMA13392', scaL='FMA13393', svc='FMA4720', rbcv='FMA4751',
+            lbcv='FMA4761', rscv='FMA4755', lscv='FMA4763', rsca='FMA3953', lsca='FMA4694', rcca='FMA3941', lcca='FMA4058', arch='FMA3768')
+THV = dict(T6='FMA9945', T7='FMA9968', T8='FMA9991', T9='FMA10014', T10='FMA10037', T11='FMA10059')
+
+
+def nerve_trace(lay, F, v, vn, thor, p, t, nb, vert, xm, ivc_c, ivc_z, LM, unit):
+    """Phrenic (C3–C5 থেকে diaphragm পর্যন্ত) আর নিচের intercostal nerve-এর স্কিম্যাটিক পথ, মাপা structure-এর গা ঘেঁষে।
+    স্ক্যানে কোনো nerve নেই: পথ Datta-র বর্ণনা মেনে আশপাশের মেশ থেকে মাপা বিন্দু দিয়ে আঁকা।"""
+    nk = {k: load(x) for k, x in NECK.items()}
+    heart = nb['heart']
+    T = cKDTree(v)
+
+    def lm(id_, q, n, show):
+        LM.append(dict(id=id_, p=F.tf(q).round(2).tolist(), n=unit(F.tf_dir(n)).round(3).tolist(), show=show))
+
+    def spl(P, n=60, s=None):
+        P = np.asarray(P, float)
+        P = P[np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > 1.5]]
+        if len(P) < 2:
+            return None
+        if len(P) == 2:
+            return P[0] + np.linspace(0, 1, n)[:, None] * (P[1] - P[0])
+        k = min(3, len(P) - 1)
+        tck, _ = splprep(P.T, s=len(P) * 4.0 if s is None else s, k=k)
+        return np.array(splev(np.linspace(0, 1, n), tck)).T
+
+    def tube(key, P, col, r=1.3, mk=None):
+        if P is None:
+            print('skip', key); return
+        lay['tubes'].append(dict(key=key, layer='ntr', group='ntr', col=col, r=r, pts=F.tf(P).round(2).tolist()))
+        lay['anchors'][key] = F.tf(P[len(P) // 2]).round(2).tolist()
+        if mk is not None:
+            q = P[int(len(P) * mk)]
+            lm(key, q, [0, -1, 0], 'nerve')
+
+    def side_pt(m, z, sg, off, band=3, front=None):
+        b = m.vertices[np.abs(m.vertices[:, 2] - z) < band]
+        if front is not None:
+            b = b[b[:, 1] < np.percentile(b[:, 1], front)] if len(b) > 8 else b
+        if not len(b):
+            return None
+        q = b[np.argmax(sg * b[:, 0])].copy(); q[0] += sg * off
+        return q
+
+    def foramen(m, sg):
+        """ventral ramus বেরোয়: transverse process-এর সামনের দিক, vertebra-র মাঝ-উচ্চতায়"""
+        V = m.vertices; zc = np.median(V[:, 2])
+        b = V[(np.abs(V[:, 2] - zc) < 6)]
+        b = b[b[:, 1] < np.percentile(b[:, 1], 45)]
+        q = b[np.argmax(sg * b[:, 0])].copy(); q[1] -= 3; q[2] -= 3
+        return q
+
+    COL = {'R': '#3a86ff', 'L': '#fb8500'}
+    meas = {}
+    for s_, sg in (('R', -1), ('L', 1)):
+        sca = nk['sca' + s_].vertices
+        # ১) C3, C4, C5 root → scalenus anterior-এর lateral কিনারায় মেলে
+        top = sca[sca[:, 2] > np.percentile(sca[:, 2], 80)]
+        form = top[np.argmax(sg * top[:, 0])].copy(); form[1] -= 4
+        roots = []
+        for c in ('c3', 'c4', 'c5'):
+            fo = foramen(nk[c], sg)
+            P = spl([fo, (fo + form) / 2 + [0, -3, 0], form], 20, s=0)
+            tube(f'root{c.upper()}{s_}', P, '#ffe08a', .9, mk=.35)
+            roots.append(fo)
+        # ২) scalenus anterior-এর সামনে দিয়ে lateral থেকে medial কিনারায় নামে
+        path = [form]
+        for z in np.linspace(form[2] - 8, sca[:, 2].min() + 6, 5):
+            b = sca[np.abs(sca[:, 2] - z) < 4]
+            if len(b) < 5:
+                continue
+            fr = (form[2] - z) / (form[2] - sca[:, 2].min())   # নিচে নামতে নামতে medial-এর দিকে
+            xlat, xmed = b[:, 0][np.argmax(sg * b[:, 0])], b[:, 0][np.argmin(sg * b[:, 0])]
+            x = xlat + (xmed - xlat) * min(1, fr * 1.1)
+            bb = b[np.abs(b[:, 0] - x) < 4]
+            q = bb[np.argmin(bb[:, 1])] if len(bb) else b[np.argmin(b[:, 1])]
+            path.append(q + [0, -3, 0])
+        # ৩) subclavian vein-এর পেছনে, subclavian artery-র সামনে দিয়ে thorax-এ
+        scv, sca_ = nk[('r' if s_ == 'R' else 'l') + 'scv'].vertices, nk[('r' if s_ == 'R' else 'l') + 'sca'].vertices
+        x0 = path[-1][0]
+        a = scv[np.abs(scv[:, 0] - x0) < 6]; b2 = sca_[np.abs(sca_[:, 0] - x0) < 6]
+        if len(a) and len(b2):
+            path.append(np.array([x0, (a[:, 1].max() + b2[:, 1].min()) / 2, (np.median(a[:, 2]) + np.median(b2[:, 2])) / 2 - 4]))
+        if s_ == 'R':
+            # ৪R) right brachiocephalic vein আর SVC-র ডান পাশ ঘেঁষে
+            for m, zz in ((nk['rbcv'], np.linspace(nk['rbcv'].vertices[:, 2].max() - 10, nk['rbcv'].vertices[:, 2].min() + 4, 4)),
+                          (nk['svc'], np.linspace(nk['svc'].vertices[:, 2].max() - 4, nk['svc'].vertices[:, 2].min() + 2, 4))):
+                for z in zz:
+                    q = side_pt(m, z, sg, 3)
+                    if q is not None:
+                        path.append(q)
+            # ৫R) right atrium-এর pericardium-এর ডান পাশ দিয়ে
+            hz = heart.vertices[:, 2]
+            for z in np.linspace(nk['svc'].vertices[:, 2].min() - 6, hz.min() + 10, 6):
+                q = side_pt(heart, z, sg, 4, band=4)
+                if q is not None:
+                    path.append(q)
+            # ৬R) IVC-র ডান পাশে central tendon ফোঁড়ে (vena caval opening-এর কাছে)
+            pierce = v[T.query(ivc_c[:3] * [1, 1, 0] + [ivc_c[0] - 14, 0, 0] + [0, 0, ivc_z] - [ivc_c[0], 0, 0] + [ivc_c[0], 0, 0])[1]]
+            ii = np.where(thor & (np.linalg.norm(v[:, :2] - (ivc_c[:2] + [-14, 0]), axis=1) < 8))[0]
+            pierce = v[ii[np.argmax(v[ii, 2])]] if len(ii) else pierce
+        else:
+            # ৪L) left common carotid আর left subclavian artery-র মাঝে নেমে arch of aorta-র বাঁ পাশ দিয়ে
+            cc, sa = nk['lcca'].vertices, nk['lsca'].vertices
+            for z in np.linspace(min(path[-1][2] - 6, 1350), nk['arch'].vertices[:, 2].max() + 3, 3):
+                a = cc[np.abs(cc[:, 2] - z) < 3]; b2 = sa[np.abs(sa[:, 2] - z) < 3]
+                if len(a) and len(b2):
+                    q = (a.mean(0) + b2.mean(0)) / 2; q[1] -= 4; path.append(q)
+            ar = nk['arch'].vertices
+            for z in np.linspace(ar[:, 2].max() - 4, ar[:, 2].min() + 4, 3):
+                q = side_pt(nk['arch'], z, sg, 4, front=50)
+                if q is not None:
+                    path.append(q)
+            # ৫L) left ventricle-এর pericardium-এর বাঁ পাশ দিয়ে
+            hz = heart.vertices[:, 2]
+            for z in np.linspace(ar[:, 2].min() - 8, hz.min() + 8, 7):
+                q = side_pt(heart, z, sg, 4, band=4)
+                if q is not None:
+                    path.append(q)
+            # ৬L) central tendon-এর সামনে-বাঁয়ে left cupola-র muscular অংশ ফোঁড়ে
+            ii = np.where(thor & ~np.isin(p, [10, 11, 12]) & (v[:, 0] > xm + 20))[0]
+            pierce = v[ii[np.argmin(np.linalg.norm(v[ii] - path[-1], axis=1))]]
+        path.append(pierce + [0, 0, 3])
+        P = spl(path, 110)
+        tube('phrenic' + s_, P, COL[s_], 1.6, mk=.45)
+        lm('pierce' + s_, pierce, [0, 0, 1], 'nerve')
+        meas['len' + s_] = round(float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()) / 10, 1)
+        # ৭) abdominal surface-এ চার শাখা: surface-এর ওপর দিয়ে হেঁটে লক্ষ্যে
+        ab = np.where(~thor)[0]; TA = cKDTree(v[ab])
+        start = v[ab[TA.query(pierce)[1]]]
+        sideM = (v[:, 0] - xm) * sg > 0
+
+        def cen(mask):
+            i = np.where(mask & sideM & ~thor)[0]
+            return v[i].mean(0) if len(i) else None
+        anter = v[:, 1] < np.percentile(v[:, 1], 25); poster = v[:, 1] > np.percentile(v[:, 1], 70)
+        lat = np.abs(v[:, 0] - xm) > np.percentile(np.abs(v[:, 0] - xm), 75)
+        tgt = {'AM': cen(np.isin(p, [1]) | (anter & (np.abs(v[:, 0] - xm) < 35))),
+               'AL': cen(anter & lat),
+               'PM': cen(np.isin(p, [4, 5]) & (v[:, 2] > np.percentile(v[:, 2], 30))),
+               'PL': cen(poster & lat)}
+        for k, g in tgt.items():
+            if g is None:
+                continue
+            cur = start.copy(); P2 = [cur]
+            for _ in range(80):
+                d = g - cur
+                if np.linalg.norm(d) < 10:
+                    break
+                j = TA.query(cur + 6 * d / np.linalg.norm(d))[1]
+                cur = v[ab[j]]; P2.append(cur)
+            P2 = np.array(P2)
+            nn = vn[T.query(P2)[1]]
+            P2 = P2 + nn * 2.5
+            if len(P2) >= 4:
+                tube(f'br{k}{s_}', spl(P2, 40), COL[s_], 1.0, mk=.7)
+        # ৮) নিচের intercostal nerve (T6–T11): intervertebral foramen থেকে rib-এর নিচের কিনারা (costal groove) ধরে, শেষে diaphragm-এর peripheral অংশে শাখা
+        cen_ax = np.array([xm, np.mean(v[:, 1]), 0])
+        for n in range(6, 12):
+            rib = load(RIB[s_][n - 1]).vertices
+            ang = np.degrees(np.arctan2(rib[:, 1] - cen_ax[1], sg * (rib[:, 0] - cen_ax[0])))   # পেছন (+90) থেকে সামনে (-90)
+            pts = []
+            for a0 in np.arange(ang.max() - 2, ang.min() + 2, -7):
+                b = rib[(ang <= a0) & (ang > a0 - 7)]
+                if len(b) < 4:
+                    continue
+                rin = np.linalg.norm(b[:, :2] - cen_ax[:2], axis=1)
+                b = b[rin < np.percentile(rin, 60)]                   # ভেতরের পৃষ্ঠ
+                q = b[np.argmin(b[:, 2])].copy()
+                dirin = cen_ax[:2] - q[:2]; dirin /= np.linalg.norm(dirin)
+                q[:2] += dirin * 2.5; q[2] -= 1.5
+                pts.append(q)
+            if len(pts) < 4:
+                continue
+            fo = foramen(load(THV[f'T{n}']), sg)
+            P = spl([fo] + pts, 60, s=len(pts) * 8.0)
+            tube(f'ic{n}{s_}', P, '#ffe08a', .8, mk=.25)
+            # diaphragm-এর peripheral অংশে সবচেয়ে কাছের জায়গায় শাখা
+            per = np.where(np.isin(t, [3, 4]) & sideM)[0]
+            if len(per):
+                dd = cKDTree(v[per]).query(P)
+                k = int(np.argmin(dd[0]))
+                if dd[0][k] < 25:
+                    q = v[per[dd[1][k]]]
+                    tw = spl([P[k], (P[k] + q) / 2, q + vn[T.query(q)[1]] * 1.5], 12, s=0)
+                    tube(f'tw{n}{s_}', tw, '#ffe08a', .6)
+    for k, m in nk.items():
+        g, key = (('vert', 'cv') if k[0] == 'c' and k[1].isdigit() else ('muscle', 'scalene') if k.startswith('sca') else
+                  ('vein', k) if k.endswith('cv') or k in ('svc',) else ('artery', k))
+        vv, ff = decimate(m, 1500)
+        ee = pack(F, k, g, vv, ff, key=key); ee['layer'] = 'neck'
+        lay['meshes'].append(ee)
+    for n in (6,):
+        for s_ in 'RL':
+            vv, ff = decimate(load(RIB[s_][n - 1]), 1500)
+            ee = pack(F, f'rib{n}{s_}', 'rib', vv, ff, key=f'rib{n}'); ee['layer'] = 'rib'
+            lay['meshes'].append(ee)
+    vv, ff = decimate(load(THV['T6']), 1500)
+    ee = pack(F, 'T6', 'vert', vv, ff, key='T6'); ee['layer'] = 'vert'; lay['meshes'].append(ee)
+    print('nerve:', meas)
+    return meas
 
 
 if __name__ == '__main__':

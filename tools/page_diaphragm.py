@@ -5,10 +5,10 @@ import limbpage
 from limbpage import page, sec, viva, credit
 limbpage.MODE_NAMES.update({'parts': 'Parts', 'post': 'Lumbar origin', 'open': 'Openings', 'surfT': 'Thoracic surface', 'surfA': 'Abdominal surface',
                             'nerve': 'Nerve supply', 'cut': 'Cut section', 'quiz': 'Quiz'})
-limbpage.VIEW_NAMES.update({'ant': 'সামনে', 'post': 'পেছনে', 'sup': 'উপরে', 'inf': 'নিচে', 'rlat': 'ডান পাশ', 'llat': 'বাঁ পাশ', 'ainf': 'সামনে-নিচ'})
+limbpage.VIEW_NAMES.update({'ant': 'সামনে', 'post': 'পেছনে', 'sup': 'উপরে', 'inf': 'নিচে', 'rlat': 'ডান পাশ', 'llat': 'বাঁ পাশ', 'ainf': 'সামনে-নিচ', 'nfront': 'পুরো nerve পথ'})
 limbpage.LAYER_ROWS.update({'thor': ('#f0b8b2', 'Lungs, heart'), 'abd': ('#8d5a3c', 'Liver, stomach, spleen'), 'kid': ('#b0413e', 'Kidney, suprarenal'),
                             'great': ('#e0443e', 'IVC, aorta, oesophagus'), 'muscle': ('#8e2a23', 'Psoas, quadratus lumborum'), 'wall': ('#8e2a23', 'Transversus abdominis'),
-                            'rib': ('#e9e1cf', 'Ribs, cartilage, sternum'), 'vert': ('#d9d0bd', 'Vertebrae'), 'lig': ('#f1e7c8', 'Arcuate ligaments (স্কিম্যাটিক)')})
+                            'rib': ('#e9e1cf', 'Ribs'), 'stern': ('#9fd6cf', 'Sternum ও costal cartilage'), 'vert': ('#d9d0bd', 'Vertebrae'), 'lig': ('#f1e7c8', 'Arcuate ligaments (স্কিম্যাটিক)'), 'ntr': ('#ffe08a', 'Phrenic ও intercostal nerve (স্কিম্যাটিক)'), 'heart': ('#c97a6d', 'Heart'), 'neck': ('#4a78e0', 'Neck ও mediastinum-এর vessels, scalenus')})
 s = sec('s-sum', '''  <h2>এক নজরে</h2>
   <table class="cmp"><thead><tr><th></th><th>তথ্য</th></tr></thead><tbody>
    <tr><td>Origin</td><td>Sternal (xiphoid), costal (নিচের ছয় rib ও cartilage), vertebral: right crus L1–L3, left crus L1–L2, medial ও lateral arcuate ligament</td></tr>
@@ -55,8 +55,8 @@ s += sec('s-viva', '''  <h2>Minor opening</h2>
 page(os.path.join(os.path.dirname(__file__), '..', 'bones', 'diaphragm', 'index.html'), 'Diaphragm 3D অ্যাটলাস',
      'Diaphragm <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span>',
      'Origin অনুযায়ী অংশ, central tendon, তিন opening আর তাদের লেভেল, দুই পৃষ্ঠের সম্পর্ক, nerve supply; স্ক্যান থেকে মাপা।',
-     ['parts', 'post', 'open', 'surfT', 'surfA', 'nerve', 'cut', 'quiz'], ['ant', 'post', 'sup', 'inf', 'rlat', 'llat', 'ainf'],
-     ['thor', 'abd', 'kid', 'great', 'muscle', 'wall', 'rib', 'vert', 'lig'],
+     ['parts', 'post', 'open', 'surfT', 'surfA', 'nerve', 'cut', 'quiz'], ['ant', 'post', 'sup', 'inf', 'rlat', 'llat', 'ainf', 'nfront'],
+     ['ntr', 'heart', 'neck', 'thor', 'abd', 'kid', 'great', 'muscle', 'wall', 'rib', 'stern', 'vert', 'lig'],
      [('s-sum', 'এক নজরে'), ('s-dev', 'Development ও hernia'), ('s-viva', 'Minor opening ও viva'), ('s-credit', 'সূত্র')], s, start='parts',
      credit=credit('A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, Abdomen and its Walls: Diaphragm, পৃ. 146–149। নিজের ভাষায় লেখা।',
                    'Diaphragm আর চারপাশের সব structure স্ক্যানের। Central tendon-এর সীমানা আর তিনটা arcuate ligament স্ক্যানে নেই: মাপা বিন্দু ধরে স্কিম্যাটিক।'))
