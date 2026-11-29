@@ -55,6 +55,7 @@ const STR={
  aCT:{t:'Coeliac trunk',b:'Origin: abdominal aorta',d:`Abdominal aorta-র সামনে থেকে ওঠা ছোট মোটা শাখা; সঙ্গে সঙ্গে তিন ভাগ: left gastric, common hepatic, splenic। Stomach-এর সব artery সরাসরি বা ঘুরে এখান থেকে। ${DT('165')}`,l:['স্ক্যান থেকে মাপা পথ']},
  aSPL:{t:'Splenic artery',b:'Origin: coeliac trunk',d:`Coeliac trunk-এর সবচেয়ে বড় শাখা; pancreas-এর উপরের কিনারা ধরে আঁকাবাঁকা পথে বাঁয়ে spleen-এর hilum-এ (stomach bed-এর অংশ)। শাখা: short gastric, left gastro-epiploic, কখনো posterior gastric। ${DT('162, 166')}`,l:['স্ক্যান থেকে মাপা পথ']},
  aCHA:{t:'Common hepatic artery',b:'Origin: coeliac trunk',d:`Coeliac trunk থেকে ডানে; ভাগ হয় proper hepatic আর gastro-duodenal-এ। Datta: right gastric এর শাখা। ${DT('166')}`,l:['স্ক্যান থেকে মাপা পথ']},
+ aSPLup:{t:'Splenic artery: superior terminal branch',b:'Origin: splenic artery',d:'Spleen-এর hilum-এ splenic artery কয়েকটা terminal শাখায় ভাগ হয়; উপরেরটা থেকে short gastric artery-গুলো gastro-splenic ligament দিয়ে fundus-এ যায়।',l:[SCHN]},
  aPHA:{t:'Proper hepatic artery',b:'Origin: common hepatic artery',d:'Lesser omentum-এর ডান মুক্ত কিনারায় উপরে porta hepatis-এর দিকে; প্রায়ই right gastric এখান থেকে ওঠে।',l:[SCHN]},
  aGDA:{t:'Gastro-duodenal artery',b:'Origin: common hepatic artery',d:`Duodenum-এর প্রথম অংশের পেছন দিয়ে নামে; নিচের কিনারায় right gastro-epiploic আর superior pancreatico-duodenal-এ ভাগ। এর সাথে কোনো vein নেই। ${DT('166–167')}`,l:[SCHN]},
  aSPD:{t:'Superior pancreatico-duodenal artery',b:'Origin: gastro-duodenal artery',d:'Pancreas-এর head আর duodenum-এ যায় (stomach-এ নয়)।',l:[SCHN]},
@@ -78,7 +79,7 @@ const STR={
  smv:{t:'Superior mesenteric vein',b:'',d:'Right gastro-epiploic vein এতে মেশে।'},jej:{t:'Jejunum',b:'',d:''},ccL:{t:'Left costal cartilage',b:'',d:''},heart:{t:'Heart',b:'',d:''},lung:{t:'Left lung',b:'',d:''}};
 for(const k of ['T9','T10','T11','T12','L1','L2','L3'])STR[k]={t:k+' vertebra',b:'',d:''};
 for(let i=5;i<=10;i++)STR['rib'+i]={t:`Left ${i}th rib`,b:'',d:''};
-for(let j=0;j<4;j++)STR['aSG'+j]={t:'Short gastric artery',b:'Origin: splenic artery (শেষ শাখা)',d:TERR[3].d,l:[SCHN]};
+for(let j=0;j<4;j++)STR['aSG'+j]={t:'Short gastric artery',b:'Origin: splenic artery-র terminal শাখা (hilum-এ)',d:TERR[3].d,l:[SCHN]};
 const LMX={
  cardia:['Cardiac orifice',REG[17].d,()=>[`এই স্ক্যানে ${M.cardia.level}, ${dx(M.cardia)}; left rectus-এর সামনের পৃষ্ঠ থেকে প্রায় ${M.cardiaDepth} সেমি গভীরে`]],
  pylorusO:['Pyloric orifice',PARTS[5].d,()=>[`এই স্ক্যানে ${M.pylorus.level}, ${dx(M.pylorus)}`]],
