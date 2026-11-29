@@ -115,7 +115,7 @@ function addMesh(g,group,key,name,layer){
 for(const m of D.meshes){
  const g=geo(m);
  if(m.group==='bone'){
-  g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3),3));g.userData.r=m.r?dec(m.r,Uint8Array):new Uint8Array(g.attributes.position.count);g.userData.p=m.p?dec(m.p,Uint8Array):null;g.userData.t=m.t?dec(m.t,Uint8Array):null;
+  g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3),3));g.userData.r=m.r?dec(m.r,Uint8Array):new Uint8Array(g.attributes.position.count);g.userData.p=m.p?dec(m.p,Uint8Array):null;g.userData.t=m.t?dec(m.t,Uint8Array):null;g.userData.ch={};for(const k in (m.ch||{}))g.userData.ch[k]=dec(m.ch[k],Uint8Array);
   const bmat=B.boneLook?organic(new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:B.boneRough||.6,metalness:0,clearcoat:B.boneLook.cc??.3,clearcoatRoughness:.4,sheen:B.boneLook.sh??.3,sheenRoughness:.6,sheenColor:new THREE.Color('#ffffff')}),{f:.3,b:.3,m:.15,tr:.2,...B.boneLook},false):new THREE.MeshStandardMaterial({vertexColors:true,roughness:B.boneRough||.78,metalness:0});
   const mesh=new THREE.Mesh(g,bmat);mesh.name=m.name;mesh.userData={group:'bone'};scene.add(mesh);bone.push(mesh);
  } else {const mm=addMesh(g,m.group,m.key||m.name,m.name,m.layer);if(m.stage!=null)mm.userData.stage=m.stage}
@@ -149,6 +149,7 @@ boxes.forEach(b=>b.addEventListener('change',()=>{layerOn[b.dataset.layer]=b.che
 function note(t){if(!info.querySelector('.ld'))info.insertAdjacentHTML('beforeend',`<p class="ld" style="margin:8px 0 0;color:#7a4a35">${esc(t)}</p>`)}
 
 const paintKind=()=>(B.modes[mode]||{}).paint||(mode==='parts'?'parts':mode==='att'?'reg':null);
+const CHM=()=>(B.CH||{})[(B.modes[mode]||{}).chan]||{},CHA=g=>(g.userData.ch||{})[(B.modes[mode]||{}).chan];
 function RM(x){const m=(B.modes[mode]||{}).regMap;return m&&m[x]!=null?m[x]:x}
 function paint(){
  const focus=sel&&sel.reg,pk=paintKind();
@@ -157,6 +158,7 @@ function paint(){
   for(let i=0;i<r.length;i++){
    const inner=B.innerP!==false&&pa&&pa[i]>=10;let col=inner?INNER_C:BONE_C;
    if(pk==='parts')col=pa?tmp.set(B.PARTS[pa[i]]?.c||'#ccc'):pc;
+   else if(pk==='ch'&&CHA(g)&&CHM()[CHA(g)[i]]){const q=CHA(g)[i];col=tmp.set(CHM()[q].c);if(focus&&q!==focus)col.lerp(BONE_C,.75)}
    else if(pk==='terr'&&tt&&B.TERR[tt[i]]){col=tmp.set(B.TERR[tt[i]].c);if(inner)col.lerp(INNER_C,.5);if(focus&&tt[i]!==focus)col.lerp(BONE_C,.75)}
    else if(pk==='reg'&&r[i]&&B.REG[RM(r[i])]){const q=RM(r[i]);col=tmp.set(B.REG[q].c);if(focus&&q!==focus)col.lerp(BONE_C,.78)}
    else if(pk!=='reg'&&pk!=='parts'&&r[i]&&(r[i]===8||B.REG[r[i]]?.lm))col=tmp.set(B.REG[r[i]].c);
@@ -277,6 +279,7 @@ function setMode(m){tapShow(null);
  else if(m==='att')legend.innerHTML='<div class="legend">'+Object.entries(B.REG).map(([k,o])=>`<button data-reg="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
  else if(M.legend)legend.innerHTML=(M.cuts?cutBar(M):'')+(M.paint==='terr'?'<div class="legend" style="margin-bottom:8px">'+Object.entries(B.TERR).map(([k,o])=>`<button data-terr="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>':'')+'<div class="legend">'+M.legend.map(([k,c])=>`<button data-str="${k}"><span class="sw" style="background:${c}"></span>${B.STR[k].t}</button>`).join('')+'</div>';
  else if(M.paint==='reg')legend.innerHTML='<div class="legend">'+Object.entries(B.REG).map(([k,o])=>`<button data-reg="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
+ else if(M.paint==='ch')legend.innerHTML='<div class="legend">'+Object.entries(CHM()).map(([k,o])=>`<button data-chv="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
  else if(M.paint==='terr')legend.innerHTML='<div class="legend">'+Object.entries(B.TERR).map(([k,o])=>`<button data-terr="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
  else if(m==='rel')legend.innerHTML='<div class="legend">'+B.relLegend.map(([k,c])=>`<button data-str="${k}"><span class="sw" style="background:${c}"></span>${B.STR[k].t}</button>`).join('')+'</div>';
  else if(m==='quiz'||m==='side'||m==='which')legend.innerHTML='<div class="quiz" id="qz"></div>';
@@ -300,6 +303,7 @@ legend.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.part)card('Part',B.PARTS[b.dataset.part]);
  if(b.dataset.reg){const k=+b.dataset.reg;if(B.REG[k].k||mode==='att'){showMuscle(k);if(B.muscleView)flyView(B.muscleView(k))}else{sel={reg:k};card(B.regLabel||'Part',B.REG[k]);paint();if(B.REG[k].view)flyView(B.REG[k].view)}}
+ if(b.dataset.chv){const k=+b.dataset.chv;sel={reg:k};card((B.modes[mode]||{}).chLabel||'',CHM()[k]);paint()}
  if(b.dataset.terr){const k=+b.dataset.terr;sel={reg:k};card(B.terrLabel||'রক্ত সরবরাহ',B.TERR[k]);paint();highlight(B.TERR[k].k)}
  if(b.dataset.cut)setCut(b.dataset.cut);
  if(b.dataset.str)showStr(b.dataset.str);
@@ -352,6 +356,7 @@ renderer.domElement.addEventListener('pointerup',e=>{
  if(ud.group==='bone'){
   const pk=paintKind();
   if(pk==='reg'&&mode!=='att'){const reg=RM(h.object.geometry.userData.r[h.face.a]);if(reg&&B.REG[reg]){sel={reg};card(B.regLabel||'Part',B.REG[reg]);paint();tapShow(h.point,B.REG[reg].t)}else if(part){card('Part',part);tapShow(h.point,part.t)}return}
+  if(pk==='ch'){const A=CHA(h.object.geometry),q=A?A[h.face.a]:0,o=CHM()[q];if(o){sel={reg:q};card((B.modes[mode]||{}).chLabel||'',o);paint();tapShow(h.point,o.t)}return}
   if(pk==='terr'){const t=h.object.geometry.userData.t[h.face.a];if(B.TERR[t]){sel={reg:t};card(B.terrLabel||'Blood supply',B.TERR[t]);paint();highlight(B.TERR[t].k);tapShow(h.point,B.TERR[t].t)}return}
   if(mode!=='att'){if(part){card(B.partLabel||'Part',part);tapShow(h.point,part.t)}return}
   const reg=h.object.geometry.userData.r[h.face.a];
