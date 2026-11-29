@@ -64,6 +64,9 @@ class Tubes:
 
     def raw(self, key, P, col, r, layer, group, mk=None, show=None, caps=True):
         F = self.F
+        P = np.asarray(P, float)
+        if len(P) < 2 or np.linalg.norm(P[-1] - P[0]) < .5 and len(P) < 4:
+            return
         self.pts[key] = P
         self.lay['tubes'].append(dict(key=key, layer=layer, group=group, col=col, r=round(float(r), 2), pts=F.tf(P).round(2).tolist()))
         self.lay['anchors'][key] = F.tf(P[len(P) // 2]).round(2).tolist()
