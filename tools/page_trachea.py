@@ -22,7 +22,7 @@ s = sec('s-sum', '''  <h2>এক নজরে: right বনাম left principal
    <li><b>ভেতরের ব্যাস:</b> adult-এ ১২ মিমি; newborn-এ ৩ মিমি, ৩ বছর পর্যন্ত একই, তারপর ১২ বছর পর্যন্ত প্রতি বছর ১ মিমি বাড়ে। Intubation-এর tube বাছাইয়ে দরকার। (পৃ. 46)</li>
    <li><b>Cartilage:</b> ১৬–২০টা C-আকৃতির hyaline ring, পেছনে trachealis। (পৃ. 47)</li>
    <li><b>Lining:</b> ciliated pseudostratified columnar, goblet cell-সহ; mucociliary escalator। (পৃ. 47)</li>
-   <li><b>রক্ত:</b> প্রধানত inferior thyroid artery; bifurcation-এ bronchial artery। শিরা inferior thyroid vein-এ। Lymph: pretracheal ও paratracheal node। (পৃ. 47–48)</li>
+   <li><b>রক্ত:</b> প্রধানত inferior thyroid artery; bifurcation-এ bronchial artery। vein inferior thyroid vein-এ। Lymph: pretracheal ও paratracheal node। (পৃ. 47–48)</li>
    <li><b>Nerve:</b> vagus ও recurrent laryngeal (motor, secretomotor, sensory); sympathetic T1–T5। (পৃ. 48)</li>
    <li><b>Development:</b> laryngotracheal tube, foregut-এর ventral diverticulum। (পৃ. 48)</li>
   </ul>''')

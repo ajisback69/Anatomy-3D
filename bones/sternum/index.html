@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>স্টার্নাম 3D অ্যাটলাস</title>
+<title>Sternum 3D অ্যাটলাস</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../viewer/viewer.css">
@@ -15,16 +15,16 @@
 
 <section class="band stage">
  <div class="wrap">
-  <h1>স্টার্নাম <span style="font-weight:500;opacity:.8">· Sternum</span></h1>
+  <h1>Sternum <span style="font-weight:500;opacity:.8">· Sternum</span></h1>
   <p class="lead">আসল মানুষের স্ক্যান থেকে বানানো হাড়। ঘুরিয়ে দেখুন, পিনে ট্যাপ করুন, আর বইয়ের প্রতিটা পয়েন্ট হাড়ের ঠিক কোথায় তা নিজের চোখে মিলিয়ে নিন।</p>
   <div class="grid">
    <div>
     <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
     <div class="bar" role="group" aria-label="মোড">
      <button class="btn" data-mode="parts" aria-pressed="false">অংশ</button>
-     <button class="btn" data-mode="lm" aria-pressed="true">ল্যান্ডমার্ক</button>
-     <button class="btn" data-mode="att" aria-pressed="false">মাসল</button>
-     <button class="btn" data-mode="rel" aria-pressed="false">রিলেশন</button>
+     <button class="btn" data-mode="lm" aria-pressed="true">landmark</button>
+     <button class="btn" data-mode="att" aria-pressed="false">muscle</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">relation</button>
      <button class="btn" data-mode="level" aria-pressed="false">লেভেল</button>
      <button class="btn" data-mode="quiz" aria-pressed="false">কুইজ</button>
     </div>
@@ -36,15 +36,15 @@
      <button class="btn" data-view="obl">তির্যক</button>
     </div>
     <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
-     <label class="tog"><input type="checkbox" data-layer="rib"> পাঁজর ও কার্টিলেজ</label>
-     <label class="tog"><input type="checkbox" data-layer="clav"> ক্ল্যাভিকল</label>
-     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>মাসল</label>
-     <label class="tog"><input type="checkbox" data-layer="artery"><i class="dot" style="background:#e0443e"></i>আর্টারি</label>
-     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#4a78e0"></i>ভেইন</label>
-     <label class="tog"><input type="checkbox" data-layer="nerve"><i class="dot" style="background:#f2c230"></i>নার্ভ</label>
-     <label class="tog"><input type="checkbox" data-layer="lymph"><i class="dot" style="background:#5cc27a"></i>লিম্ফ নোড</label>
-     <label class="tog"><input type="checkbox" data-layer="organ"><i class="dot" style="background:#c9706a"></i>হৃৎপিণ্ড, ফুসফুস, থাইমাস</label>
-     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>কশেরুকা</label>
+     <label class="tog"><input type="checkbox" data-layer="rib"> পাঁজর ও cartilage</label>
+     <label class="tog"><input type="checkbox" data-layer="clav"> clavicle</label>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>muscle</label>
+     <label class="tog"><input type="checkbox" data-layer="artery"><i class="dot" style="background:#e0443e"></i>artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#4a78e0"></i>vein</label>
+     <label class="tog"><input type="checkbox" data-layer="nerve"><i class="dot" style="background:#f2c230"></i>nerve</label>
+     <label class="tog"><input type="checkbox" data-layer="lymph"><i class="dot" style="background:#5cc27a"></i>lymph node</label>
+     <label class="tog"><input type="checkbox" data-layer="organ"><i class="dot" style="background:#c9706a"></i>heart, lung, thymus</label>
+     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>vertebra</label>
     </div>
    </div>
    <div class="side">
@@ -56,21 +56,21 @@
 </section>
 
 <nav class="nav" aria-label="বিভাগ"><div class="scroll">
- <a href="#hold">কীভাবে ধরবেন</a><a href="#features">ফিচার</a><a href="#joints">আর্টিকুলেশন</a><a href="#attach">অ্যাটাচমেন্ট</a><a href="#relations">রিলেশন</a><a href="#louis">অ্যাঙ্গেল অফ লুইস ও লেভেল</a><a href="#clinical">ক্লিনিক্যাল</a><a href="#ossi">অসিফিকেশন</a><a href="#viva">ভাইভা</a><a href="#credit">সূত্র</a>
+ <a href="#hold">কীভাবে ধরবেন</a><a href="#features">ফিচার</a><a href="#joints">articulation</a><a href="#attach">attachment</a><a href="#relations">relation</a><a href="#louis">angle অফ লুইস ও লেভেল</a><a href="#clinical">clinical</a><a href="#ossi">ossification</a><a href="#viva">ভাইভা</a><a href="#credit">সূত্র</a>
 </div></nav>
 
 <section class="band sec" id="hold"><div class="wrap two">
  <div>
   <h2>হাড়টা হাতে নিয়ে কীভাবে ধরবেন</h2>
-  <p>স্টার্নাম একটা <b>লম্বা, চ্যাপ্টা (flat) হাড়</b>, বুকের সামনের দেয়ালের মাঝখানে থাকে। তিন অংশ, উপর থেকে নিচে: manubrium, body আর xiphoid process। স্টার্নাম জোড়াহীন, তাই এর ডান-বাম নেই; শুধু উপর-নিচ আর সামনে-পেছন ঠিক করতে হয়।</p>
+  <p>sternum একটা <b>লম্বা, চ্যাপ্টা (flat) হাড়</b>, বুকের সামনের দেয়ালের মাঝখানে থাকে। তিন অংশ, উপর থেকে নিচে: manubrium, body আর xiphoid process। sternum জোড়াহীন, তাই এর ডান-বাম নেই; শুধু উপর-নিচ আর সামনে-পেছন ঠিক করতে হয়।</p>
   <ol class="steps">
    <li><b>উপর-নিচ:</b> চওড়া, মোটা manubrium উপরে; সবচেয়ে ছোট xiphoid নিচে।</li>
    <li><b>সামনে-পেছন:</b> manubrium-এর পাশাপাশি উত্তল anterior surface সামনে; সামান্য অবতল posterior surface পেছনে।</li>
-   <li><b>মিলিয়ে নিন:</b> উপরের বর্ডারের মাঝে jugular notch, দুপাশে ডিম্বাকার clavicular notch।</li>
+   <li><b>মিলিয়ে নিন:</b> উপরের border-এর মাঝে jugular notch, দুপাশে ডিম্বাকার clavicular notch।</li>
    <li><b>হেলানো:</b> manubrium-এর anterior surface নিচে-সামনে হেলানো, আর body-র সামনের পৃষ্ঠ একটু উপরে মুখ করা। মডেলটা শরীরে যেভাবে থাকে সেভাবেই রাখা।</li>
   </ol>
   <p class="ref">Datta I, পৃ. ১৪–১৫</p>
-  <div class="bar"><button class="btn" id="holdBtn" style="color:var(--ink);border-color:var(--line);background:var(--card)">মডেলকে অ্যানাটমিক্যাল পজিশনে আনুন</button></div>
+  <div class="bar"><button class="btn" id="holdBtn" style="color:var(--ink);border-color:var(--line);background:var(--card)">মডেলকে anatomical পজিশনে আনুন</button></div>
  </div>
  <div class="card">
   <h3 style="margin-top:0">এই মডেলের মাপ (মিলিমিটার)</h3>
@@ -83,7 +83,7 @@
 
 <section class="band sec" id="features"><div class="wrap">
  <h2>তিনটি অংশ ও তাদের ফিচার</h2>
- <p>Upper seven pair রিব আর তাদের cartilage দিয়ে স্টার্নাম থোরাসিক কশেরুকার সাথে যুক্ত। Manubrium দুপাশে clavicle-এর সাথে জোড়া লাগে আর হাতের ভার নেয়। তাই স্টার্নাম axial আর appendicular skeleton-এর সংযোগস্থলে। (Datta I, পৃ. ১৪)</p>
+ <p>Upper seven pair rib আর তাদের cartilage দিয়ে sternum thoracic vertebra-র সাথে যুক্ত। Manubrium দুপাশে clavicle-এর সাথে জোড়া লাগে আর হাতের ভার নেয়। তাই sternum axial আর appendicular skeleton-এর সংযোগস্থলে। (Datta I, পৃ. ১৪)</p>
  <div class="two">
   <div class="card"><h3 style="margin-top:0">Manubrium sterni (prosternum)</h3><ul>
    <li>মোটামুটি চতুর্ভুজাকার; উপরে চওড়া ও মোটা। T3 আর T4-এর body-র সামনে।</li>
@@ -105,13 +105,13 @@
   <div class="card"><h3 style="margin-top:0">Body (mesosternum)</h3><ul>
    <li>Manubrium-এর চেয়ে লম্বা, সরু, পাতলা; চারটি sternebra জুড়ে তৈরি; T5–T8-এর সামনে। দৈর্ঘ্য manubrium-এর মোটামুটি দ্বিগুণ।</li>
    <li><b>প্রস্থ:</b> costal notch-এর জন্য কিনারা ঢেউখেলানো; 5th costal cartilage-এর লেভেলে সবচেয়ে চওড়া, তারপর নিচে সরু।</li>
-   <li><b>Sternal foramen:</b> কখনো 3rd আর 4th sternebra-র মাঝে, অসিফিকেশনের ত্রুটিতে; সাধারণত ক্লিনিক্যাল গুরুত্ব নেই।</li>
-   <li><b>Upper end:</b> sternal angle-এ manubrium-এর সাথে, T4-এর নিচের বর্ডারের লেভেলে।</li>
-   <li><b>Lower end:</b> xiphisternal joint, T8 আর T9-এর মাঝের ডিস্কের লেভেলে।</li>
+   <li><b>Sternal foramen:</b> কখনো 3rd আর 4th sternebra-র মাঝে, ossification-এর ত্রুটিতে; সাধারণত clinical গুরুত্ব নেই।</li>
+   <li><b>Upper end:</b> sternal angle-এ manubrium-এর সাথে, T4-এর নিচের border-এর লেভেলে।</li>
+   <li><b>Lower end:</b> xiphisternal joint, T8 আর T9-এর মাঝের disc-এর লেভেলে।</li>
    <li><b>Lateral border:</b>
     <ul>
      <li>3rd–6th cartilage-এর চারটা পূর্ণ notch; উপরে 2nd আর নিচে 7th-এর অর্ধেক notch।</li>
-     <li>True রিবের cartilage সেগমেন্টের জোড়ায় লাগে, শুধু 1st আর 6th ছাড়া।</li>
+     <li>True rib-এর cartilage segment-এর জোড়ায় লাগে, শুধু 1st আর 6th ছাড়া।</li>
      <li>Notch-এর মাঝের কিনারায় anterior intercostal membrane আর intercostalis internus।</li>
     </ul></li>
    <li><b>Anterior surface:</b> প্রায় চ্যাপ্টা, একটু উপরে মুখ করা। তিনটি transverse ridge; দুপাশে pectoralis major।</li>
@@ -129,51 +129,51 @@
 </div></section>
 
 <section class="band sec" id="joints"><div class="wrap">
- <h2>আর্টিকুলেশন: কোন জয়েন্ট কী ধরনের</h2>
- <table class="stack"><thead><tr><th>জয়েন্ট</th><th>যাদের মধ্যে</th><th>ধরন</th></tr></thead><tbody>
+ <h2>articulation: কোন joint কী ধরনের</h2>
+ <table class="stack"><thead><tr><th>joint</th><th>যাদের মধ্যে</th><th>ধরন</th></tr></thead><tbody>
   <tr><td>Sternoclavicular</td><td>Clavicular notch ও clavicle-এর sternal end</td><td>Synovial, saddle আকারের, মাঝে articular disc</td></tr>
   <tr><td>1st chondrosternal</td><td>Manubrium ও 1st costal cartilage</td><td>Primary cartilaginous; সাধারণত ২৫ বছরের পর হাড়ে পরিণত হয়</td></tr>
-  <tr><td>2nd থেকে 7th chondrosternal</td><td>Costal cartilage ও স্টার্নামের notch</td><td>Synovial</td></tr>
+  <tr><td>2nd থেকে 7th chondrosternal</td><td>Costal cartilage ও sternum-এর notch</td><td>Synovial</td></tr>
   <tr><td>Manubriosternal</td><td>Manubrium ও body</td><td>Secondary cartilaginous; প্রায় ৬০ বছরের পর হাড়ে পরিণত হতে পারে</td></tr>
   <tr><td>Xiphisternal</td><td>Body ও xiphoid</td><td>৪০ বছরের পর হাড়ে পরিণত হয়</td></tr>
  </tbody></table>
  <p class="ref">Datta I, পৃ. ১১, ১৪, ১৬</p>
- <p class="note" style="margin-top:10px">মডেলের costal notch-গুলো আঁকা নয়: আসল costal cartilage যেখানে স্টার্নামকে ছোঁয়, সেখানে মার্ক। তাই 2nd notch মডেলেও manubrium আর body দুটোতে ভাগ, 7th body আর xiphoid-এর মাঝে, ঠিক Datta-র বর্ণনার মতো।</p>
+ <p class="note" style="margin-top:10px">মডেলের costal notch-গুলো আঁকা নয়: আসল costal cartilage যেখানে sternum-কে ছোঁয়, সেখানে মার্ক। তাই 2nd notch মডেলেও manubrium আর body দুটোতে ভাগ, 7th body আর xiphoid-এর মাঝে, ঠিক Datta-র বর্ণনার মতো।</p>
 </div></section>
 
 <section class="band sec" id="attach"><div class="wrap">
- <h2>মাসল ও লিগামেন্ট অ্যাটাচমেন্ট</h2>
- <table class="stack"><thead><tr><th>অংশ</th><th>পৃষ্ঠ বা বর্ডার</th><th>কী লাগে</th></tr></thead><tbody id="attTable"></tbody></table>
+ <h2>muscle ও ligament attachment</h2>
+ <table class="stack"><thead><tr><th>অংশ</th><th>পৃষ্ঠ বা border</th><th>কী লাগে</th></tr></thead><tbody id="attTable"></tbody></table>
  <p class="ref">Datta I, পৃ. ১৪–১৬</p>
- <p class="note" style="margin-top:10px">3D মডেলের রঙিন জায়গাগুলো হাতে আঁকা নয়: একই স্ক্যানের আসল মাসল হাড়ের যেখানে ২.৫ মিমি-র মধ্যে আসে, সেখানে রং। স্ক্যানে sternohyoid-এর ছোঁয়া manubrium-এর পেছনে উপরে-পাশে, Datta-র বর্ণনার সাথে মেলে (clavicular notch-এর কাছে অল্প fibre)।</p>
+ <p class="note" style="margin-top:10px">3D মডেলের রঙিন জায়গাগুলো হাতে আঁকা নয়: একই স্ক্যানের আসল muscle হাড়ের যেখানে ২.৫ মিমি-র মধ্যে আসে, সেখানে রং। স্ক্যানে sternohyoid-এর ছোঁয়া manubrium-এর পেছনে উপরে-পাশে, Datta-র বর্ণনার সাথে মেলে (clavicular notch-এর কাছে অল্প fibre)।</p>
 </div></section>
 
 <section class="band sec" id="relations"><div class="wrap">
- <h2>রিলেশন: স্টার্নামের সামনে, পেছনে ও পাশে কী আছে</h2>
+ <h2>relation: sternum-এর সামনে, পেছনে ও পাশে কী আছে</h2>
  <div class="two">
   <div class="card"><h3 style="margin-top:0">Manubrium-এর পেছনে</h3><ol class="steps">
-   <li>প্রথমে দুই ফুসফুস আর pleural sac-এর anterior margin, clavicular notch থেকে sternal angle-এর মাঝ পর্যন্ত তির্যক রেখায়।</li>
+   <li>প্রথমে দুই lung আর pleural sac-এর anterior margin, clavicular notch থেকে sternal angle-এর মাঝ পর্যন্ত তির্যক রেখায়।</li>
    <li>তার নিচে, <b>নিচের অর্ধেকে:</b> arch of aorta।</li>
    <li><b>উপরের অর্ধেকে:</b> তির্যকভাবে left brachiocephalic vein; তার পেছনে brachiocephalic trunk, left common carotid আর left subclavian artery।</li></ol>
    <p class="ref">Datta I, পৃ. ১৫</p>
-   <p class="note">থাইমাস আর jugular notch-এর পেছনের trachea সাধারণ বই থেকে; মডেলে স্ক্যান থেকে দেখানো।</p></div>
+   <p class="note">thymus আর jugular notch-এর পেছনের trachea সাধারণ বই থেকে; মডেলে স্ক্যান থেকে দেখানো।</p></div>
   <div class="card"><h3 style="margin-top:0">Body-র পেছনে</h3><ul>
-   <li><b>ডান ফুসফুস ও pleura:</b> পাতলা anterior border মধ্যরেখার ডানে, পুরো দৈর্ঘ্য জুড়ে।</li>
-   <li><b>বাম ফুসফুস ও pleura:</b> শুধু উপরের দুই সেগমেন্টের বাম অর্ধেকে।</li>
-   <li><b>Pericardium ও হৃৎপিণ্ড:</b> 4th cartilage-এ বাম ফুসফুস আর pleura বাইরে সরে যায়, তাই নিচের দুই সেগমেন্টের বাম অর্ধেক সরাসরি হৃৎপিণ্ড-ঢাকা pericardium-এর সাথে লেগে থাকে।</li></ul>
+   <li><b>ডান lung ও pleura:</b> পাতলা anterior border মধ্যরেখার ডানে, পুরো দৈর্ঘ্য জুড়ে।</li>
+   <li><b>বাম lung ও pleura:</b> শুধু উপরের দুই segment-এর বাম অর্ধেকে।</li>
+   <li><b>Pericardium ও heart:</b> 4th cartilage-এ বাম lung আর pleura বাইরে সরে যায়, তাই নিচের দুই segment-এর বাম অর্ধেক সরাসরি heart-ঢাকা pericardium-এর সাথে লেগে থাকে।</li></ul>
    <p class="ref">Datta I, পৃ. ১৫</p></div>
-  <div class="card"><h3 style="margin-top:0">পাশের বর্ডার বরাবর</h3><ul>
+  <div class="card"><h3 style="margin-top:0">পাশের border বরাবর</h3><ul>
    <li><b>Internal thoracic artery:</b> subclavian artery-র প্রথম অংশ থেকে; sternal margin থেকে প্রায় 1.25 cm বাইরে উপরের ছয়টা costal cartilage-এর পেছনে নামে, 6th space-এ superior epigastric আর musculophrenic-এ ভাগ হয়।</li>
-   <li><b>Internal thoracic vein:</b> আর্টারির ভেতরে, brachiocephalic vein-এ খোলে।</li>
-   <li><b>Parasternal lymph node:</b> এই ভেসেল বরাবর।</li>
+   <li><b>Internal thoracic vein:</b> artery-র ভেতরে, brachiocephalic vein-এ খোলে।</li>
+   <li><b>Parasternal lymph node:</b> এই vessel বরাবর।</li>
    <li><b>Intercostal nerve (T2–T6):</b> sternal border-এর কাছে anterior cutaneous branch হয়।</li></ul>
    <p class="note">এই কার্ডের তথ্য সাধারণ বই থেকে; Datta-র এই হাড়ের অধ্যায়ে নেই।</p></div>
-  <div class="card"><h3 style="margin-top:0">স্টার্নামের নিজের সাপ্লাই</h3><ul>
-   <li><b>আর্টারি:</b> internal thoracic artery-র sternal ও perforating শাখা।</li>
-   <li><b>নার্ভ:</b> intercostal nerve-এর anterior cutaneous branch। Body ব্যথায় সংবেদনশীল, তাই অজ্ঞান রোগীর জ্ঞান ফেরাতে আঙুলের গাঁট দিয়ে স্টার্নাম ঘষা হয় (sternal rub) (Datta I, পৃ. ১৬)।</li>
-   <li><b>লিম্ফ:</b> parasternal node; স্তনের medial অংশের ক্যান্সার এ পথে ছড়াতে পারে।</li></ul></div>
+  <div class="card"><h3 style="margin-top:0">sternum-এর নিজের সাপ্লাই</h3><ul>
+   <li><b>artery:</b> internal thoracic artery-র sternal ও perforating শাখা।</li>
+   <li><b>nerve:</b> intercostal nerve-এর anterior cutaneous branch। Body ব্যথায় সংবেদনশীল, তাই অজ্ঞান রোগীর জ্ঞান ফেরাতে আঙুলের গাঁট দিয়ে sternum ঘষা হয় (sternal rub) (Datta I, পৃ. ১৬)।</li>
+   <li><b>lymph:</b> parasternal node; স্তনের medial অংশের cancer এ পথে ছড়াতে পারে।</li></ul></div>
  </div>
- <p class="note" style="margin-top:12px">3D মডেলে aorta ও তার শাখা, SVC, brachiocephalic vein, হৃৎপিণ্ড, ফুসফুস, থাইমাস, ট্র্যাকিয়া আর মাসল স্ক্যান থেকে নেওয়া। Internal thoracic vessel, intercostal nerve আর parasternal node স্কিম্যাটিক।</p>
+ <p class="note" style="margin-top:12px">3D মডেলে aorta ও তার শাখা, SVC, brachiocephalic vein, heart, lung, thymus, trachea আর muscle স্ক্যান থেকে নেওয়া। Internal thoracic vessel, intercostal nerve আর parasternal node স্কিম্যাটিক।</p>
 </div></section>
 
 <section class="band sec" id="louis"><div class="wrap two">
@@ -181,11 +181,11 @@
   <h2>Sternal angle (Angle of Louis)</h2>
   <p>Manubrium আর body একটু আলাদা সমতলে থাকে, তাই manubriosternal joint-এ সামনে উঁচু একটা কোণ তৈরি হয়।</p>
   <ul>
-   <li><b>লেভেল:</b> T4-এর নিচের বর্ডার।</li>
-   <li><b>রিব গোনা:</b> দুপাশে 2nd costal cartilage জোড়া লাগে, তাই এখান থেকে রিব গোনা হয়।</li>
+   <li><b>লেভেল:</b> T4-এর নিচের border।</li>
+   <li><b>rib গোনা:</b> দুপাশে 2nd costal cartilage জোড়া লাগে, তাই এখান থেকে rib গোনা হয়।</li>
    <li><b>Dermatome:</b> উপরে C4 আর নিচে T2 dermatome-এর জোড়ার রেখা।</li>
-   <li><b>নড়াচড়া:</b> শ্বাসের সময় স্টার্নাম এই জয়েন্টে সামনে-পেছনে নড়ে।</li>
-   <li><b>বয়সে:</b> প্রায় ৬০ বছরের পর জয়েন্টটা হাড়ে পরিণত হতে পারে।</li>
+   <li><b>নড়াচড়া:</b> শ্বাসের সময় sternum এই joint-এ সামনে-পেছনে নড়ে।</li>
+   <li><b>বয়সে:</b> প্রায় ৬০ বছরের পর joint-টা হাড়ে পরিণত হতে পারে।</li>
   </ul>
   <p class="ref">Datta I, পৃ. ১১, ১৪, ১৬, ২০</p>
  </div>
@@ -197,26 +197,26 @@
   <li>Pulmonary trunk দুভাগ হয়।</li>
   <li>Ligamentum arteriosum থাকে; left recurrent laryngeal nerve aorta-র নিচ দিয়ে ঘুরে যায়।</li>
   <li>Thoracic duct ডান থেকে বামে সরে আসে।</li></ul>
-  <h3>স্ক্যানে মেপে দেখা ভার্টিব্রাল লেভেল</h3><p class="note" id="levelNote" style="margin:0"></p></div>
+  <h3>স্ক্যানে মেপে দেখা vertebral লেভেল</h3><p class="note" id="levelNote" style="margin:0"></p></div>
 </div></section>
 
 <section class="band sec" id="clinical"><div class="wrap two">
  <div class="card"><h3 style="margin-top:0">Sternal puncture</h3>
-  <p>বড় সুই স্টার্নামের cortex দিয়ে ঢুকিয়ে red bone marrow নিয়ে পরীক্ষা করা হয় (Datta I, পৃ. ১৬)।</p>
-  <p><b>সাবধানতা (সাধারণ বই থেকে):</b> পেছনে aorta, great vessels আর হৃৎপিণ্ড থাকে, তাই guard লাগানো সুই দিয়ে শুধু সামনের cortex পার করতে হয়। Sternal foramen থাকলে বিপদ বেশি।</p></div>
+  <p>বড় সুই sternum-এর cortex দিয়ে ঢুকিয়ে red bone marrow নিয়ে পরীক্ষা করা হয় (Datta I, পৃ. ১৬)।</p>
+  <p><b>সাবধানতা (সাধারণ বই থেকে):</b> পেছনে aorta, great vessels আর heart থাকে, তাই guard লাগানো সুই দিয়ে শুধু সামনের cortex পার করতে হয়। Sternal foramen থাকলে বিপদ বেশি।</p></div>
  <div class="card"><h3 style="margin-top:0">অন্যান্য</h3><ul>
-  <li><b>Pectus excavatum (funnel chest):</b> স্টার্নামের নিচের প্রান্ত বসে যায়, xiphoid সামনে উঁচু হয়। হৃৎপিণ্ড বামে সরে, বাম ফুসফুস ফুলতে পারে না, ফলে শ্বাসকষ্ট আর cyanosis হয়।</li>
-  <li><b>Pectus carinatum (pigeon chest):</b> স্টার্নাম সামনে উঁচু, দুপাশ চ্যাপ্টা; rickets-এ দেখা যায়, সাথে costochondral junction-এ rickety rosary।</li>
+  <li><b>Pectus excavatum (funnel chest):</b> sternum-এর নিচের প্রান্ত বসে যায়, xiphoid সামনে উঁচু হয়। heart বামে সরে, বাম lung ফুলতে পারে না, ফলে শ্বাসকষ্ট আর cyanosis হয়।</li>
+  <li><b>Pectus carinatum (pigeon chest):</b> sternum সামনে উঁচু, দুপাশ চ্যাপ্টা; rickets-এ দেখা যায়, সাথে costochondral junction-এ rickety rosary।</li>
   <li><b>Sternal rub:</b> অজ্ঞান রোগীর জ্ঞান ফেরাতে আঙুলের গাঁট দিয়ে body ঘষা হয়।</li>
-  <li><b>Midline sternotomy:</b> middle আর superior mediastinum-এ পৌঁছাতে স্টার্নাম মাঝ বরাবর কাটা হয়।</li>
+  <li><b>Midline sternotomy:</b> middle আর superior mediastinum-এ পৌঁছাতে sternum মাঝ বরাবর কাটা হয়।</li>
   <li><b>Foramen of Morgagni:</b> diaphragm-এর sternal slip জন্মগতভাবে না থাকলে xiphoid আর diaphragm-এর মাঝে ফাঁক তৈরি হয়, সেখান দিয়ে retrosternal diaphragmatic hernia হতে পারে।</li>
-  <li><b>Ectopia cordis:</b> দুই cartilaginous sternal plate একেবারে জোড়া না লাগলে হৃৎপিণ্ড বাইরে উন্মুক্ত থাকে।</li></ul>
+  <li><b>Ectopia cordis:</b> দুই cartilaginous sternal plate একেবারে জোড়া না লাগলে heart বাইরে উন্মুক্ত থাকে।</li></ul>
   <p class="ref">Datta I, পৃ. ১৬</p></div>
 </div></section>
 
 <section class="band sec" id="ossi"><div class="wrap">
- <h2>অসিফিকেশন</h2>
- <p>মধ্যরেখা বরাবর দুটো cartilaginous plate জোড়া লেগে স্টার্নাম তৈরি হয়। Manubrium আর প্রতিটা sternebra-র জন্য আলাদা primary center থাকে।</p>
+ <h2>ossification</h2>
+ <p>মধ্যরেখা বরাবর দুটো cartilaginous plate জোড়া লেগে sternum তৈরি হয়। Manubrium আর প্রতিটা sternebra-র জন্য আলাদা primary center থাকে।</p>
  <table class="stack"><thead><tr><th>অংশ</th><th>সেন্টার</th><th>কখন দেখা দেয়</th></tr></thead><tbody>
   <tr><td>Manubrium</td><td>১ থেকে ৩টা</td><td>গর্ভাবস্থার 5ম মাস</td></tr>
   <tr><td>1st ও 2nd sternebra</td><td>প্রতিটায় একটা</td><td>গর্ভাবস্থার 5ম মাস</td></tr>
@@ -240,8 +240,8 @@
 <section class="band" id="credit"><div class="wrap">
  <h2>সূত্র ও লাইসেন্স</h2>
  <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part-I, The Thoracic Cage, পৃ. ১১, ১৪–১৬, ২০। "সাধারণ বই থেকে" লেখা অংশগুলো এই অধ্যায়ে নেই (BD Chaurasia, Snell, Gray's)।</p>
- <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI ডেটা থেকে তৈরি। মেশ হালকা করা (decimated), ল্যান্ডমার্ক মেশ থেকে মাপা।</p>
- <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে অ্যানাটমি বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI ডেটা থেকে তৈরি। মেশ হালকা করা (decimated), landmark মেশ থেকে মাপা।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
 </div></section>
 
 <script src="content.js"></script>

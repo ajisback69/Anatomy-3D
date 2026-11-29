@@ -79,7 +79,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.pin{transition:none}}
 
-/* ল্যান্ডমার্ক মার্ক: আকার দেখে ধরন বোঝা যায়, ট্যাপ করলে নাম */
+/* landmark মার্ক: আকার দেখে ধরন বোঝা যায়, ট্যাপ করলে নাম */
 .pin.mk{width:26px;height:26px;padding:0;background:transparent;box-shadow:none;display:grid;place-items:center;border-radius:50%}
 .pin.mk .sh{display:block;width:16px;height:16px;box-sizing:border-box;box-shadow:0 1px 5px rgba(0,0,0,.45);transition:transform .15s}
 .mk-elev .sh{background:#e8603c;border:2px solid #fff;border-radius:50%}

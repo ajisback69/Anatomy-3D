@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>স্ক্যাপুলা 3D অ্যাটলাস</title>
+<title>Scapula 3D অ্যাটলাস</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../viewer/viewer.css">
@@ -22,18 +22,18 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
 <body>
 <section class="band stage">
  <div class="wrap">
-  <h1>স্ক্যাপুলা <span style="font-weight:500;opacity:.8">· Scapula</span></h1>
-  <p class="lead">আসল মানুষের স্ক্যান থেকে নেওয়া ডান স্ক্যাপুলা, সাথে আসল হিউমেরাস, ক্ল্যাভিকল, রিব আর ১৭টা মাসল। লেখা A.K. Datta অনুযায়ী।</p>
+  <h1>Scapula <span style="font-weight:500;opacity:.8">· Scapula</span></h1>
+  <p class="lead">আসল মানুষের স্ক্যান থেকে নেওয়া ডান scapula, সাথে আসল humerus, clavicle, rib আর ১৭টা muscle। লেখা A.K. Datta অনুযায়ী।</p>
   
   <div class="grid">
    <div>
     <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
     <div class="bar" role="group" aria-label="মোড">
      <button class="btn" data-mode="parts" aria-pressed="false">অংশ</button>
-     <button class="btn" data-mode="lm" aria-pressed="true">ল্যান্ডমার্ক</button>
-     <button class="btn" data-mode="att" aria-pressed="false">মাসল</button>
-     <button class="btn" data-mode="rel" aria-pressed="false">নার্ভ ও নালী</button>
-     <button class="btn" data-mode="joint" aria-pressed="false">জয়েন্ট</button>
+     <button class="btn" data-mode="lm" aria-pressed="true">landmark</button>
+     <button class="btn" data-mode="att" aria-pressed="false">muscle</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">nerve ও নালী</button>
+     <button class="btn" data-mode="joint" aria-pressed="false">joint</button>
      <button class="btn" data-mode="side" aria-pressed="false">ডান না বাম</button>
      <button class="btn" data-mode="quiz" aria-pressed="false">কুইজ</button>
     </div>
@@ -46,10 +46,10 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
      <button class="btn" data-view="inf">নিচ থেকে</button>
     </div>
     <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
-     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>মাসল</label>
-     <label class="tog"><input type="checkbox" data-layer="nerve"><i class="dot" style="background:#f2c230"></i>নার্ভ (স্কিম্যাটিক)</label>
-     <label class="tog"><input type="checkbox" data-layer="artery"><i class="dot" style="background:#e0443e"></i>ধমনী</label>
-     <label class="tog"><input type="checkbox" data-layer="organ"><i class="dot" style="background:#cfd6dc"></i>লিগামেন্ট ও অন্যান্য</label>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>muscle</label>
+     <label class="tog"><input type="checkbox" data-layer="nerve"><i class="dot" style="background:#f2c230"></i>nerve (স্কিম্যাটিক)</label>
+     <label class="tog"><input type="checkbox" data-layer="artery"><i class="dot" style="background:#e0443e"></i>artery</label>
+     <label class="tog"><input type="checkbox" data-layer="organ"><i class="dot" style="background:#cfd6dc"></i>ligament ও অন্যান্য</label>
      <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>পাশের হাড়</label>
     </div>
    </div>
@@ -61,15 +61,15 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
  </div>
 </section>
 <nav class="nav" aria-label="বিভাগ"><div class="scroll">
-<a href="#s-gen">সাধারণ</a><a href="#s-feat">ফিচার</a><a href="#s-att">অ্যাটাচমেন্ট</a><a href="#s-oss">অসিফিকেশন</a><a href="#s-viva">ভাইভা</a><a href="#s-credit">সূত্র</a>
+<a href="#s-gen">সাধারণ</a><a href="#s-feat">ফিচার</a><a href="#s-att">attachment</a><a href="#s-oss">ossification</a><a href="#s-viva">ভাইভা</a><a href="#s-credit">সূত্র</a>
 </div></nav>
 <section class="band sec" id="s-gen"><div class="wrap two">
  <div>
-  <h2>স্ক্যাপুলা: সাধারণ কথা</h2>
+  <h2>scapula: সাধারণ কথা</h2>
   <ul>
-   <li>Shoulder girdle-এর চ্যাপ্টা, ত্রিভুজ আকারের হাড়; বুকের পেছনে-বাইরে ২য়–৭ম রিবের উপর।</li>
+   <li>Shoulder girdle-এর চ্যাপ্টা, ত্রিভুজ আকারের হাড়; বুকের পেছনে-বাইরে ২য়–৭ম rib-এর উপর।</li>
    <li><b>দুই পৃষ্ঠ:</b> costal (সামনে) আর dorsal (পেছনে)।</li>
-   <li><b>তিন বর্ডার:</b> lateral, medial, superior। <b>তিন অ্যাঙ্গেল:</b> lateral, inferior, superior। <b>তিন প্রসেস:</b> spine, acromion, coracoid।</li>
+   <li><b>তিন border:</b> lateral, medial, superior। <b>তিন angle:</b> lateral, inferior, superior। <b>তিন process:</b> spine, acromion, coracoid।</li>
    <li><b>Neck:</b> anatomical (glenoid-এর পরের সরু অংশ) আর surgical (suprascapular notch থেকে infraglenoid tubercle; পেছনে spinoglenoid notch দিয়ে)।</li>
   </ul>
   <p class="ref">Datta, পৃ. ৫–৬</p>
@@ -86,7 +86,7 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
 </div></section>
 <section class="band sec" id="s-feat"><div class="wrap two">
  <div>
-  <h2>পৃষ্ঠ ও বর্ডার</h2>
+  <h2>পৃষ্ঠ ও border</h2>
   <ul>
    <li><b>Costal পৃষ্ঠ:</b> অগভীর subscapular fossa; medial কিনারায় serratus anterior-এর ফালি (উপরে-নিচে ত্রিকোণ এলাকা); বাকিটায় subscapularis; oblique ridge-এ এর tendon; lateral border-এর কাছে লম্বা ridge।</li>
    <li><b>Dorsal পৃষ্ঠ:</b> spine দিয়ে ছোট supraspinous আর বড় infraspinous fossa; spinoglenoid notch দিয়ে দুটো যুক্ত।</li>
@@ -97,28 +97,28 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
   <p class="ref">Datta, পৃ. ৬–৮</p>
  </div>
  <div>
-  <h2>প্রসেস ও অ্যাঙ্গেল</h2>
+  <h2>process ও angle</h2>
   <ul>
    <li><b>Lateral angle:</b> glenoid cavity; labrum কিনারা গভীর করে; সামনের কিনারায় subscapularis tendon-এর খাঁজ।</li>
    <li><b>Spine:</b> apex T3-এর লেভেলে; crest-এর উপরের ঠোঁটে trapezius, নিচের ঠোঁটে deltoid; deltoid tubercle-এ trapezius-এর নিচের তন্তু।</li>
    <li><b>Acromion:</b> lateral border-এ deltoid (৪টা tubercle, multipennate); ডগায় coraco-acromial ligament; medial border-এ clavicular facet; নিচে subacromial bursa আর supraspinatus tendon।</li>
    <li><b>Coraco-acromial arch:</b> acromion + coraco-acromial ligament + coracoid: shoulder-এর ছাউনি।</li>
    <li><b>Coracoid:</b> উপরে pectoralis minor; ডগায় coracobrachialis ও biceps short head; ligament: conoid, trapezoid, coraco-acromial, coraco-humeral।</li>
-   <li><b>Inferior angle:</b> ৭ম রিবের উপর; হাত তুললে সরে।</li>
+   <li><b>Inferior angle:</b> ৭ম rib-এর উপর; হাত তুললে সরে।</li>
   </ul>
   <p class="ref">Datta, পৃ. ৭–৯</p>
  </div>
 </div></section>
 <section class="band sec" id="s-att"><div class="wrap two">
  <div>
-  <h2>মাসলের অ্যাটাচমেন্ট</h2>
-  <table class="cmp"><thead><tr><th>মাসল</th><th>কোথায়</th></tr></thead><tbody id="tbl-att"></tbody></table>
+  <h2>muscle-এর attachment</h2>
+  <table class="cmp"><thead><tr><th>muscle</th><th>কোথায়</th></tr></thead><tbody id="tbl-att"></tbody></table>
  </div>
  <div>
   <h2>Morphology ও বিশেষ কথা</h2>
   <ul>
    <li>Scapula যৌগিক হাড়: dorsal element (body) + ventral element (coracoid ও precoracoid)। Body = ilium, coracoid (glenoid-এর উপরের ১/৩-সহ) = ischium, precoracoid = pubis।</li>
-   <li>Ventral element-এর মাসল brachial plexus-এর ventral division থেকে, body-র মাসল dorsal division থেকে নার্ভ পায়; ব্যতিক্রম trapezius, levator scapulae, omohyoid (ধড় থেকে সরে আসা মাসল)।</li>
+   <li>Ventral element-এর muscle brachial plexus-এর ventral division থেকে, body-র muscle dorsal division থেকে nerve পায়; ব্যতিক্রম trapezius, levator scapulae, omohyoid (ধড় থেকে সরে আসা muscle)।</li>
    <li><b>Scapular anastomosis:</b> suprascapular, circumflex scapular আর transverse cervical-এর শাখা: subclavian-এর ১ম অংশ আর axillary-র ৩য় অংশের মধ্যে বিকল্প পথ।</li>
   </ul>
   <p class="ref">Datta, পৃ. ৭, ৯</p>
@@ -126,7 +126,7 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
 </div></section>
 <section class="band sec" id="s-oss"><div class="wrap two">
  <div>
-  <h2>অসিফিকেশন</h2>
+  <h2>ossification</h2>
   <ul>
    <li>মোট ৮টা কেন্দ্র: ১টা primary, ৭টা secondary।</li>
    <li><b>Primary:</b> body (glenoid-এর নিচের ২/৩-সহ), cartilage-এ, গর্ভের ৮ম সপ্তাহে।</li>
@@ -136,10 +136,10 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
   <p class="ref">Datta, পৃ. ৯</p>
  </div>
  <div>
-  <h2>ক্লিনিক্যাল</h2>
+  <h2>clinical</h2>
   <ul>
    <li>Blade ভাঙলে রক্ত infraspinatus fascia-র নিচে আটকে হাড়ের কিনারা পর্যন্ত ফোলা তৈরি করে।</li>
-   <li>Acromion স্থানচ্যুত হলে ক্ল্যাভিকলের নিচে চলে যায়।</li>
+   <li>Acromion স্থানচ্যুত হলে clavicle-এর নিচে চলে যায়।</li>
   </ul>
   <p class="ref">Datta, পৃ. ৪, ৭</p>
  </div>
@@ -157,8 +157,8 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
 <section class="band" id="s-credit"><div class="wrap">
  <h2>সূত্র ও লাইসেন্স</h2>
  <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i> (Superior &amp; Inferior Extremities), Bones of the Upper Limb, পৃ. ৫–৯।</p>
- <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। অংশ, ল্যান্ডমার্ক আর জোড়ার তল মেশ থেকে মাপা। মাসলের অ্যাটাচমেন্ট: স্ক্যানের মাসল যেখানে হাড় ছোঁয়, বইয়ে বলা এলাকার ভেতরে। নার্ভ আর ছোট রক্তনালী স্ক্যানে নেই, সেগুলো স্কিম্যাটিক।</p>
- <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে অ্যানাটমি বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। অংশ, landmark আর জোড়ার তল মেশ থেকে মাপা। muscle-এর attachment: স্ক্যানের muscle যেখানে হাড় ছোঁয়, বইয়ে বলা এলাকার ভেতরে। nerve আর ছোট রক্তনালী স্ক্যানে নেই, সেগুলো স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
 </div></section>
 
 

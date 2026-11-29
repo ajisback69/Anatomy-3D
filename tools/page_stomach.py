@@ -22,7 +22,7 @@ s = sec('s-sum', '''  <h2>এক নজরে</h2>
   <ul>
    <li><b>চার coat:</b> serous (curvature আর bare area বাদে), muscular, submucous, mucous। (পৃ. 163)</li>
    <li><b>Muscle:</b> বাইরে longitudinal, মাঝে circular (pylorus-এ sphincter), ভেতরে oblique (fundus ও body; ডান মুক্ত কিনারা gastric canal-এর ঠোঁট বানায়, reflux আটকায়)। (পৃ. 163)</li>
-   <li><b>Mucosa:</b> rugae (লম্বালম্বি, ফুললে মিলিয়ে যায়); gastric canal (magenstrasse) lesser curvature বরাবর; simple columnar epithelium, gastric pit; গ্ল্যান্ড: cardiac, fundic/body, pyloric। Mucosa-র মোট area ~৮০০ বর্গ সেমি। (পৃ. 164–165)</li>
+   <li><b>Mucosa:</b> rugae (লম্বালম্বি, ফুললে মিলিয়ে যায়); gastric canal (magenstrasse) lesser curvature বরাবর; simple columnar epithelium, gastric pit; gland: cardiac, fundic/body, pyloric। Mucosa-র মোট area ~৮০০ বর্গ সেমি। (পৃ. 164–165)</li>
    <li><b>Gastro-oesophageal reflux আটকায়:</b> subdiaphragmatic oesophagus-এর flutter valve, cardiac notch-এর mucous fold, phreno-oesophageal membrane, mucosal rosette, diaphragm-এর pinch-cock। (পৃ. 160)</li>
   </ul>''')
 s += sec('s-lig', '''  <h2>Ligament ও omentum</h2>

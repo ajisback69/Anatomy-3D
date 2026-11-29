@@ -34,7 +34,7 @@ s += sec('s-viva', '''  <h2>Applied</h2>
     ('Oesophagus কোথা থেকে কোথা পর্যন্ত?', 'C6 (cricoid-এর নিচের কিনারা) থেকে T11-এ cardiac orifice।'),
     ('Constriction কয়টা, কোথায়?', 'চারটা: C6, arch of aorta (T4), left bronchus (T5), diaphragm (T10); incisor থেকে ১৫, ২২.৫, ২৭.৫, ৩৭.৫–৪০ সেমি।'),
     ('Oesophagus-এর বাঁক?', 'দুইবার বাঁয়ে সরে (root of neck আর T7-এর নিচে), T5-এ মধ্যরেখায়।'),
-    ('Portosystemic anastomosis কোথায়?', 'নিচের অংশে left gastric (portal) আর hemiazygos/azygos (caval) শিরার মাঝে।'),
+    ('Portosystemic anastomosis কোথায়?', 'নিচের অংশে left gastric (portal) আর hemiazygos/azygos (caval) vein-এর মাঝে।'),
 ]))
 page(os.path.join(os.path.dirname(__file__), '..', 'bones', 'oesophagus', 'index.html'), 'Oesophagus 3D অ্যাটলাস',
      'Oesophagus <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span>',

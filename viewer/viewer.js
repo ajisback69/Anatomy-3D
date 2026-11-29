@@ -80,8 +80,8 @@ function geo(m){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
  g.setIndex(new THREE.BufferAttribute(dec(m.f,m.i32?Uint32Array:Uint16Array),1));g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
-/* ---------- মাসলের আসল রং (owner): গাঢ় লালচে-বাদামি, প্রতিটা muscle-এ সামান্য আলাদা আভা, ফাইবার বরাবর দাগ আর ভেজা চকচকে ভাব।
-   B.muscleReal:false দিলে আগের মতো অ্যাটাচমেন্টের রঙে। ---------- */
+/* ---------- muscle-এর আসল রং (owner): গাঢ় লালচে-বাদামি, প্রতিটা muscle-এ সামান্য আলাদা আভা, fibre বরাবর দাগ আর ভেজা চকচকে ভাব।
+   B.muscleReal:false দিলে আগের মতো attachment-এর রঙে। ---------- */
 function hashK(k){let h=2166136261;for(const c of String(k))h=Math.imul(h^c.charCodeAt(0),16777619);return ((h>>>0)%1000)/1000}
 function muscleTone(k){const r=hashK(k),r2=hashK(k+'x');const c=new THREE.Color(B.muscleColor||'#8e2a23');const hsl={};c.getHSL(hsl);c.setHSL(hsl.h+(r-.5)*.035,Math.min(1,hsl.s*(.85+r2*.3)),hsl.l*(.82+r*.36));return c}
 function pcaAxis(g){const a=g.attributes.position,n=a.count,st=Math.max(1,Math.floor(n/3000));let mx=0,my=0,mz=0,c=0;for(let i=0;i<n;i+=st){mx+=a.getX(i);my+=a.getY(i);mz+=a.getZ(i);c++}mx/=c;my/=c;mz/=c;
@@ -178,7 +178,7 @@ function highlight(key){
 }
 
 /* ---------- পিন ও মার্ক ---------- */
-const MK=B.MK||[['elev','উঁচু অংশ: tubercle, crest, angle, head'],['joint','জোড়ার তল: facet, notch যেখানে হাড় জোড়া লাগে'],['groove','খাঁজ বা ছাপ: groove, notch, impression'],['part','অংশ: neck ইত্যাদি'],['surf','পৃষ্ঠ বা বর্ডার'],['num','নম্বর: costal notch']];
+const MK=B.MK||[['elev','উঁচু অংশ: tubercle, crest, angle, head'],['joint','জোড়ার তল: facet, notch যেখানে হাড় জোড়া লাগে'],['groove','খাঁজ বা ছাপ: groove, notch, impression'],['part','অংশ: neck ইত্যাদি'],['surf','পৃষ্ঠ বা border'],['num','নম্বর: costal notch']];
 const pins=[];
 /* মার্ক এখন 3D দৃশ্যের ভেতরে sprite: মডেলের সাথে একই ফ্রেমে ঘোরে, পেছনের মার্ক মডেলই ঢেকে দেয় (depth test)। HTML শুধু নামের লেবেল। */
 const MKCOL={elev:['#e8603c','#fff','c'],joint:['rgba(143,211,214,.25)','#8fd3d6','r'],groove:['#4a78e0','#fff','d'],part:['#c77dce','#fff','s'],surf:['#2f8f7d','#fff','c',.8],num:['#e8603c','#fff','c',1.25],
@@ -362,12 +362,12 @@ renderer.domElement.addEventListener('pointerup',e=>{
   const reg=h.object.geometry.userData.r[h.face.a];
   if(reg&&B.REG[reg]&&B.REG[reg].k)showMuscle(reg);
   else if(reg&&B.REG[reg]){sel={reg};card('Muscle',B.REG[reg]);paint();highlight(null)}
-  else{sel=null;paint();highlight(null);card('Muscle',{t:'এখানে কোনো মাসল লাগে না',b:part?part.t:'',d:'রঙিন জায়গায় ট্যাপ করুন।'})}
+  else{sel=null;paint();highlight(null);card('Muscle',{t:'এখানে কোনো muscle লাগে না',b:part?part.t:'',d:'রঙিন জায়গায় ট্যাপ করুন।'})}
   return;
  }
- if(ud.group==='muscle'&&B.MUS_REG&&B.MUS_REG[ud.key]!=null)showMuscle(B.MUS_REG[ud.key]);
+ if(ud.group==='muscle'&&B.MUS_REG&&B.MUS_REG[ud.key]!=null){showMuscle(B.MUS_REG[ud.key]);if(B.tapName!==false)tapShow(h.point,B.REG[B.MUS_REG[ud.key]].t)}
  else if((ud.group==='vert'||ud.group==='disc')&&B.STR[ud.key])showStr(ud.key);
- else if(ud.group==='vert'||ud.group==='disc')card('Level',{...B.STR.vert,t:ud.group==='disc'?'Intervertebral disc':'Thoracic vertebra '+ud.key,b:ud.group==='disc'?'ইন্টারভার্টিব্রাল ডিস্ক':'থোরাসিক কশেরুকা '+ud.key});
+ else if(ud.group==='vert'||ud.group==='disc')card('Level',{...B.STR.vert,t:ud.group==='disc'?'Intervertebral disc':'Thoracic vertebra '+ud.key,b:''});
  else{const k=ud.group==='lung'?'lung':ud.key;if(B.STR[k]){showStr(k);if(B.tapName!==false)tapShow(h.point,B.STR[k].t)}}
 });
 
@@ -406,7 +406,7 @@ function newSide(){
  if(!D.side)return;
  sideCur=Math.random()<.5?'R':'L';for(const s in sideMesh)sideMesh[s].visible=s===sideCur;
  rotAnim=null;sideGroup.quaternion.setFromEuler(new THREE.Euler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28));
- info.innerHTML=`<div class="k">ডান না বাম</div><h3>এই রিবটা কোন পাশের?</h3><p style="margin:6px 0 0">${esc(B.sideHint||'আঙুল দিয়ে ঘুরিয়ে দেখুন, তারপর বলুন।')}</p>`;
+ info.innerHTML=`<div class="k">ডান না বাম</div><h3>এই rib-টা কোন পাশের?</h3><p style="margin:6px 0 0">${esc(B.sideHint||'আঙুল দিয়ে ঘুরিয়ে দেখুন, তারপর বলুন।')}</p>`;
  $('#qz').innerHTML=`<div class="score">স্কোর: ${sideStats.ok} / ${sideStats.n}</div><div class="opts"><button class="opt" data-side="R">ডান (Right)</button><button class="opt" data-side="L">বাম (Left)</button></div>`;
  fly(B.sideView||[0,0,1],B.sideDist||300,ZERO);dirty=true;
 }
@@ -421,7 +421,7 @@ function answerSide(c){
  fly(B.sideView||[0,0,1],B.sideDist||300,ZERO);
 }
 
-/* ---------- কোন নম্বর? (একই ধরনের কয়েকটা হাড়ের মধ্যে চেনা, যেমন কশেরুকা) ---------- */
+/* ---------- কোন নম্বর? (একই ধরনের কয়েকটা হাড়ের মধ্যে চেনা, যেমন vertebra) ---------- */
 const whichGroup=new THREE.Group();whichGroup.visible=false;scene.add(whichGroup);
 const whichMesh={};let whichCur=null,whichStats={ok:0,n:0},whichLoaded=false;
 function loadWhich(cb){

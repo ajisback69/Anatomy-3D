@@ -19,7 +19,7 @@ const REG={
  9:{c:'#7a2a24',t:'Oesophageal opening of diaphragm',b:'',d:`T10-এর লেভেলে right crus-এর fibre-এ তৈরি; সাথে দুই vagal trunk আর left gastric vessel-এর oesophageal শাখা। ৪র্থ constriction (incisor থেকে ~৪০ সেমি)। ${DT("93, 147")}`},
  10:{c:'#f6b8b0',t:'Contact with right lung and pleura',b:'',d:`Right lung-এর medial surface-এ hilum-এর পেছনে oesophagus-এর groove। Azygos ও thoracic duct-এর পেছনে pleura-র একটা recess। ${DT('35, 93')}`},
  11:{c:'#f4c7b6',t:'Contact with left lung and pleura',b:'',d:`Left lung দুই জায়গায় ছোঁয়: arch-এর উপরে আর নিচে aorta ও pulmonary ligament-এর মাঝে। ${DT('35, 94')}`},
- 12:{c:'#e8a87c',t:'Junction with stomach',b:'',d:`Cardiac orifice; গোল পেশি এখানে মোটা হয়ে anatomical sphincter তৈরি করে না, তবে physiological sphincter থাকে। ${DT('94')}`},
+ 12:{c:'#e8a87c',t:'Junction with stomach',b:'',d:`Cardiac orifice; গোল muscle এখানে মোটা হয়ে anatomical sphincter তৈরি করে না, তবে physiological sphincter থাকে। ${DT('94')}`},
  13:{c:'#8d5a3c',t:'Contact with liver (left lobe)',b:'',d:`Abdominal part-এর সামনে left lobe of liver। ${DT('160')}`},
  14:{c:'#f08a7a',t:'Contact with left subclavian artery',b:'',d:`Superior mediastinum-এ বাঁ পাশে। ${DT('94')}`}
 };

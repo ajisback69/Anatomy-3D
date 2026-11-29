@@ -53,7 +53,7 @@ s += sec('s-fert', '''  <h2>fertilization (fertilization)</h2>
    <li><b>Epiblast/hypoblast:</b> FGF-এ নির্দিষ্ট হয়; implantation-এর কাছে epiblast dorsal, hypoblast ventral। AVE cranial প্রান্তে গিয়ে cerberus ও lefty1 ছাড়ে; caudal-এ nodal → primitive streak। axis ঠিক হয় দিন ৫.৫–৬। (পৃ. 44–45)</li>
    <li><b>Implantation:</b> প্রায় ৬ষ্ঠ দিনে; L-selectin → integrin, laminin (লেগে থাকা), fibronectin (ঢোকা)। Endometrium secretory phase-এ: compact, spongy, basal layer। (পৃ. 43–48)</li>
   </ul>''')
-s += sec('s-clin', '''  <h2>ক্লিনিক্যাল</h2>
+s += sec('s-clin', '''  <h2>clinical</h2>
   <ul>
    <li><b>Ectopic pregnancy:</b> uterus-এর বাইরে implantation, বেশিরভাগ uterine tube-এ (বিশেষ করে ampulla); uterine tube ফেটে মারাত্মক রক্তক্ষরণ হতে পারে।</li>
    <li><b>Placenta previa:</b> uterus-এর নিচের দিকে, internal os-এর কাছে implantation।</li>
@@ -87,5 +87,5 @@ credit = '''<section class="band" id="s-credit"><div class="wrap">
 </div></section>'''
 page(os.path.join(os.path.dirname(__file__), '..', 'bones', 'embryo-w1', 'index.html'), 'Embryology 3D: সপ্তাহ ১', 'Embryology 3D <span style="font-weight:500;opacity:.8">· সপ্তাহ ১: fertilization থেকে implantation</span>',
      'দিন ধরে ধাপে ধাপে: fertilization, pronucleus, cleavage, morula, blastocyst, hatching, implantation, আর কোন দিন embryo কোথায়। প্রতিটা মডেল ঘোরানো আর কাটা যায়।',
-     ['lm', 'cut', 'quiz'], ['ant', 'post', 'lat', 'sup'], [], [('s-sum', 'এক নজরে'), ('s-fert', 'fertilization ও cleavage'), ('s-clin', 'ক্লিনিক্যাল ও ভাইভা'), ('s-credit', 'সূত্র')], s,
+     ['lm', 'cut', 'quiz'], ['ant', 'post', 'lat', 'sup'], [], [('s-sum', 'এক নজরে'), ('s-fert', 'fertilization ও cleavage'), ('s-clin', 'clinical ও ভাইভা'), ('s-credit', 'সূত্র')], s,
      specnav=nav, credit=credit)

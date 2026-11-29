@@ -90,6 +90,7 @@ const LMX={
 const NVX={aortaO:1,aCT:1,aSPL:1,aCHA:1,aPHA:1,aGDA:1,aSPD:1,aLGO:1,aPG:1,anaL:1,anaG:1,aLG:1,aRG:1,aRGE:1,aLGE:1,aSG1:1,vagA:1,vagP:1,vagHep:1,vagCoel:1,crowA1:1,crowP1:1,lesserC:1,greaterC:1};
 STR.crowA1={t:'Crow\'s foot (anterior)',b:'',d:`Nerve of Latarjet-এর শেষ শাখা pyloric antrum-এ। ${DT('169')}`,l:[SCHN]};STR.crowP1={t:'Crow\'s foot (posterior)',b:'',d:STR.crowA1.d,l:[SCHN]};
 for(const k of ['crowA0','crowA2','crowP0','crowP2'])STR[k]=STR[k.startsWith('crowA')?'crowA1':'crowP1'];
+for(let k=0;k<300;k++)for(const sd of [1,2]){STR[`twL${k}${sd}`]={t:'Gastric branch of the lesser curvature arcade',b:'Origin: left/right gastric arcade',d:'Arcade থেকে প্রায় সমকোণে surface-এ যায়; mucosal artery end-artery নয়।',l:[SCHV]};STR[`twG${k}${sd}`]={t:'Gastric branch of the greater curvature arcade',b:'Origin: gastro-epiploic arcade',d:'Arcade থেকে surface-এ; epiploic শাখা নিচে omentum-এ।',l:[SCHV]}}
 for(const a of ['A','P'])for(let j=0;j<5;j++)STR['gb'+a+j]={t:`Gastric branch (${a==='A'?'anterior':'posterior'} vagal trunk)`,b:'',d:`${a==='A'?'Antero-superior':'Postero-inferior'} surface supply করে (pre-pyloric অংশ বাদে); ৬–১০টা শাখা। ${DT('169')}`,l:[SCHN]};
 function lmInfo(id){
  let m=id.match(/^r~(\d+)$/);if(m){const o=REG[m[1]];return {inf:{...o,l:[SCAN,'Surface-এর বাইরের দিকে সোজা গেলে প্রথম যে structure পাওয়া যায় (সামনে ২.২, পেছনে ৩.৮ সেমির মধ্যে)']},lab:o.t,kind:'lm',type:'surf',quiz:true,quizName:o.t,show:['rel','bed']}}

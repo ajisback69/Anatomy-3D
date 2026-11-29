@@ -56,10 +56,10 @@ table.cmp th{{font-size:13px;color:var(--mute);font-weight:600}}
 </body>
 </html>
 '''
-MODE_NAMES = {'parts': 'অংশ', 'lm': 'ল্যান্ডমার্ক', 'att': 'মাসল', 'rel': 'নার্ভ ও নালী', 'joint': 'জয়েন্ট', 'side': 'ডান না বাম', 'which': 'কোনটা?', 'quiz': 'কুইজ', 'tunnel': 'কার্পাল টানেল'}
+MODE_NAMES = {'parts': 'অংশ', 'lm': 'landmark', 'att': 'muscle', 'rel': 'nerve ও নালী', 'joint': 'joint', 'side': 'ডান না বাম', 'which': 'কোনটা?', 'quiz': 'কুইজ', 'tunnel': 'carpal tunnel'}
 VIEW_NAMES = {'ant': 'সামনে', 'post': 'পেছনে', 'lat': 'বাইরে থেকে', 'med': 'ভেতর থেকে', 'sup': 'উপর থেকে', 'inf': 'নিচ থেকে', 'palm': 'হাতের তালু', 'dors': 'হাতের পিঠ'}
-LAYER_ROWS = {'muscle': ('#d1495b', 'মাসল'), 'vert': ('#d9d0bd', 'পাশের হাড়'), 'nerve': ('#f2c230', 'নার্ভ (স্কিম্যাটিক)'),
-              'artery': ('#e0443e', 'ধমনী'), 'vein': ('#4a78e0', 'শিরা'), 'organ': ('#cfd6dc', 'লিগামেন্ট ও অন্যান্য')}
+LAYER_ROWS = {'muscle': ('#d1495b', 'muscle'), 'vert': ('#d9d0bd', 'পাশের হাড়'), 'nerve': ('#f2c230', 'nerve (স্কিম্যাটিক)'),
+              'artery': ('#e0443e', 'artery'), 'vein': ('#4a78e0', 'vein'), 'organ': ('#cfd6dc', 'ligament ও অন্যান্য')}
 
 
 def page(path, title, h1, lead, modes, views, layers, nav, sections, start='lm', loader='<script src="data/core.js"></script>', specnav='', credit=''):
@@ -87,6 +87,6 @@ def credit(ref, extra):
  <h2>সূত্র ও লাইসেন্স</h2>
  <p><b>লেখার রেফারেন্স:</b> {ref}</p>
  <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। {extra}</p>
- <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে অ্যানাটমি বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
 </div></section>
 '''

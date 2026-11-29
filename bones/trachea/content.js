@@ -42,7 +42,7 @@ const SPC={
  trachTop:{t:'Beginning of trachea (cricoid-এর নিচে)',d:`Cricoid cartilage-এর নিচের কিনারা, C6-এর লেভেলে। ${DT('46')}`,ty:'part',l:[`এই স্ক্যানে উপরের মাথা ${M.topLevel}-এর লেভেলে`]},
  trachAnt:{t:'Anterior surface of trachea',d:`সামনে: চামড়া, fascia, jugular venous arch, sternohyoid ও sternothyroid; ২য়–৪র্থ ring-এর উপর thyroid-এর isthmus; isthmus-এর নিচে pretracheal fascia, inferior thyroid veins, কখনো thyroidea ima artery আর thymus-এর অবশেষ; thorax-এ manubrium, left brachiocephalic vein, brachiocephalic trunk আর left common carotid, bifurcation-এ deep cardiac plexus ও arch of aorta। ${DT('46')}`,ty:'surf'},
  trachPost:{t:'Posterior surface (trachealis)',d:`পেছনে ring নেই: fibro-elastic membrane আর trachealis muscle; পেছনে oesophagus। ${DT('46–47')}`,ty:'surf'},
- trachealis:{t:'Trachealis muscle',d:`Ring-এর পেছনের ফাঁক বন্ধ করা অনৈচ্ছিক পেশি; vagus আর recurrent laryngeal nerve থেকে motor সরবরাহ। ${DT('47')}`,ty:'part',l:[SCH]},
+ trachealis:{t:'Trachealis muscle',d:`Ring-এর পেছনের ফাঁক বন্ধ করা অনৈচ্ছিক muscle; vagus আর recurrent laryngeal nerve থেকে motor সরবরাহ। ${DT('47')}`,ty:'part',l:[SCH]},
  sternalAngle:{t:'Sternal angle (bifurcation-এর লেভেল)',d:`Manubrium আর body-র জোড়া; এর লেভেলে trachea ভাগ হয়। ${DT('46')}`,ty:'node',l:[`এই স্ক্যানে carina sternal angle থেকে ${M.carinaVsSternalAngle} সেমি উপরে`]},
  principalR:{t:'Right principal bronchus',get d(){return PARTS[2].d},ty:'part'},principalL:{t:'Left principal bronchus',get d(){return PARTS[3].d},ty:'part'},
  lobar_RU:{t:'Right upper lobe (eparterial) bronchus',get d(){return PARTS[4].d},ty:'part'},lobar_RM:{t:'Right middle lobe bronchus',get d(){return PARTS[5].d},ty:'part'},lobar_RL:{t:'Right lower lobe bronchus',get d(){return PARTS[6].d},ty:'part'},
