@@ -6,8 +6,8 @@ from limbpage import page, sec, viva, credit
 limbpage.MODE_NAMES.update({'parts': 'Parts', 'curv': 'Orifices ও curvatures', 'surf': 'Surfaces', 'rel': 'Relations (সামনে)', 'bed': 'Stomach bed',
                             'blood': 'Artery', 'lymph': 'Lymph', 'nerve': 'Nerve supply', 'cut': 'Cut section', 'quiz': 'Quiz'})
 limbpage.VIEW_NAMES.update({'ant': 'সামনে', 'post': 'পেছনে', 'sup': 'উপরে', 'inf': 'নিচে', 'rlat': 'ডান পাশ', 'llat': 'বাঁ পাশ', 'pinf': 'পেছন-নিচ', 'aobl': 'সামনে-বাঁয়ে'})
-limbpage.LAYER_ROWS.update({'curv': ('#ffd43b', 'Curvature রেখা'), 'art': ('#e0443e', 'Gastric artery (স্কিম্যাটিক)'), 'vag': ('#ffe08a', 'Vagus (স্কিম্যাটিক)'),
-                            'vess': ('#c0392b', 'Coeliac, splenic, aorta, IVC'), 'liver': ('#8d5a3c', 'Liver, gall bladder'), 'bed': ('#e6c27a', 'Pancreas, left kidney, suprarenal'),
+limbpage.LAYER_ROWS.update({'curv': ('#ffd43b', 'Curvature রেখা'), 'art': ('#e0443e', 'Aorta থেকে সব gastric artery'), 'great': ('#c0392b', 'Aorta, IVC'), 'vag': ('#ffe08a', 'Vagus (স্কিম্যাটিক)'),
+                            'vess': ('#c0392b', 'Coeliac, splenic, hepatic (স্ক্যানের মেশ)'), 'liver': ('#8d5a3c', 'Liver, gall bladder'), 'bed': ('#e6c27a', 'Pancreas, left kidney, suprarenal'),
                             'abd': ('#9cc5a1', 'Spleen, colon, duodenum, jejunum'), 'eso': ('#d79a8e', 'Oesophagus'), 'dia': ('#8e2a23', 'Diaphragm'),
                             'wall': ('#8e2a23', 'Abdominal wall'), 'rib': ('#e9e1cf', 'Left ribs, cartilage'), 'thor': ('#f0b8b2', 'Heart, left lung'), 'vert': ('#d9d0bd', 'Vertebrae')})
 s = sec('s-sum', '''  <h2>এক নজরে</h2>
@@ -55,7 +55,7 @@ page(os.path.join(os.path.dirname(__file__), '..', 'bones', 'stomach', 'index.ht
      'Stomach <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span>',
      'অংশ, orifice ও curvature, দুই surface, stomach bed, artery, lymph zone আর vagus; স্ক্যান থেকে মাপা।',
      ['parts', 'curv', 'surf', 'rel', 'bed', 'blood', 'lymph', 'nerve', 'cut', 'quiz'], ['ant', 'post', 'sup', 'inf', 'rlat', 'llat', 'pinf', 'aobl'],
-     ['curv', 'art', 'vag', 'vess', 'liver', 'bed', 'abd', 'eso', 'dia', 'wall', 'rib', 'thor', 'vert'],
+     ['curv', 'art', 'great', 'vag', 'vess', 'liver', 'bed', 'abd', 'eso', 'dia', 'wall', 'rib', 'thor', 'vert'],
      [('s-sum', 'এক নজরে'), ('s-lig', 'Ligament ও type'), ('s-viva', 'Applied ও viva'), ('s-credit', 'সূত্র')], s, start='parts',
      credit=credit('A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, The Alimentary System: Stomach, পৃ. 160–172। নিজের ভাষায় লেখা।',
                    'Stomach আর চারপাশের organ স্ক্যানের। Curvature, surface, সম্পর্ক স্ক্যান থেকে মাপা। Gastric artery-র বেশিরভাগ আর vagus স্ক্যানে নেই: স্কিম্যাটিক।'))

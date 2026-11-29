@@ -308,55 +308,134 @@ def main():
     tube('lesserC', onsurf(spl(LC, 60, 6), 1.2), '#ffd43b', 1.5, mk=.5, show='curv')
     tube('greaterC', onsurf(spl(v[GCp], 90, 6), 1.2), '#7ee081', 1.5, mk=.55, show='curv')
 
-    # ---------------- arteries (স্কিম্যাটিক arcade, curvature থেকে ৭ মিমি বাইরে, omentum-এর ভেতরে)
+    # ---------------- arteries: aorta থেকে শুরু করে প্রতিটা শাখা তার উৎস থেকে টানা (owner-এর অনুরোধ)
+    # স্ক্যানে আছে: aorta, coeliac trunk, left gastric-এর শুরু, common hepatic, splenic artery → এদের কেন্দ্ররেখা মেশ থেকে মাপা।
+    # স্ক্যানে নেই (স্কিম্যাটিক): left gastric-এর বাকি অংশ, proper hepatic, right gastric, gastro-duodenal, gastro-epiploic, short gastric, posterior gastric।
+    rng = np.random.default_rng(7)
+
+    def centreline(m, start, step=3.0):
+        mm = m if len(m.vertices) > 200 else m.subdivide()
+        V = mm.vertices; Eg = mm.edges_unique; Wg = np.linalg.norm(V[Eg[:, 0]] - V[Eg[:, 1]], axis=1)
+        Gm = coo_matrix((np.r_[Wg, Wg], (np.r_[Eg[:, 0], Eg[:, 1]], np.r_[Eg[:, 1], Eg[:, 0]])), shape=(len(V), len(V))).tocsr()
+        i0 = int(np.argmin(np.linalg.norm(V - start, axis=1)))
+        gd = dijkstra(Gm, indices=[i0], min_only=True)
+        gd[~np.isfinite(gd)] = 0
+        out = []
+        for d0 in np.arange(0, gd.max() + step, step):
+            sel = (gd >= d0) & (gd < d0 + step)
+            if sel.sum() >= 3:
+                out.append(V[sel].mean(0))
+        return np.array(out)
+
     def offline(idx, off):
-        P = v[idx] + vn[idx] * off
-        return P
-    coel = nb['coel'].vertices; coel_tip = coel[np.argmin(coel[:, 1])]
-    lga = nb['lga'].vertices; lga_end = lga[np.argmax(np.linalg.norm(lga - coel_tip, axis=1))]
-    cha = nb['cha'].vertices; cha_end = cha[np.argmin(cha[:, 0])]
-    spa = nb['splA'].vertices; spa_end = spa[np.argmax(spa[:, 0])]
+        return v[idx] + vn[idx] * off
+    ao = nb['aorta'].vertices
+    coelm = nb['coel']
+    c0 = coelm.vertices[np.argmin(cKDTree(ao).query(coelm.vertices)[0])]
+    CT = centreline(coelm, c0)
+    tri = CT[-1]                                                  # coeliac trunk-এর তিন ভাগ হওয়ার জায়গা
+    aopt = ao[cKDTree(ao).query(c0)[1]]
+    SPL = centreline(nb['splA'], tri); 
+    if np.linalg.norm(SPL[0] - tri) > np.linalg.norm(SPL[-1] - tri):
+        SPL = SPL[::-1]
+    CHA = centreline(nb['cha'], tri)
+    if np.linalg.norm(CHA[0] - tri) > np.linalg.norm(CHA[-1] - tri):
+        CHA = CHA[::-1]
+    LGA0 = centreline(nb['lga'], tri)
+    if np.linalg.norm(LGA0[0] - tri) > np.linalg.norm(LGA0[-1] - tri):
+        LGA0 = LGA0[::-1]
+    spa_end = SPL[-1]; cha_end = CHA[-1]; coel_tip = tri
     lcs = path[Ls < s_inc]; lcs2 = path[Ls >= s_inc]
-    ART = '#e0443e'
-    # left gastric: coeliac → উপরে-বাঁয়ে cardia-র কাছে lesser curvature → নিচে incisura পর্যন্ত
-    P = np.vstack([coel_tip, lga_end, cardia + [-10, 0, -6], offline(lcs[len(lcs) // 8:], 7)])
-    tube('aLG', spl(P, 70, 10), ART, 1.6, 'art', 'artery', .35, 'blood')
-    # right gastric: common hepatic → pylorus → lesser curvature বরাবর উপরে
-    P = np.vstack([cha_end, pylorus + [-6, 0, 12], offline(lcs2[::-1], 7)])
-    tube('aRG', spl(P, 50, 10), ART, 1.3, 'art', 'artery', .4, 'blood')
-    # gastroduodenal → right gastro-epiploic: duodenum-এর প্রথম অংশের পেছনে নেমে greater curvature বরাবর বাঁয়ে
+    AC = dict(CT='#b5121b', SPL='#c2185b', CHA='#fb8500', PHA='#ffb703', GDA='#f4a261', SPD='#f4a261', LG='#e63946', LGO='#e63946',
+              RG='#ff9f1c', RGE='#2a9d8f', LGE='#1982c4', SG='#6a4c93', PG='#9d4edd')
+    OFF = 4.0   # arcade curvature-এর একদম কাছে (Datta: close to the curvature)
+    meas_art = {}
+
+    def art(key, P, col, r_, mk=None, sm=10):
+        P = np.asarray(P, float)
+        tube(key, spl(P, max(30, len(P) * 3), sm), col, r_, 'art', 'art', mk, 'blood')
+    # ১) aorta-র শুধু coeliac-এর আশপাশের অংশ (শুরু বোঝাতে)
+    am = nb['aorta']; keep = (np.abs(am.vertices[:, 2] - c0[2]) < 30)[am.faces].all(1)
+    aseg = trimesh.Trimesh(am.vertices, am.faces[keep], process=False); aseg.remove_unreferenced_vertices()
+    ee = pack(F, 'aortaSeg', 'artery', aseg.vertices, aseg.faces, key='aorta'); ee['layer'] = 'art'; lay['meshes'].append(ee)
+    lm('aortaO', aopt + (aopt - c0) * 0 + np.array([0, -3, 22]), [0, -1, 0], 'blood')
+    # ১) aorta → coeliac trunk
+    art('aCT', np.vstack([aopt + (c0 - aopt) * .2, CT]), AC['CT'], 3.2, .5, 2)
+    # ২) splenic artery (মাপা): coeliac থেকে বাঁয়ে spleen-এর hilum পর্যন্ত
+    art('aSPL', np.vstack([tri, SPL]), AC['SPL'], 2.6, .45, 4)
+    # ৩) common hepatic (মাপা): coeliac থেকে ডানে
+    art('aCHA', np.vstack([tri, CHA]), AC['CHA'], 2.5, .5, 3)
+    # ৪) proper hepatic (স্কিম্যাটিক): common hepatic-এর শেষ থেকে উপরে porta hepatis-এর দিকে
+    lv = nb['liver'].vertices
+    porta = lv[np.argmin(np.linalg.norm(lv - (cha_end + [-8, 0, 40]), axis=1))]
+    PHA = spl(np.vstack([cha_end, cha_end + [-3, -2, 14], porta + [3, 0, -3]]), 30, 0)
+    art('aPHA', PHA, AC['PHA'], 2.0, .6, 0)
+    # ৫) gastro-duodenal (স্কিম্যাটিক): common hepatic-এর শেষ থেকে duodenum-এর প্রথম অংশের পেছন দিয়ে নিচে
+    duo = nb['duo'].vertices
+    d1 = duo[np.argmin(np.linalg.norm(duo - (pylorus + [-18, 8, -2]), axis=1))]
+    gda_end = d1 + np.array([0, -2, -16])
+    GDA = spl(np.vstack([cha_end, cha_end + [-4, 4, -8], d1 + [0, 10, -4], gda_end]), 30, 0)
+    art('aGDA', GDA, AC['GDA'], 1.9, .5, 0)
+    art('aSPD', spl(np.vstack([gda_end, gda_end + [-6, 6, -14], gda_end + [-10, 8, -30]]), 20, 0), AC['SPD'], 1.2, .7, 0)
+    # ৬) left gastric: coeliac থেকে (মাপা শুরু) উপরে-বাঁয়ে cardia-র দিকে, তারপর lesser curvature বরাবর নিচে
+    lg_top = cardia + np.array([-6, 6, -8])
+    LG = np.vstack([tri, LGA0, (LGA0[-1] + lg_top) / 2 + [0, 4, 6], lg_top, offline(lcs[len(lcs) // 10:], OFF)])
+    art('aLG', LG, AC['LG'], 1.8, .3, 12)
+    eso_v = nb['eso'].vertices; eo = eso_v[(eso_v[:, 2] > cardia[2] + 5) & (eso_v[:, 2] < cardia[2] + 22)]
+    if len(eo):
+        eo = eo[np.argsort(eo[:, 2])]
+        art('aLGO', np.vstack([lg_top, eo[len(eo) // 3] + [-2, -3, 0], eo[-1] + [-2, -3, 0]]), AC['LGO'], .9, .7, 2)
+    # ৭) right gastric: proper hepatic থেকে নেমে pylorus-এর উপরে, lesser curvature বরাবর উপরে-বাঁয়ে
+    rg0 = PHA[len(PHA) // 3]
+    RG = np.vstack([rg0, (rg0 + pylorus) / 2 + [0, -2, 10], offline(lcs2[::-1], OFF)])
+    art('aRG', RG, AC['RG'], 1.5, .35, 10)
+    an_l = (offline(lcs[-1:], OFF)[0])
+    lm('anaL', an_l, [0, -1, 0], 'blood')
+    # ৮) right gastro-epiploic: gastro-duodenal-এর শেষ থেকে greater curvature বরাবর বাঁয়ে (greater omentum-এ)
     gside = GCp[s[GCp] >= s_gmid][::-1]
-    duo = nb['duo'].vertices; dpt = duo[np.argmin(np.linalg.norm(duo - (pylorus + [-15, 15, -10]), axis=1))]
-    P = np.vstack([cha_end, dpt + [0, 6, -4], pylorus + [0, -4, -22], offline(gside, 8)])
-    tube('aRGE', spl(P, 70, 12), ART, 1.4, 'art', 'artery', .6, 'blood')
-    # left gastro-epiploic: splenic artery-র শেষ → gastro-splenic ligament → greater curvature বরাবর ডানে
+    RGE = np.vstack([gda_end, gda_end + [6, -6, -4], offline(gside, OFF + 1)])
+    art('aRGE', RGE, AC['RGE'], 1.6, .45, 12)
+    # ৯) left gastro-epiploic: splenic artery-র শেষ দিক থেকে gastro-splenic ligament দিয়ে greater curvature বরাবর ডানে
     lside = GCp[(s[GCp] < s_gmid) & (s[GCp] > s[fund_i] + .06)]
-    sp = nb['spleen'].vertices; hil = sp[np.argmin(np.linalg.norm(sp - spa_end, axis=1))]
-    P = np.vstack([spa_end, hil + [-6, -6, -10], offline(lside, 8)])
-    tube('aLGE', spl(P, 70, 12), ART, 1.4, 'art', 'artery', .55, 'blood')
-    # short gastric: ৩–৪টা, splenic artery-র শেষ থেকে fundus-এ
+    lge0 = SPL[int(len(SPL) * .9)]
+    LGE = np.vstack([lge0, lge0 + (v[lside[0]] - lge0) * .5 + [0, -4, -6], offline(lside, OFF + 1)])
+    art('aLGE', LGE, AC['LGE'], 1.6, .5, 12)
+    lm('anaG', offline(GCp[np.argmin(np.abs(s[GCp] - s_gmid))][None], OFF + 1)[0], [0, -1, -.4], 'blood')
+    # ১০) short gastric: splenic artery-র শেষ শাখা থেকে ৪টা, gastro-splenic ligament দিয়ে fundus-এ
     fidx = np.where((p == 1) | ((s < s[fund_i] + .08) & (fr > .6)))[0]
     if len(fidx) > 10:
-        targ = fidx[np.argsort(v[fidx, 1])][np.linspace(len(fidx) * .2, len(fidx) * .9, 4).astype(int)]
+        targ = fidx[np.argsort(v[fidx, 1])][np.linspace(len(fidx) * .15, len(fidx) * .9, 4).astype(int)]
         for j, ti in enumerate(targ):
-            q = v[ti]
-            P = np.vstack([spa_end + [0, 0, 3 * j], (spa_end + q) / 2 + [0, 0, 8], q + vn[ti] * 2])
-            tube(f'aSG{j}', spl(P, 20, 0, 2), ART, .8, 'art', 'artery', .5 if j == 1 else None, 'blood')
-    # arcade থেকে দুই পৃষ্ঠে ছোট শাখা (curvature-এর সাথে প্রায় সমকোণে)
-    for name, lidx in (('L', path), ('G', GCp)):
-        for k_ in range(6, len(lidx) - 4, 9):
+            q = v[ti]; o = SPL[min(len(SPL) - 1, int(len(SPL) * (.93 + .02 * j)))]
+            P = np.vstack([o, (o + q) / 2 + [rng.uniform(-4, 4), rng.uniform(-4, 4), 6 + 3 * j], q + vn[ti] * 1.5])
+            art(f'aSG{j}', P, AC['SG'], .9, .5 if j == 1 else None, 0)
+    # ১১) posterior gastric (কখনো থাকে): splenic artery-র মাঝখান থেকে উপরে, পেছনে fundus-এ
+    pg0 = SPL[int(len(SPL) * .55)]
+    post_f = np.where((side == 2) & (gC < 70) & (v[:, 0] > cardia[0]))[0]
+    if len(post_f):
+        q = post_f[np.argmax(v[post_f, 2])]
+        P = np.vstack([pg0, pg0 + [0, -4, 18], v[q] + vn[q] * 2])
+        art('aPG', P, AC['PG'], 1.0, .5, 0)
+    # ১২) arcade থেকে দুই surface-এ ছোট শাখা: অসমান দূরত্ব আর দৈর্ঘ্য, প্রায় সমকোণে
+    def twigs(lidx, col_fn, name):
+        k_ = 5
+        while k_ < len(lidx) - 4:
             i0 = lidx[k_]
             for sd in (1, 2):
-                cand = np.where((side == sd) & (np.abs(s - s[i0]) < .02))[0]
+                cand = np.where((side == sd) & (np.abs(s - s[i0]) < .015))[0]
                 if not len(cand):
                     continue
+                L_ = rng.uniform(18, 38)
                 dd = np.linalg.norm(v[cand] - v[i0], axis=1)
-                q = cand[np.argmin(np.abs(dd - 30))]
-                P = [v[i0] + vn[i0] * 7]
-                for a in np.linspace(.2, 1, 5):
-                    w = v[i0] * (1 - a) + v[q] * a
-                    j = TV.query(w)[1]; P.append(v[j] + vn[j] * 1.0)
-                tube(f'tw{name}{k_}{sd}', spl(P, 12, 2), ART, .55, 'art', 'artery')
+                q = cand[np.argmin(np.abs(dd - L_))]
+                P = [v[i0] + vn[i0] * OFF]
+                for a_ in np.linspace(.2, 1, 5):
+                    w = v[i0] * (1 - a_) + v[q] * a_
+                    j = TV.query(w)[1]; P.append(v[j] + vn[j] * .9)
+                tube(f'tw{name}{k_}{sd}', spl(P, 12, 2), col_fn(i0), rng.uniform(.4, .6), 'art', 'art')
+            k_ += int(rng.integers(6, 12))
+    twigs(path, lambda i: AC['LG'] if s[i] < s_inc else AC['RG'], 'L')
+    twigs(GCp[s[GCp] > s[fund_i] + .06], lambda i: AC['LGE'] if s[i] < s_gmid else AC['RGE'], 'G')
     # ---------------- vagus (স্কিম্যাটিক): anterior trunk সামনে, posterior পেছনে
     ev = nb['eso'].vertices; ev = ev[ev[:, 2] < cardia[2] + 50]
     NV = '#ffe08a'
@@ -422,7 +501,7 @@ def main():
     GRP = dict(eso=('eso', 'great'), duo=('duo', 'abd'), liver=('liver', 'liver'), spleen=('spleen', 'abd'), panc=('panc', 'bed'), kidL=('kidney', 'bed'),
                adrL=('adrenal', 'bed'), colon=('colon', 'abd'), dia=('muscle', 'dia'), splA=('artery', 'vess'), splV=('vein', 'vess'), lga=('artery', 'vess'),
                cha=('artery', 'vess'), coel=('artery', 'vess'), recL=('muscle', 'wall'), recR=('muscle', 'wall'), taL=('muscle', 'wall'), eoL=('muscle', 'wall'),
-               aorta=('artery', 'vess'), ivc=('vein', 'vess'), gb=('gb', 'liver'), sma=('artery', 'vess'), smv=('vein', 'vess'), jej=('jej', 'abd'),
+               aorta=('artery', 'great'), ivc=('vein', 'great'), gb=('gb', 'liver'), sma=('artery', 'vess'), smv=('vein', 'vess'), jej=('jej', 'abd'),
                ccL=('cart', 'rib'), heart=('heart', 'thor'), lLL=('lung', 'thor'), lLU=('lung', 'thor'))
     NF = dict(liver=7000, dia=7000, colon=6000, recL=3000, recR=3000, taL=3000, eoL=3000, jej=4000, heart=3000, lLL=2000, lLU=2000, ccL=3000, aorta=2500)
     zlo = v[:, 2].min() - 40
