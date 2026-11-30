@@ -25,6 +25,7 @@ const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function dec(s,T){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)}
+const GROW=[];let growT0=0; // grow: নলটা শুরু থেকে শেষ পর্যন্ত বারবার আঁকা হয়
 const S=D.scale,bone=[],byLayer={rib:[],clav:[],muscle:[],artery:[],vein:[],nerve:[],lymph:[],organ:[],vert:[],valve:[],cond:[],great:[],ctx:[],mark:[]},pickable=[];
 const BONE_C=new THREE.Color(B.baseColor||'#ece4d4'),INNER_C=new THREE.Color(B.innerColor||B.baseColor||'#ece4d4');
 renderer.localClippingEnabled=true;
@@ -265,7 +266,7 @@ const flyView=v=>fly(Array.isArray(v[0])?v[0]:VIEWS[v[0]],v[1],v[2]);
 cam.position.copy(TGT.clone().add(new THREE.Vector3(0,0,B.dist||420)));ctl.target.copy(TGT);
 
 /* ---------- মোড ---------- */
-function setMode(m){tapShow(null);
+function setMode(m){tapShow(null);growT0=performance.now();
  const M=B.modes[m]||{};
  mode=m;sel=null;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
  pins.forEach(x=>x.el.classList.remove('on'));quizMark.visible=false;highlight(null);
@@ -458,6 +459,7 @@ function buildLayers(){
  for(const t of LY.tubes||[]){
   const c=new THREE.CatmullRomCurve3(t.pts.map(V3));
   const mesh=addMesh(new THREE.TubeGeometry(c,Math.max(24,t.pts.length*10),t.r,8,false),t.group,t.key,t.key,t.layer);mesh.material.color.set(t.col);
+  if(t.grow){mesh.userData.grow=t.grow;GROW.push(mesh)} // section-এর রেখা ধীরে আঁকা
  }
  for(const s of LY.spheres||[]){const m=addMesh(new THREE.SphereGeometry(s.r,16,12),s.layer==='mark'?'mark':(s.group||'artery'),s.key,s.key,s.layer);m.material.color.set(s.col);m.position.set(...s.p)}
  const anchors=LY.anchors||{};
@@ -505,6 +507,7 @@ function place(doOcc){
 function size(){const W=view.clientWidth,H=view.clientHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();mkScale=2*(B.mkPx||26)/(cam.projectionMatrix.elements[5]*H);dirty=occDirty=true}
 const ro=new ResizeObserver(size);ro.observe(view);
 function tick(now){
+ if(GROW.length){const T=(now-growT0)/1000;for(const g of GROW){if(!g.visible)continue;const d=g.userData.grow,f=reduce?1:Math.min(1,(T%(d+2.5))/d),n=g.geometry.index.count;g.geometry.setDrawRange(0,Math.floor(n*f/6)*6);if(f<1||T%(d+2.5)<d+.1)dirty=true}}
  if(anim){let k=Math.min(1,(now-anim.s)/700);k=k<.5?2*k*k:1-((-2*k+2)**2)/2;cam.position.lerpVectors(anim.p0,anim.p1,k);ctl.target.lerpVectors(anim.t0,anim.t1,k);if(k>=1)anim=null;dirty=occDirty=true;lastMove=now}
  ctl.update();
  if(rotAnim){let k=reduce?1:Math.min(1,(now-rotAnim.s)/900);rotAnim.g.quaternion.slerpQuaternions(rotAnim.q0,rotAnim.q1,k<.5?2*k*k:1-((-2*k+2)**2)/2);dirty=true;if(k>=1)rotAnim=null}

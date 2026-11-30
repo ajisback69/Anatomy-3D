@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peritoneum 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>Peritoneum <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span></h1>
+  <p class="lead">Organ-এর শ্রেণি, কোন sac-এ ঢাকা, omentum, mesentery, ligament, lesser sac, space ও pouch, চারটা section-এ peritoneum-এর রেখা; স্ক্যান থেকে মাপা।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="class" aria-pressed="true">Organ-এর শ্রেণি</button>
+     <button class="btn" data-mode="cover" aria-pressed="false">কোন sac-এ ঢাকা</button>
+     <button class="btn" data-mode="folds" aria-pressed="false">Fold</button>
+     <button class="btn" data-mode="omentum" aria-pressed="false">Omentum</button>
+     <button class="btn" data-mode="lesser" aria-pressed="false">Lesser sac</button>
+     <button class="btn" data-mode="spaces" aria-pressed="false">Space ও pouch</button>
+     <button class="btn" data-mode="sagL" aria-pressed="false">Section: sagittal</button>
+     <button class="btn" data-mode="sagR" aria-pressed="false">Section: sagittal (ডান)</button>
+     <button class="btn" data-mode="traF" aria-pressed="false">Section: foramen-এর লেভেল</button>
+     <button class="btn" data-mode="traB" aria-pressed="false">Section: colon-এর নিচে</button>
+     <button class="btn" data-mode="wall" aria-pressed="false">Anterior wall-এর fold</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="sup">উপরে</button>
+     <button class="btn" data-view="inf">নিচে</button>
+     <button class="btn" data-view="rlat">ডান পাশ</button>
+     <button class="btn" data-view="llat">বাঁ পাশ</button>
+     <button class="btn" data-view="aobl">সামনে-ডানে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="fold"><i class="dot" style="background:#f2cc8f"></i>Omentum, mesentery, mesocolon, ligament</label>
+     <label class="tog"><input type="checkbox" data-layer="mes"><i class="dot" style="background:#f6d6a8"></i>Mesentery</label>
+     <label class="tog"><input type="checkbox" data-layer="fm"><i class="dot" style="background:#3a0ca3"></i>Free margin: portal vein, bile duct, hepatic artery</label>
+     <label class="tog"><input type="checkbox" data-layer="ls"><i class="dot" style="background:#9d4edd"></i>Lesser sac (নিরেট)</label>
+     <label class="tog"><input type="checkbox" data-layer="space"><i class="dot" style="background:#00b4d8"></i>অন্য space ও pouch (নিরেট)</label>
+     <label class="tog"><input type="checkbox" data-layer="tr_sagL"><i class="dot" style="background:#e63946"></i>Section-এর রেখা (sagittal)</label>
+     <label class="tog"><input type="checkbox" data-layer="tr_sagR"><i class="dot" style="background:#e63946"></i>Section-এর রেখা (ডান sagittal)</label>
+     <label class="tog"><input type="checkbox" data-layer="tr_traF"><i class="dot" style="background:#e63946"></i>Section-এর রেখা (foramen)</label>
+     <label class="tog"><input type="checkbox" data-layer="tr_traB"><i class="dot" style="background:#e63946"></i>Section-এর রেখা (colon-এর নিচে)</label>
+     <label class="tog"><input type="checkbox" data-layer="wall"><i class="dot" style="background:#8e2a23"></i>Diaphragm</label>
+     <label class="tog"><input type="checkbox" data-layer="awall"><i class="dot" style="background:#8e2a23"></i>Rectus abdominis, umbilical fold</label>
+     <label class="tog"><input type="checkbox" data-layer="bone"><i class="dot" style="background:#e8dfc9"></i>Vertebra, hip bone, sacrum</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-sum">এক নজরে</a><a href="#s-viva">Applied ও viva</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-sum"><div class="wrap two">
+ <div>
+  <h2>এক নজরে</h2>
+  <table class="cmp"><thead><tr><th>শ্রেণি</th><th>Organ</th></tr></thead><tbody>
+   <tr><td>Intra-peritoneal</td><td>Stomach, duodenum-এর প্রথম ২ সেমি, jejunum, ileum, caecum, appendix, transverse ও sigmoid colon, liver, spleen, pancreas-এর tail</td></tr>
+   <tr><td>Primary retro-peritoneal</td><td>Kidney, suprarenal, ureter, aorta, IVC</td></tr>
+   <tr><td>Secondarily retro-peritoneal</td><td>Duodenum (২য়–৪র্থ অংশ), pancreas, ascending ও descending colon</td></tr>
+   <tr><td>Sub-peritoneal</td><td>Urinary bladder, rectum-এর নিচের অংশ</td></tr>
+  </tbody></table><p class="ref">Datta I, পৃ. 236–238</p>
+ </div>
+ <div>
+  <h2>Greater sac আর lesser sac-এর মাঝের fold</h2>
+  <ul>
+   <li>Lesser omentum, greater omentum, transverse mesocolon, gastro-splenic ও lieno-renal ligament। (পৃ. 236)</li>
+   <li>দুই sac-এর একমাত্র যোগ: epiploic foramen (T12)। (পৃ. 242)</li>
+   <li>এই মডেলে peritoneum কোনো স্বচ্ছ খোলস নয়: স্ক্যানের ফাঁক মেপে space নিরেট, fold অস্বচ্ছ, section-এ রেখা।</li>
+  </ul>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap two">
+ <div>
+  <h2>Applied</h2>
+  <ul>
+   <li>Stomach-এর সামনের দেয়ালের ulcer ফুটো হলে রস free margin ঘুরে Morison pouch আর right supra-hepatic recess-এ জমে; পেছনের দেয়ালের ulcer lesser sac-এ। (পৃ. 244)</li>
+   <li>Right paracolic gutter দিয়ে ulcer-এর রস pelvis-এ নামে। (পৃ. 244)</li>
+   <li>Parietal peritoneum-এর প্রদাহে নির্দিষ্ট জায়গায় ব্যথা, muscle শক্ত (board-like rigidity)। (পৃ. 245)</li>
+   <li>প্রায় ১৫০০ মিলি তরল জমলে ascites ধরা পড়ে। Peritoneal dialysis, ventriculo-peritoneal shunt। (পৃ. 245)</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Viva</h2>
+ <details><summary>Epiploic foramen-এর সীমা?</summary><p>সামনে lesser omentum-এর free margin, পেছনে IVC, উপরে caudate process, নিচে duodenum-এর প্রথম অংশ।</p></details>
+ <details><summary>Lesser omentum-এর free margin-এ কী থাকে?</summary><p>Portal vein (পেছনে), bile duct (ডানে), hepatic artery proper (বাঁয়ে)।</p></details>
+ <details><summary>Mesentery-র root কোথা থেকে কোথায়?</summary><p>L2-এর বাঁয়ে DJ flexure থেকে ডান sacro-iliac joint; ~১৫ সেমি।</p></details>
+ <details><summary>Morison pouch-এর সীমা?</summary><p>সামনে liver-এর right lobe, পেছনে ডান kidney ও suprarenal আর right colic flexure, উপরে coronary-র নিচের স্তর।</p></details>
+ <details><summary>Greater omentum-এর স্তর?</summary><p>চার; ১ ও ৪ greater sac-এর, ২ ও ৩ lesser sac-এর।</p></details>
+ <details><summary>Subphrenic space কয়টা?</summary><p>ছয়টা: তিন ডানে, তিন বাঁয়ে; দুটো extra-peritoneal।</p></details>
+ </div>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, The Alimentary System: The peritoneum, পৃ. 235–245। নিজের ভাষায় লেখা।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। সব organ আর দেয়াল BodyParts3D স্ক্যানের। Peritoneal cavity, lesser sac, space আর section-এর রেখা স্ক্যানের ২ মিমি voxel থেকে মাপা; fold (omentum, mesentery, mesocolon, ligament) মাপা বিন্দু থেকে বানানো স্কিম্যাটিক পর্দা।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>
