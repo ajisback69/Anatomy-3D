@@ -162,8 +162,8 @@ def sheet(lay, F, key, group, layer, A, B, n=6):
     for ui in range(n - 1):
         for k in range(m_ - 1):
             a_ = ui * m_ + k; Fc += [[a_, a_ + 1, a_ + m_], [a_ + 1, a_ + m_ + 1, a_ + m_]]
-    Fc = np.array(Fc); Fc = np.vstack([Fc, Fc[:, ::-1]])
-    e = pack(F, key, group, V, Fc, key=key); e['layer'] = layer; lay['meshes'].append(e)
+    Fc = np.array(Fc); Fc = np.vstack([Fc, Fc[:, ::-1] + len(V)])     # উল্টো পিঠের জন্য আলাদা vertex, নইলে normal কাটাকাটি হয়ে দাগ পড়ে
+    e = pack(F, key, group, np.vstack([V, V]), Fc, key=key); e['layer'] = layer; lay['meshes'].append(e)
     return V
 
 

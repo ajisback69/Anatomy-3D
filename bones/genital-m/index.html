@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Male genital organs 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>Male genital organs <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span></h1>
+  <p class="lead">Testis, epididymis, vas, seminal vesicle, prostate (lobe ও zone), penis; scrotum ও cord-এর স্তর, aorta থেকে artery, vein, lymph; স্ক্যান থেকে মাপা।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="true">Parts</button>
+     <button class="btn" data-mode="testis" aria-pressed="false">Testis-এর ভেতর</button>
+     <button class="btn" data-mode="cover" aria-pressed="false">Scrotum-এর স্তর</button>
+     <button class="btn" data-mode="cord" aria-pressed="false">Spermatic cord</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">Relations</button>
+     <button class="btn" data-mode="vas" aria-pressed="false">Vas ও seminal vesicle</button>
+     <button class="btn" data-mode="prostate" aria-pressed="false">Prostate lobe</button>
+     <button class="btn" data-mode="zone" aria-pressed="false">Prostate zone</button>
+     <button class="btn" data-mode="penis" aria-pressed="false">Penis</button>
+     <button class="btn" data-mode="blood" aria-pressed="false">Artery ও lymph</button>
+     <button class="btn" data-mode="vein" aria-pressed="false">Vein</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="sup">উপরে</button>
+     <button class="btn" data-view="inf">নিচে</button>
+     <button class="btn" data-view="rlat">ডান পাশ</button>
+     <button class="btn" data-view="llat">বাঁ পাশ</button>
+     <button class="btn" data-view="aobl">সামনে-ডানে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="art"><i class="dot" style="background:#e0443e"></i>Aorta থেকে artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#4361ee"></i>Pampiniform plexus, testicular vein, deep dorsal vein</label>
+     <label class="tog"><input type="checkbox" data-layer="lymph"><i class="dot" style="background:#70e000"></i>Lymph node</label>
+     <label class="tog"><input type="checkbox" data-layer="inside"><i class="dot" style="background:#2a9d8f"></i>Ejaculatory duct, urethra, utricle, transition zone</label>
+     <label class="tog"><input type="checkbox" data-layer="zone"><i class="dot" style="background:#4361ee"></i>Prostate-এর zone (নিরেট খণ্ড)</label>
+     <label class="tog"><input type="checkbox" data-layer="testin"><i class="dot" style="background:#f2e8cf"></i>Mediastinum, septula, efferent ductule</label>
+     <label class="tog"><input type="checkbox" data-layer="scr"><i class="dot" style="background:#d9a38a"></i>Scrotum ও testis-এর আবরণ</label>
+     <label class="tog"><input type="checkbox" data-layer="cordcov"><i class="dot" style="background:#9b2226"></i>Spermatic cord-এর আবরণ</label>
+     <label class="tog"><input type="checkbox" data-layer="pel"><i class="dot" style="background:#e8b4a0"></i>Bladder, rectum, urethra, ureter</label>
+     <label class="tog"><input type="checkbox" data-layer="mus"><i class="dot" style="background:#8e2a23"></i>Levator ani, puborectalis, anal sphincter</label>
+     <label class="tog"><input type="checkbox" data-layer="bone"><i class="dot" style="background:#e8dfc9"></i>Hip bone, sacrum</label>
+     <label class="tog"><input type="checkbox" data-layer="vmesh"><i class="dot" style="background:#4361ee"></i>Iliac vessel, IVC, renal vein</label>
+     <label class="tog"><input type="checkbox" data-layer="post"><i class="dot" style="background:#8e2a23"></i>Psoas</label>
+     <label class="tog"><input type="checkbox" data-layer="wall"><i class="dot" style="background:#8e2a23"></i>Rectus abdominis</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-sum">এক নজরে</a><a href="#s-viva">Applied ও viva</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-sum"><div class="wrap two">
+ <div>
+  <h2>এক নজরে</h2>
+  <table class="cmp"><thead><tr><th>Organ</th><th>মাপ (Datta)</th><th>Artery</th><th>Lymph</th></tr></thead><tbody>
+   <tr><td>Testis</td><td>5 × 2.5 × 3 সেমি, 10.5–14 গ্রাম</td><td>Testicular (aorta)</td><td>Para-aortic</td></tr>
+   <tr><td>Epididymis</td><td>Canal ~6 মিটার</td><td>Testicular, artery to vas</td><td>Para-aortic</td></tr>
+   <tr><td>Vas deferens</td><td>~45 সেমি</td><td>Artery to vas</td><td>External ও internal iliac</td></tr>
+   <tr><td>Seminal vesicle</td><td>5 × 2–3 সেমি</td><td>Inferior vesical, middle rectal</td><td>Internal iliac</td></tr>
+   <tr><td>Prostate</td><td>4 × 3 × 2 সেমি, 8 গ্রাম</td><td>Inferior vesical, middle rectal, internal pudendal</td><td>Internal iliac, sacral</td></tr>
+   <tr><td>Penis</td><td>—</td><td>Internal pudendal (bulb, deep, dorsal)</td><td>Superficial ও deep inguinal</td></tr>
+  </tbody></table><p class="ref">Datta I, পৃ. 284–299</p>
+ </div>
+ <div>
+  <h2>Testis-এর descent</h2>
+  <ul>
+   <li>৪র্থ মাস: iliac fossa; ৭ম মাস: deep ring; ৮ম মাস: inguinal canal; জন্মের সময় scrotum। (পৃ. 289–290)</li>
+   <li>Gubernaculum পথ দেখায়; androgen, intra-abdominal pressure সাহায্য করে।</li>
+   <li>Undescended বা ectopic testis (perineum, thigh-এর saphenous opening, penis-এর গোড়া)।</li>
+  </ul>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap two">
+ <div>
+  <h2>Applied</h2>
+  <ul>
+   <li>Varicocele বাঁ দিকে বেশি: left testicular vein সমকোণে left renal vein-এ। (পৃ. 288)</li>
+   <li>Hydrocele: tunica vaginalis-এ তরল; encysted hydrocele of cord। (পৃ. 290)</li>
+   <li>Vasectomy: funicular অংশে দুই পাশের vas বাঁধা। (পৃ. 291)</li>
+   <li>BPH transition zone থেকে, carcinoma peripheral zone থেকে; Batson plexus দিয়ে vertebra-য়। (পৃ. 294–295)</li>
+   <li>Testis-এর ব্যথা T10 dermatome-এ (umbilicus-এর চারপাশে)।</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Viva</h2>
+ <details><summary>Testis-এর আবরণ কী কী?</summary><p>Tunica vaginalis-এর visceral layer, tunica albuginea, tunica vasculosa।</p></details>
+ <details><summary>Scrotum-এর স্তর?</summary><p>Skin, dartos, external spermatic fascia, cremasteric, internal spermatic fascia, parietal tunica vaginalis।</p></details>
+ <details><summary>Spermatic cord-এর উপাদান?</summary><p>Vas, তিন artery (testicular, cremasteric, artery to vas), pampiniform plexus, lymph, genital branch of genito-femoral nerve, sympathetic plexus, processus vaginalis-এর অবশেষ।</p></details>
+ <details><summary>Prostate-এর zone?</summary><p>Peripheral ৭০%, central ২৫%, transition ৫%, আর anterior fibro-muscular stroma।</p></details>
+ <details><summary>Ejaculatory duct কোথায় খোলে?</summary><p>Colliculus seminalis-এ, prostatic utricle-এর দুই পাশে।</p></details>
+ <details><summary>Testis-এর lymph কোথায় যায়?</summary><p>Para-aortic ও pre-aortic node-এ, inguinal-এ নয়।</p></details>
+ </div>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, The Genital System: Male, পৃ. 284–299। নিজের ভাষায় লেখা।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। Testis, epididymis, vas, seminal vesicle, prostate, corpus cavernosum, corpus spongiosum, glans, urethra আর পাশের organ স্ক্যানের (BodyParts3D); অংশ, ring, সম্পর্ক মাপা। Scrotum ও cord-এর স্তর, testis-এর ভেতর, lobe ও zone-এর সীমা, ejaculatory duct, utricle, সব artery-র শাখা, plexus ও lymph node স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>
