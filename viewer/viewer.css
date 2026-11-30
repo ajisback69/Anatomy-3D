@@ -122,3 +122,22 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
 .peelbar{position:absolute;left:10px;top:10px;z-index:5;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 20px);background:rgba(15,32,28,.82);backdrop-filter:blur(4px);padding:6px 8px;border-radius:12px;color:#eef5f2;font:600 13px/1.2 "Hind Siliguri",sans-serif}
 .peelbar.hid{display:none}.peelbar .pl-msg{padding:0 4px}
 .peelbar button{min-height:36px;padding:6px 12px;border-radius:9px;border:1px solid #6fb3a1;background:#f7f3ea;color:#1b2522;font:600 14px "Hind Siliguri",sans-serif;cursor:pointer}
+
+/* app mode (?app=1): অ্যাপের ভেতরের চেহারা; রং app/app.css-এর সাথে মেলানো */
+html.app body{background:var(--bg)}
+html.app .stage{padding:0 0 14px;background:#0b1211}
+html.app .stage .wrap{max-width:none}
+html.app .stage h1,html.app .stage .lead{display:none}
+html.app .spec{padding:10px 14px 0;margin-top:0}
+html.app .grid{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
+html.app .view{height:min(58vh,620px);min-height:320px;border-radius:0;background:radial-gradient(120% 80% at 50% 40%,#173c33 0%,#0b1211 82%)}
+html.app .bar{flex-wrap:nowrap;overflow-x:auto;padding:0 14px;margin-top:10px;scrollbar-width:none}
+html.app .bar::-webkit-scrollbar{display:none}
+html.app .bar .btn{flex:none;min-height:40px;border-radius:20px;padding:0 15px;font-size:14px;background:#121b19;border-color:#2c3b37;color:#c4d3cf}
+html.app .bar .btn[aria-pressed=true]{background:#ff7a59;border-color:#ff7a59;color:#0b1211}
+html.app .layers{margin:10px 14px 0;background:#121b19;border:1px solid #22302c}
+html.app .side{padding:12px 14px 0}
+html.app .info{background:#121b19;color:#eef3f1;border:1px solid #22302c;border-radius:22px;min-height:0}
+html.app .info .k{color:#8fa6a0}html.app .info .sub{color:#ff9b80}html.app .info h3{font-size:20px}
+html.app .legend,html.app .quiz{background:#121b19;border:1px solid #22302c}
+html.app .nav{border-color:var(--line)}

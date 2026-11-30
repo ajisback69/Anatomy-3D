@@ -4,3 +4,4 @@ __pycache__/
 datta/
 *.pdf
 .cache/
+dist-app/

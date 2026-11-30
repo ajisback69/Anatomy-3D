@@ -25,6 +25,8 @@ const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function dec(s,T){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)}
+// app mode: অ্যাপের ভেতরে খুললে (?app=1) পেজ অ্যাপের চেহারা নেয়; ?mode= দিলে সেই mode-এ খোলে; ?theme=light|dark
+const QS=new URLSearchParams(location.search);if(QS.has('app')){document.documentElement.classList.add('app');document.documentElement.dataset.theme=QS.get('theme')||'dark'}
 const GROW=[];let growT0=0; // grow: নলটা শুরু থেকে শেষ পর্যন্ত বারবার আঁকা হয়
 const S=D.scale,bone=[],byLayer={rib:[],clav:[],muscle:[],artery:[],vein:[],nerve:[],lymph:[],organ:[],vert:[],valve:[],cond:[],great:[],ctx:[],mark:[]},pickable=[];
 const BONE_C=new THREE.Color(B.baseColor||'#ece4d4'),INNER_C=new THREE.Color(B.innerColor||B.baseColor||'#ece4d4');
@@ -527,6 +529,6 @@ function setStage(k,doFly=true){
 }
 document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>setStage(+b.dataset.stage)));
 $('#stageSl')?.addEventListener('input',e=>setStage(+e.target.value));
-setMode(B.startMode||'lm');size();if(B.stages)setStage(curStage);requestAnimationFrame(tick);
+setMode(QS.get('mode')&&B.modes[QS.get('mode')]?QS.get('mode'):(B.startMode||'lm'));size();if(B.stages)setStage(curStage);requestAnimationFrame(tick);
 const sc=document.createElement('script');sc.src=B.layersSrc||'data/layers.js';sc.onload=buildLayers;sc.onerror=()=>note('লেয়ার লোড হয়নি, পেজ রিফ্রেশ করুন।');
 setTimeout(()=>document.body.appendChild(sc),300);

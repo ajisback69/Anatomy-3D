@@ -1,0 +1,3 @@
+{"name":"Anatomy 3D","short_name":"Anatomy 3D","lang":"bn","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0b1211","theme_color":"#0b1211",
+ "description":"স্ক্যান থেকে মাপা 3D অ্যানাটমি, বাংলায়, Datta অনুযায়ী",
+ "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
