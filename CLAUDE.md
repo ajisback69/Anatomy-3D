@@ -82,5 +82,8 @@ Next: suprarenal, thymus (owner put these on hold on 2026-11-30; wait for the go
 Checks before every publish: `node tools/audit.js dist/<bone>` (every marker known and in an existing mode, every mesh/tube/sphere key named in STR, every r/p/t/ch id in its map, Bangla-script medical terms) and a mode click-through in the browser (t3/modecheck.py: no page errors). `tools/en_terms.py <files>` converts Bangla-script medical terms (e.g. রিবের → rib-এর) with an allowed-suffix list; run it on any new text. All artifact titles are in English terms (Sternum, Ribs, Thoracic vertebrae, Heart, Clavicle, Scapula, Humerus, Radius, Ulna, Hand bones, Embryo). Viewer: tapping a muscle mesh also shows its name at the tap point.
 After changing viewer.js, republish viewer/viewer.js to every bone artifact.
 
+## Future: app version (owner, 2026-11-30)
+When all 3D anatomy pages are done, the owner will turn them into an app with logins. Then apply the login-security checklist (https://github.com/dkpython7/Vibe-Coding/blob/main/AppSecurity.md): server-side validation with a schema library (Zod/Joi/Pydantic); rate limit (~10/min per IP), lockout after 5 failures for 15 min, progressive delays, CAPTCHA; passwords hashed with Argon2id/bcrypt/scrypt (never MD5/SHA-1, never logged); generic auth errors and reset messages, equal timing; prefer a trusted auth provider (Clerk, Supabase Auth, Firebase Auth, Auth0) and store only the user id/plan/preferences locally. Remind the owner of this when the app work starts.
+
 ## Local test
 Serve with `python -m http.server`, because ES modules do not load from file://.
