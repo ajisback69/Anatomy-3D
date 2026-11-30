@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urinary bladder 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>Urinary bladder <span style="font-weight:500;opacity:.8">· 3D অ্যাটলাস</span></h1>
+  <p class="lead">Apex, surface, base, neck; সম্পর্ক, peritoneum, trigone ও ভেতর, aorta থেকে artery, ligament ও space of Retzius; স্ক্যান থেকে মাপা।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="true">Parts</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">Relations</button>
+     <button class="btn" data-mode="peri" aria-pressed="false">Peritoneum</button>
+     <button class="btn" data-mode="inside" aria-pressed="false">ভেতর ও trigone</button>
+     <button class="btn" data-mode="blood" aria-pressed="false">Blood supply</button>
+     <button class="btn" data-mode="lig" aria-pressed="false">Ligaments</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">Quiz</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="sup">উপরে</button>
+     <button class="btn" data-view="inf">নিচে</button>
+     <button class="btn" data-view="rlat">ডান পাশ</button>
+     <button class="btn" data-view="llat">বাঁ পাশ</button>
+     <button class="btn" data-view="aobl">সামনে-ডানে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="art"><i class="dot" style="background:#e0443e"></i>Aorta থেকে artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#4361ee"></i>Vesical plexus</label>
+     <label class="tog"><input type="checkbox" data-layer="inside"><i class="dot" style="background:#ffafcc"></i>Trigone, orifice, rugae</label>
+     <label class="tog"><input type="checkbox" data-layer="lig"><i class="dot" style="background:#cdb4db"></i>Ligament</label>
+     <label class="tog"><input type="checkbox" data-layer="uro"><i class="dot" style="background:#b5838d"></i>Prostate, urethra, seminal vesicle, vas, ureter</label>
+     <label class="tog"><input type="checkbox" data-layer="gi"><i class="dot" style="background:#d4877a"></i>Rectum, colon, ileum</label>
+     <label class="tog"><input type="checkbox" data-layer="mus"><i class="dot" style="background:#8e2a23"></i>Levator ani, obturator internus</label>
+     <label class="tog"><input type="checkbox" data-layer="bone"><i class="dot" style="background:#e8dfc9"></i>Hip bone, sacrum</label>
+     <label class="tog"><input type="checkbox" data-layer="vmesh"><i class="dot" style="background:#4361ee"></i>External iliac artery, internal iliac vein</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-sum">এক নজরে</a><a href="#s-viva">Applied ও viva</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-sum"><div class="wrap two">
+ <div>
+  <h2>এক নজরে</h2>
+  <table class="cmp"><thead><tr><th>অংশ</th><th>Peritoneum</th><th>সম্পর্ক (male)</th></tr></thead><tbody>
+   <tr><td>Apex</td><td>—</td><td>Median umbilical ligament</td></tr>
+   <tr><td>Superior surface</td><td>আছে</td><td>Sigmoid colon, ileum</td></tr>
+   <tr><td>Base</td><td>উপরের অংশে</td><td>Seminal vesicle, vas, rectum</td></tr>
+   <tr><td>Infero-lateral</td><td>নেই</td><td>Pubis, levator ani, obturator internus (Retzius)</td></tr>
+   <tr><td>Neck</td><td>নেই</td><td>Prostate-এর base</td></tr>
+  </tbody></table><p class="ref">Datta I, পৃ. 267–268</p>
+ </div>
+ <div>
+  <h2>Trigone</h2>
+  <ul>
+   <li>Apex: internal urethral orifice; base: inter-ureteric ridge; কোণে ureteric orifice।</li>
+   <li>Submucosa নেই, mucosa মসৃণ; mesoderm থেকে।</li>
+   <li>স্তর (ভেতর থেকে): mucosa, trigonal muscle of Bell, fascia of Waldeyer, detrusor। (পৃ. 270)</li>
+  </ul>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap two">
+ <div>
+  <h2>Applied</h2>
+  <ul>
+   <li>ভরা bladder-এ symphysis-এর উপর দিয়ে peritoneum না খুলে suprapubic access। (পৃ. 266, 268)</li>
+   <li>Prostate-এর median lobe বড় হলে uvula ball-valve-এর মতো urine আটকায়। (পৃ. 270)</li>
+   <li>Kidney-র tuberculosis-এ "golf-hole" ureteric orifice। (পৃ. 271)</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Viva</h2>
+ <details><summary>Bladder-এর ধারণক্ষমতা?</summary><p>১২০–৩২০ মিলি, গড় ২২০ মিলি।</p></details>
+ <details><summary>Trigone-এর বৈশিষ্ট্য?</summary><p>Submucosa নেই, মসৃণ, স্থির, mesoderm থেকে।</p></details>
+ <details><summary>Bladder-এর artery?</summary><p>Superior আর inferior vesical (internal iliac থেকে), obturator, female-এ uterine ও vaginal।</p></details>
+ <details><summary>Space of Retzius-এ কী থাকে?</summary><p>Retro-pubic fat আর vesical venous plexus।</p></details>
+ <details><summary>আসল ligament কয়টা?</summary><p>৯টা: median umbilical ১, pubo-prostatic ৪, lateral ২, posterior ২।</p></details>
+ </div>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i>, Part I, The Urinary System: Urinary bladder, পৃ. 266–273। নিজের ভাষায় লেখা।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। Bladder (male), urethra, prostate, ureter, iliac vessel, pelvic muscle আর হাড় স্ক্যানের; অংশ, সম্পর্ক, orifice-এর জায়গা মাপা। Trigone, ridge, fold, rugae, vesical artery, plexus আর ligament স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>
