@@ -14,7 +14,7 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(__file__))
-from common import load, Frame, decimate, pack, write_js, SCALE
+from common import load, Frame, decimate, pack, write_js, SCALE, STL
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'bones')
 ARTIC = 8
@@ -49,6 +49,7 @@ def unit(v):
 
 class Bone:
     def __init__(self, name, faces):
+        self.name = name
         R, L = B_[name]
         self.m = load(R)
         self.mL = load(L)
@@ -151,6 +152,7 @@ class Bone:
         vL, fL = decimate(self.mL, 4000)
         vR, fR = decimate(self.m, 4000)
         core['side'] = dict(R=pack(self.F, 'sideR', 'side', vR, fR), L=pack(FL, 'sideL', 'side', vL, fL))
+        add_joints(core, self.name, self.m, self.F, self.mL, FL, getattr(self, 'nb', []))
         return core
 
 
@@ -158,6 +160,7 @@ def layers(B, muscles, neighbours, tubes, extra=(), crop=35):
     """muscles: [(key, [M keys], faces)] জোড়া মাসলের মেশ (হাড়ের কাছে কাটা); neighbours: [(key, fma, faces)]"""
     lay = dict(meshes=[], tubes=[], spheres=[], anchors={})
     T = B.T
+    B.nb = neighbours
     for key, ks, n in muscles:
         for i, f in enumerate(sum((M[k] for k in ks), [])):
             m = load(f)
@@ -194,6 +197,121 @@ def layers(B, muscles, neighbours, tubes, extra=(), crop=35):
         e['layer'] = layer
         lay['meshes'].append(e)
     return lay
+
+
+# ---------------------------------------------------------------- জোড়া (joint) আর ডান/বাম সঙ্গী হাড়
+_PL = {}
+
+
+def part_names():
+    if not _PL:
+        for ln in open(os.path.join(os.path.dirname(STL), 'parts_list_e.txt'), encoding='utf-8', errors='ignore'):
+            a = ln.rstrip('\n').split('\t')
+            if len(a) >= 2:
+                _PL[a[0]] = a[1].strip()
+    return _PL
+
+
+def left_of(f):
+    """ডান পাশের FMA → বাম পাশের FMA (নাম মিলিয়ে); মাঝের গঠন (manubrium) একই থাকে"""
+    nm = part_names().get(f, '')
+    if not nm.lower().startswith('right'):
+        return f
+    inv = {v.lower(): k for k, v in part_names().items()}
+    return inv['left' + nm[5:].lower()]
+
+
+def axis_t(v):
+    c = v.mean(0)
+    _, _, vt = np.linalg.svd(v - c, full_matrices=False)
+    ax = vt[0] if vt[0][2] >= 0 else -vt[0]
+    s = (v - c) @ ax
+    return (s - s.min()) / (s.max() - s.min())
+
+
+def joint_point(bv, P, jt=3.0):
+    """দুই হাড়ের মুখোমুখি তল (সবচেয়ে কাছের দূরত্ব + jt মিমি) — দুই দিকের গড়ের মাঝখান = joint-এর জায়গা"""
+    d, _ = cKDTree(P).query(bv)
+    d2, _ = cKDTree(bv).query(P)
+    a, b = bv[d < d.min() + jt], P[d2 < d2.min() + jt]
+    return (a.mean(0) + b.mean(0)) / 2, float(d.min())
+
+
+# প্রতিটা হাড়ের joint: (key, পাশের হাড় [ডান FMA], হাড়ের কোন অংশ (t-range, 1 = উপরের প্রান্ত) বা বিশেষ নিয়ম)
+JSPEC = {
+    'clavicle': [('sc', ['FMA7486', 'FMA7875'], None), ('ac', ['FMA13395'], None), ('ccl', ['FMA13395'], 'cc')],
+    'scapula': [('shoulder', ['FMA23130'], None), ('ac', ['FMA13322'], None)],
+    'humerus': [('shoulder', ['FMA13395'], (.5, 1)), ('elbow', ['FMA23464', 'FMA23467'], (0, .5))],
+    'radius': [('elbow', ['FMA23130'], (.75, 1)), ('pru', ['FMA23467'], (.75, 1)), ('mru', ['FMA23467'], 'mid'),
+               ('dru', ['FMA23467'], (0, .25)), ('wrist', ['FMA24435', 'FMA24437'], (0, .25))],
+    'ulna': [('elbow', ['FMA23130'], (.7, 1)), ('pru', ['FMA23464'], (.7, 1)), ('mru', ['FMA23464'], 'mid'), ('dru', ['FMA23464'], (0, .25))],
+}
+
+
+def _joints(bm, F, ids, spec):
+    v = np.asarray(bm.vertices)
+    t = axis_t(v)
+    out = []
+    ac = None
+    for key, nbs, rule in spec:
+        P = np.vstack([load(f).vertices for f in (ids(x) for x in nbs)])
+        if rule == 'cc':
+            # coraco-clavicular (syndesmosis): AC joint-এর সামনে-নিচের scapula অংশ (coracoid) আর clavicle-এর সবচেয়ে কাছের ২০টা বিন্দু
+            PP = P[(P[:, 1] < ac[1] - 15) & (P[:, 2] < ac[2])]
+            d, i = cKDTree(PP).query(v)
+            k = np.argsort(d)[:20]
+            p = (v[k].mean(0) + PP[i[k]].mean(0)) / 2
+        elif rule == 'mid':
+            # interosseous membrane: shaft-এর মাঝখানে দুই হাড়ের সবচেয়ে কাছের অংশ
+            vv = v[(t > .35) & (t < .65)]
+            d, i = cKDTree(P).query(vv)
+            k = np.argsort(d)[:max(5, len(d) // 40)]
+            p = (vv[k].mean(0) + P[i[k]].mean(0)) / 2
+        else:
+            vv = v if rule is None else v[(t >= rule[0]) & (t <= rule[1])]
+            p, _ = joint_point(vv, P)
+        if key == 'ac':
+            ac = p
+        out.append(dict(k=key, p=F.tf(p).round(1).tolist()))
+    return out
+
+
+def crop_plane(mm, bv, lim):
+    """লম্বা পাশের হাড়ের শুধু কাছের অংশ: হাড়ের লম্বা অক্ষের সাথে লম্ব তল দিয়ে পরিষ্কার করে কাটা (মুখ বন্ধ), দূরত্ব দিয়ে কাটলে কাঁটার মতো ধার হয়"""
+    v = mm.vertices
+    d, _ = cKDTree(bv).query(v)
+    if (d >= lim).sum() < 10:
+        return mm
+    c = v.mean(0)
+    _, _, vt = np.linalg.svd(v - c, full_matrices=False)
+    ax = vt[0]
+    s = (v - c) @ ax
+    near = s[d < lim]
+    lo, hi = near.min(), near.max()
+    out = mm
+    if lo > s.min() + 1:
+        out = out.slice_plane(c + ax * lo, ax, cap=True)
+    if hi < s.max() - 1:
+        out = out.slice_plane(c + ax * hi, -ax, cap=True)
+    return out
+
+
+def add_joints(core, name, mR, FR, mL, FL, nb):
+    """D.joints (ডান হাড়ের ফ্রেমে), আর 'ডান না বাম'-এর উত্তরের পর দেখানোর জন্য দুই পাশের সঙ্গী হাড় + joint"""
+    spec = JSPEC.get(name, [])
+    core['joints'] = _joints(mR, FR, lambda f: f, spec)
+    core['side']['jR'] = core['joints']
+    core['side']['jL'] = _joints(mL, FL, left_of, spec)
+    for side, m, Fr, ids in (('R', mR, FR, lambda f: f), ('L', mL, FL, left_of)):
+        T = cKDTree(m.vertices)
+        lst = []
+        for key, f, n, *rest in nb:
+            mm = load(ids(f))
+            if rest and rest[0]:
+                mm = crop_plane(mm, m.vertices, rest[0])
+            vv, ff = decimate(mm, min(n, 1500))
+            lst.append(pack(Fr, key, 'side', vv, ff, key=key))
+        core['side']['nb' + side] = lst
 
 
 def save(name, core, lay):
@@ -746,6 +864,40 @@ def hand():
     FR, FL = Frame((mR.bounds[0] + mR.bounds[1]) / 2), Frame((mL.bounds[0] + mL.bounds[1]) / 2)
     vR, fR = decimate(mR, 2500); vL, fL = decimate(mL, 2500)
     core['side'] = dict(R=pack(FR, 'sideR', 'side', vR, fR), L=pack(FL, 'sideL', 'side', vL, fL))
+    # হাতের সব joint: দুই দল হাড়ের মুখোমুখি তলের মাঝখান। k = joint-এর ধরন (B.JOINTS-এর key), i = আলাদা নম্বর
+    Dm = dict(meshes)
+    Dm['radius'] = load(B_['radius'][0])
+    pairs = [('wrist', ['radius'], ['scaphoid', 'lunate']), ('midcarpal', ['scaphoid', 'lunate', 'triquetral'], ['trapezium', 'trapezoid', 'capitate', 'hamate']),
+             ('pisotriq', ['pisiform'], ['triquetral']), ('intercarpal', ['scaphoid'], ['lunate']), ('intercarpal', ['lunate'], ['triquetral']),
+             ('intercarpal', ['trapezoid'], ['capitate']), ('intercarpal', ['capitate'], ['hamate']), ('intercarpal', ['trapezium'], ['trapezoid']),
+             ('cmc1', ['trapezium'], ['mc1']), ('cmc', ['capitate'], ['mc3']), ('cmc', ['trapezoid'], ['mc2']), ('cmc', ['hamate'], ['mc4']), ('cmc', ['hamate'], ['mc5']),
+             ('imc', ['mc3'], ['mc4']), ('imc', ['mc2'], ['mc3']), ('imc', ['mc4'], ['mc5'])]
+    pairs += [('mcp1' if n == 1 else 'mcp', [f'mc{n}'], [f'pp{n}']) for n in (1, 2, 3, 4, 5)]
+    pairs += [('pip', [f'pp{n}'], [f'mp{n}']) for n in (3, 2, 4, 5)] + [('dip', [f'mp{n}'], [f'dp{n}']) for n in (3, 2, 4, 5)] + [('ip1', ['pp1'], ['dp1'])]
+    seen = set()
+    core['joints'] = []
+    for k, a, b in pairs:
+        p, _ = joint_point(np.vstack([Dm[x].vertices for x in a]), np.vstack([Dm[x].vertices for x in b]), 1.5)
+        core['joints'].append(dict(k=k, p=F.tf(p).round(1).tolist(), lab=k not in seen, w='-'.join(a + b)))
+        seen.add(k)
+    # 'ডান না বাম' (scaphoid)-এর উত্তরের পর: দুই পাশের সঙ্গী হাড় আর scaphoid-এর joint
+    sc_nb = ['lunate', 'capitate', 'trapezium', 'trapezoid']
+    for side, Fr, ids in (('R', FR, lambda f: f), ('L', FL, left_of)):
+        sm = mR if side == 'R' else mL
+        nbm = {k: load(ids(dict(CARP)[k])) for k in sc_nb}
+        nbm['radius'] = load(ids(B_['radius'][0]))
+        lst = []
+        for k, m in nbm.items():
+            if k == 'radius':
+                m = crop_plane(m, sm.vertices, 40)
+            vv, ff = decimate(m, 1200)
+            lst.append(pack(Fr, k, 'side', vv, ff, key=k))
+        core['side']['nb' + side] = lst
+        js = []
+        for k, grp in (('wrist', ['radius']), ('intercarpal', ['lunate']), ('midcarpal', ['capitate', 'trapezium', 'trapezoid'])):
+            p, _ = joint_point(sm.vertices, np.vstack([nbm[x].vertices for x in grp]), 1.5)
+            js.append(dict(k=k, p=Fr.tf(p).round(1).tolist()))
+        core['side']['j' + side] = js
     save('hand', core, lay)
 
 

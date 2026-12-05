@@ -181,11 +181,11 @@ function highlight(key){
 }
 
 /* ---------- পিন ও মার্ক ---------- */
-const MK=B.MK||[['elev','উঁচু অংশ: tubercle, crest, angle, head'],['joint','জোড়ার তল: facet, notch যেখানে হাড় জোড়া লাগে'],['groove','খাঁজ বা ছাপ: groove, notch, impression'],['part','অংশ: neck ইত্যাদি'],['surf','পৃষ্ঠ বা border'],['num','নম্বর: costal notch']];
+const MK=B.MK||[['jnt','Joint: নাম আর joint-এর ধরন'],['elev','উঁচু অংশ: tubercle, crest, angle, head'],['joint','জোড়ার তল: facet, notch যেখানে হাড় জোড়া লাগে'],['groove','খাঁজ বা ছাপ: groove, notch, impression'],['part','অংশ: neck ইত্যাদি'],['surf','পৃষ্ঠ বা border'],['num','নম্বর: costal notch']];
 const pins=[];
 /* মার্ক এখন 3D দৃশ্যের ভেতরে sprite: মডেলের সাথে একই ফ্রেমে ঘোরে, পেছনের মার্ক মডেলই ঢেকে দেয় (depth test)। HTML শুধু নামের লেবেল। */
 const MKCOL={elev:['#e8603c','#fff','c'],joint:['rgba(143,211,214,.25)','#8fd3d6','r'],groove:['#4a78e0','#fff','d'],part:['#c77dce','#fff','s'],surf:['#2f8f7d','#fff','c',.8],num:['#e8603c','#fff','c',1.25],
- open:['#1b2522','#f7c873','r'],node:['#ffd43b','#7a5200','d'],inner:['#f2b8b0','#7a2e2a','c'],art:['#e0443e','#fff','c'],ven:['#4a78e0','#fff','c'],aus:['#f06595','#fff','c',1.1]};
+ open:['#1b2522','#f7c873','r'],node:['#ffd43b','#7a5200','d'],inner:['#f2b8b0','#7a2e2a','c'],art:['#e0443e','#fff','c'],ven:['#4a78e0','#fff','c'],aus:['#f06595','#fff','c',1.1],jnt:['#ffd43b','#1b2522','c',1.1]};
 const texCache={},sprites=new THREE.Group();sprites.renderOrder=10;scene.add(sprites);
 function mkTex(type,num){
  const k=type+'|'+(num||'');if(texCache[k])return texCache[k];
@@ -198,7 +198,7 @@ function mkTex(type,num){
 }
 let mkScale=.02;
 function makePin(o){
- if(o.mk){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(o.cls.split('mk-')[1],o.num),sizeAttenuation:false,depthTest:true,depthWrite:false,transparent:true}));
+ if(o.mk){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(o.cls.split('mk-')[1],o.num),sizeAttenuation:false,depthTest:!o.noDepth,depthWrite:false,transparent:true}));
   o.base=o.p.clone().addScaledVector(o.n,o.offs??2);sp.position.copy(o.base);sp.userData.pin=o;sp.visible=false;sp.renderOrder=10;sprites.add(sp);o.spr=sp}
  const el=document.createElement('button');el.type='button';el.className='pin '+(o.cls||'');el.setAttribute('aria-label',o.inf.t);
  if(o.mk){el.classList.add('mk3d');el.innerHTML=`<span class="nm">${esc(o.lab)}</span>`}else el.textContent=o.lab;
@@ -213,6 +213,28 @@ const lms=D.lm.map(o=>{
  const type=x.type||(x.kind==='num'?'num':x.kind==='surf'?'surf':'elev');
  return makePin({id:o.id,p:V3(o.p),n:V3(o.n).normalize(),inf:x.inf,lab:x.kind==='num'?(x.inf.t):x.lab,num:x.kind==='num'?x.lab:null,kind:x.kind,quiz:x.quiz,quizName:x.quizName,cls:'mk mk-'+type,mk:true,show:x.show||'lm',occ:true,cut:x.cut||o.cut||null,stage:o.stage??null});
 });
+/* ---------- Joint: প্রতিটা জোড়ায় বিন্দু + পাশে নাম আর ধরন (sprite লেবেল, মডেলের সাথে একই ফ্রেমে) ---------- */
+const JLAB=[];let jlOn=true,jlSel=null;const jlGroup=new THREE.Group();jlGroup.renderOrder=20;scene.add(jlGroup);
+function jlTex(t,ty){
+ const c=document.createElement('canvas'),g=c.getContext('2d'),F1='700 30px "Hind Siliguri",system-ui,sans-serif',F2='500 25px "Hind Siliguri",system-ui,sans-serif';
+ g.font=F1;const w1=g.measureText(t).width;g.font=F2;const w2=g.measureText(ty).width;
+ const W=Math.ceil(Math.max(w1,w2)+28),H=86;c.width=W;c.height=H;
+ g.fillStyle='rgba(16,26,24,.86)';g.strokeStyle='rgba(255,212,59,.85)';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(1,1,W-2,H-2,14):g.rect(1,1,W-2,H-2);g.fill();g.stroke();
+ g.fillStyle='#fff';g.font=F1;g.textBaseline='top';g.fillText(t,14,10);g.fillStyle='#ffd43b';g.font=F2;g.fillText(ty,14,48);
+ const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;return {tx,a:W/H};
+}
+function jlSprite(J,parent){
+ const {tx,a}=jlTex(J.t,J.ty);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,sizeAttenuation:false,depthTest:false,depthWrite:false,transparent:true}));
+ sp.renderOrder=12;sp.userData.a=a;sp.visible=false;sp.center.set(-.06,.5);(parent||jlGroup).add(sp);return sp;
+}
+const jointPins=(D.joints||[]).filter(j=>B.JOINTS&&B.JOINTS[j.k]).map((j,i)=>{
+ const J=B.JOINTS[j.k];
+ const L=makePin({id:'jt'+i,p:V3(j.p),n:new THREE.Vector3(0,0,1),inf:{t:J.t,b:J.ty,d:J.d||'',l:J.l},lab:J.t+' · '+J.ty,cls:'mk mk-jnt',mk:true,noDepth:true,offs:0,show:B.jointModes||['joint'],occ:false});
+ L.jk=j.k;L.onclick=()=>{pins.forEach(x=>x.el.classList.toggle('on',x===L));card('Joint',L.inf);dirty=true};if(j.lab!==false){L.jl=jlSprite(J);JLAB.push(L)}
+ return L;
+});
+jlOn=JLAB.length<=(B.jlMax??6);
+function jlPick(k){jlSel=jlSel===k?null:k;for(const L of jointPins)L.hl=L.jk===jlSel;document.querySelectorAll('[data-jk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.jk===jlSel));if(jlSel){const J=B.JOINTS[k];card('Joint',{t:J.t,b:J.ty,d:J.d||'',l:J.l})}dirty=true}
 function card(k,o){
  info.innerHTML=`<div class="k">${esc(k)}</div><h3>${esc(o.t)}</h3><div class="sub">${esc(o.b)}</div><p style="margin:0 0 6px">${esc(o.d)}</p>${o.l?'<ul>'+o.l.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}`;
 }
@@ -286,7 +308,7 @@ function setMode(m){tapShow(null);growT0=performance.now();
  else if(M.paint==='terr')legend.innerHTML='<div class="legend">'+Object.entries(B.TERR).map(([k,o])=>`<button data-terr="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
  else if(m==='rel')legend.innerHTML='<div class="legend">'+B.relLegend.map(([k,c])=>`<button data-str="${k}"><span class="sw" style="background:${c}"></span>${B.STR[k].t}</button>`).join('')+'</div>';
  else if(m==='quiz'||m==='side'||m==='which')legend.innerHTML='<div class="quiz" id="qz"></div>';
- else if(m==='lm'||m==='joint'||M.markers){const used=new Set(lms.filter(x=>[].concat(x.show).includes(m)).map(x=>x.cls.split('mk-')[1]));legend.innerHTML=(M.cuts?cutBar(M):'')+'<div class="legend mkleg">'+MK.filter(t=>used.has(t[0])).map(([k,t])=>`<div><span class="pin mk mk-${k} demo"><i class="sh"></i>${k==='num'?'<b class="no">২</b>':''}</span>${t}</div>`).join('')+'<div class="note" style="color:#b9d3cb">'+esc(B.mkNote||'মার্কে ট্যাপ করলে নাম দেখাবে। শুধু যে পাশ দেখছেন সেই পাশের মার্ক দেখায়; ঘোরালে অন্য পাশের মার্ক আসবে।')+'</div></div>'}
+ else if(m==='lm'||m==='joint'||M.markers){const used=new Set(lms.concat(jointPins).filter(x=>[].concat(x.show).includes(m)).map(x=>x.cls.split('mk-')[1]));legend.innerHTML=(M.cuts?cutBar(M):'')+'<div class="legend mkleg">'+MK.filter(t=>used.has(t[0])).map(([k,t])=>`<div><span class="pin mk mk-${k} demo"><i class="sh"></i>${k==='num'?'<b class="no">২</b>':''}</span>${t}</div>`).join('')+(jointPins.length&&[].concat(B.jointModes||['joint']).includes(m)?'<div class="jlist">'+[...new Set(jointPins.map(L=>L.jk))].map(k=>`<button data-jk="${k}" aria-pressed="${k===jlSel}"><span class="jd"></span><b>${esc(B.JOINTS[k].t)}</b><small>${esc(B.JOINTS[k].ty)}</small></button>`).join('')+`</div><div><button class="btn jlbtn" id="jlTog" aria-pressed="${jlOn}">সব joint-এর নাম ${jlOn?'লুকাও':'দেখাও'}</button></div>`:'')+'<div class="note" style="color:#b9d3cb">'+esc(B.mkNote||'মার্কে ট্যাপ করলে নাম দেখাবে। শুধু যে পাশ দেখছেন সেই পাশের মার্ক দেখায়; ঘোরালে অন্য পাশের মার্ক আসবে।')+'</div></div>'}
  else legend.innerHTML='';
  if(M.view)flyView(M.view);
  setCut(M.cut||(M.cuts&&M.cuts[0])||null,!M.view);
@@ -314,6 +336,8 @@ legend.addEventListener('click',e=>{
  if(b.id==='nextQ')newQ();
  if(b.dataset.side)answerSide(b.dataset.side);
  if(b.id==='nextSide')newSide();
+ if(b.id==='jlTog'){jlOn=!jlOn;b.setAttribute('aria-pressed',jlOn);b.textContent='সব joint-এর নাম '+(jlOn?'লুকাও':'দেখাও');dirty=true}
+ if(b.dataset.jk)jlPick(b.dataset.jk);
  if(b.dataset.which)answerWhich(b.dataset.which);
  if(b.id==='nextWhich')newWhich();
 });
@@ -403,11 +427,22 @@ function answer(b){
 const sideGroup=new THREE.Group();sideGroup.visible=false;scene.add(sideGroup);
 const sideMesh={};
 if(D.side)for(const s of ['R','L']){const m=new THREE.Mesh(geo(D.side[s]),new THREE.MeshStandardMaterial({color:'#ece4d4',roughness:.78}));sideGroup.add(m);sideMesh[s]=m}
+/* উত্তরের পর: ওই পাশেরই সঙ্গী হাড় (বাম হলে আসল বাম পাশের হাড়) আর joint-এর নাম ও ধরন, পুরো দল একসাথে শরীরের অবস্থানে ঘোরে */
+const sideNb={},SJ=[],SJD=[];
+if(D.side)for(const s of ['R','L']){
+ const g=new THREE.Group();g.visible=false;sideGroup.add(g);sideNb[s]=g;
+ for(const m of D.side['nb'+s]||[])g.add(new THREE.Mesh(geo(m),new THREE.MeshStandardMaterial({color:'#bfc9c4',roughness:.85})));
+ for(const j of D.side['j'+s]||[]){const J=(B.JOINTS||{})[j.k];if(!J)continue;
+  const d=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex('jnt'),sizeAttenuation:false,depthTest:false,depthWrite:false,transparent:true}));d.renderOrder=11;d.position.fromArray(j.p);g.add(d);SJD.push(d);
+  const l=jlSprite(J,g);l.position.fromArray(j.p);l.visible=true;SJ.push(l)}
+ const bx=new THREE.Box3();sideGroup.updateMatrixWorld(true);for(const c of g.children.concat([sideMesh[s]]))if(c.isMesh)bx.expandByObject(c);
+ g.userData.c=bx.getCenter(new THREE.Vector3());g.userData.r=bx.getSize(new THREE.Vector3()).length()/2;
+}
 let sideCur=null,sideStats={ok:0,n:0},rotAnim=null;
 const ZERO=new THREE.Vector3(0,0,0);
 function newSide(){
  if(!D.side)return;
- sideCur=Math.random()<.5?'R':'L';for(const s in sideMesh)sideMesh[s].visible=s===sideCur;
+ sideCur=Math.random()<.5?'R':'L';for(const s in sideMesh)sideMesh[s].visible=s===sideCur;for(const s in sideNb)sideNb[s].visible=false;
  rotAnim=null;sideGroup.quaternion.setFromEuler(new THREE.Euler(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28));
  info.innerHTML=`<div class="k">ডান না বাম</div><h3>এই rib-টা কোন পাশের?</h3><p style="margin:6px 0 0">${esc(B.sideHint||'আঙুল দিয়ে ঘুরিয়ে দেখুন, তারপর বলুন।')}</p>`;
  $('#qz').innerHTML=`<div class="score">স্কোর: ${sideStats.ok} / ${sideStats.n}</div><div class="opts"><button class="opt" data-side="R">ডান (Right)</button><button class="opt" data-side="L">বাম (Left)</button></div>`;
@@ -417,11 +452,11 @@ function answerSide(c){
  if($('#qz .opt.ok'))return;
  const ok=c===sideCur;sideStats.n++;if(ok)sideStats.ok++;
  document.querySelectorAll('#qz .opt').forEach(o=>{if(o.dataset.side===sideCur)o.classList.add('ok');else if(o.dataset.side===c)o.classList.add('no')});
- card(ok?'সঠিক!':'হলো না',{t:sideCur==='R'?'এটা ডান পাশের':'এটা বাম পাশের',b:'মডেল এখন শরীরে যেভাবে থাকে সেভাবে ঘুরে যাচ্ছে',d:'যেভাবে চিনবেন:',l:B.sideRules||[]});
+ {const js=(D.side['j'+sideCur]||[]).map(j=>(B.JOINTS||{})[j.k]).filter(Boolean);card(ok?'সঠিক!':'হলো না',{t:sideCur==='R'?'এটা ডান পাশের':'এটা বাম পাশের',b:js.length?(sideCur==='R'?'ডান':'বাম')+' পাশের সঙ্গী হাড়সহ শরীরে যেভাবে থাকে সেভাবে ঘুরে যাচ্ছে':'মডেল এখন শরীরে যেভাবে থাকে সেভাবে ঘুরে যাচ্ছে',d:'যেভাবে চিনবেন:',l:(B.sideRules||[]).concat(js.map(J=>J.t+': '+J.ty))})}
  $('#qz .score').textContent=`স্কোর: ${sideStats.ok} / ${sideStats.n}`;
  $('#qz').insertAdjacentHTML('beforeend','<div class="bar"><button class="btn" id="nextSide">পরেরটা</button></div>');
  rotAnim={g:sideGroup,q0:sideGroup.quaternion.clone(),q1:new THREE.Quaternion(),s:performance.now()};
- fly(B.sideView||[0,0,1],B.sideDist||300,ZERO);
+ const G=sideNb[sideCur];if(G&&G.children.length){G.visible=true;fly(B.sideView||[0,0,1],Math.max(B.sideDist||300,G.userData.r*(B.sideNbK||2.9)),G.userData.c)}else fly(B.sideView||[0,0,1],B.sideDist||300,ZERO);
 }
 
 /* ---------- কোন নম্বর? (একই ধরনের কয়েকটা হাড়ের মধ্যে চেনা, যেমন vertebra) ---------- */
@@ -493,7 +528,7 @@ function place(doOcc){
  if(tapL.p){const ok=!clipOn||clipPlane.distanceToPoint(tapL.p)>=-1;v.copy(tapL.p).project(cam);tapL.el.classList.toggle('hid',!ok||v.z>1);fitLab(tapL.el,v.x,W);tapL.el.style.transform=`translate(${((v.x+1)/2*W).toFixed(1)}px,${((1-v.y)/2*H).toFixed(1)}px) translate(-50%,-50%)`}
  for(const L of pins){
   const show=showIn(L,mode)&&(L.show!=='att'||layerOn.muscle)&&(!['rel','cor','surf','cond','valve'].some(k=>[].concat(L.show).includes(k))||layersReady||L.mk);
-  if(L.mk){L.spr.visible=show;if(show){toCam.subVectors(cam.position,L.base).normalize();L.spr.position.copy(L.base).addScaledVector(toCam,B.mkLift??3)}L.spr.scale.setScalar(mkScale*(L.el.classList.contains('on')?1.4:1));
+  if(L.mk){L.spr.visible=show;if(show){toCam.subVectors(cam.position,L.base).normalize();L.spr.position.copy(L.base).addScaledVector(toCam,B.mkLift??3)}L.spr.scale.setScalar(mkScale*(L.el.classList.contains('on')||L.hl?1.4:1));
    const on=show&&L.el.classList.contains('on');L.el.classList.toggle('hid',!on);if(!on)continue;
    v.copy(L.spr.position).project(cam);fitLab(L.el,v.x,W);L.el.style.transform=`translate(${((v.x+1)/2*W).toFixed(1)}px,${((1-v.y)/2*H).toFixed(1)}px) translate(-50%,-50%)`;continue}
   if(!show){if(L.vis){L.el.classList.add('hid');L.vis=false}continue}
@@ -505,6 +540,28 @@ function place(doOcc){
    if(vis&&boneOp>=1){const dist=cam.position.distanceTo(L.p);occ.set(cam.position,toCam.negate());occ.far=dist-7;vis=occ.intersectObjects(bone,false).filter(x=>!clipOn||clipPlane.distanceToPoint(x.point)>=-.5).length===0}}
   if(vis!==L.vis||doOcc){L.el.classList.toggle('hid',!vis);L.vis=vis}
  }
+ const JL=[];for(const L of JLAB){const on=(jlOn||L.jk===jlSel)&&L.spr.visible&&!L.el.classList.contains('on');L.jl.visible=on;if(on){L.jl.position.copy(L.spr.position);JL.push(L.jl)}}
+ for(const S of SJ)if(S.parent.visible&&sideGroup.visible)JL.push(S);
+ for(const S of SJD)S.scale.setScalar(mkScale*1.1);
+ jlLayout(JL,W,H);
+}
+/* joint লেবেল: বিন্দুর পাশে (স্ক্রিনের ডান অর্ধেকে বামে উল্টে); অন্য লেবেল বা বিন্দু ঢাকলে নিচে/উপরে সরে, তখন বিন্দু থেকে সরু রেখা */
+const jv=new THREE.Vector3(),jw=new THREE.Vector3();
+const jLine=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(6*96),3)),new THREE.LineBasicMaterial({color:0xffd43b,transparent:true,opacity:.85,depthTest:false}));
+jLine.renderOrder=11;jLine.frustumCulled=false;scene.add(jLine);
+function jlLayout(arr,W,H){cam.updateMatrixWorld();if(sideGroup.visible)sideGroup.updateMatrixWorld(true);
+ const h=1.5*(B.mkPx||26),gap=.35*h,boxes=[],r=9;
+ const it=arr.map(S=>{S.getWorldPosition(jw);jv.copy(jw).project(cam);const w=h*S.userData.a,px=(jv.x+1)/2*W,py=(1-jv.y)/2*H;let fl=jv.x>.25;if(!fl&&px+gap+w>W-4&&px-gap-w>=4)fl=true;if(fl&&px-gap-w<4&&px+gap+w<=W-4)fl=false;const x0=Math.max(4,Math.min(W-w-4,fl?px-gap-w:px+gap));return {S,w,px,py,fl,x0,z:jv.z,wp:jw.clone()}}).sort((a,b)=>a.py-b.py);
+ for(const o of it)boxes.push({x0:o.px-r,x1:o.px+r,y0:o.py-r,y1:o.py+r});
+ const pos=jLine.geometry.attributes.position.array;let n=0;
+ for(const o of it){let dy=0;const hit=d=>boxes.some(b=>o.x0<b.x1&&o.x0+o.w>b.x0&&o.py+d-h/2<b.y1+3&&o.py+d+h/2>b.y0-3);
+  for(let k=1;hit(dy)&&k<16;k++)dy=(k%2?1:-1)*Math.ceil(k/2)*(h*.55);
+  boxes.push({x0:o.x0,x1:o.x0+o.w,y0:o.py+dy-h/2,y1:o.py+dy+h/2});
+  o.S.center.set((o.px-o.x0)/o.w,.5+dy/h);o.S.scale.set(mkScale*1.5*o.S.userData.a,mkScale*1.5,1);
+  const ax=o.fl?o.x0+o.w:o.x0,ay=o.py+dy;
+  if((Math.abs(dy)>2||Math.abs(ax-o.px)>gap+2)&&n<96){jv.set(ax/W*2-1,1-ay/H*2,o.z).unproject(cam);pos.set([o.wp.x,o.wp.y,o.wp.z,jv.x,jv.y,jv.z],n*6);n++}
+ }
+ jLine.geometry.setDrawRange(0,n*2);jLine.geometry.attributes.position.needsUpdate=true;jLine.visible=n>0;
 }
 function size(){const W=view.clientWidth,H=view.clientHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();mkScale=2*(B.mkPx||26)/(cam.projectionMatrix.elements[5]*H);dirty=occDirty=true}
 const ro=new ResizeObserver(size);ro.observe(view);

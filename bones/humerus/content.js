@@ -90,5 +90,6 @@ const B={
  sideView:[0,0,1],sideDist:560,sideHint:'Head, lesser tubercle আর olecranon fossa কোন দিকে দেখুন।'
 };
 B.lmInfo=id=>{const o=LMS[id];return {inf:o,lab:o.t,kind:'lm',type:o.type,quiz:true,quizName:o.t,show:o.show}};
+/*JOINTS*/B.JOINTS={"shoulder":{"t":"Shoulder joint","ty":"Synovial · ball-and-socket (multi-axial)","d":"humerus-এর head আর scapula-র glenoid cavity (glenoidal labrum দিয়ে একটু গভীর)। Head বড়, cavity ছোট ও অগভীর, capsule ঢিলা: নড়াচড়া সবচেয়ে বেশি, কিন্তু dislocation-ও সহজ। Datta, পৃ. ১১১","l":["Movements: flexion-extension, abduction-adduction, medial-lateral rotation, circumduction"]},"elbow":{"t":"Elbow joint","ty":"Synovial · hinge","d":"humero-ulnar (trochlea ↔ trochlear notch) আর humero-radial (capitulum ↔ radius-এর head) অংশ; superior radio-ulnar joint-এর সাথে একটাই synovial cavity (cubital articulation)। কাজের দিক থেকে hinge: শুধু flexion আর extension। Datta, পৃ. ১১৬–১১৭"}};/*/JOINTS*/
 window.BONE=B;
 }

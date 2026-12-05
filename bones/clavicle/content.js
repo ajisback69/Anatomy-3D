@@ -65,5 +65,6 @@ const B={
  sideView:[0,1,.2],sideDist:300,sideHint:'কোন প্রান্ত চ্যাপ্টা, বাঁক কোন দিকে আর খাঁজ কোন পৃষ্ঠে দেখুন।'
 };
 B.lmInfo=id=>{const o=LMS[id];return {inf:o,lab:o.t,kind:'lm',type:o.type,quiz:true,quizName:o.t,show:o.show}};
+/*JOINTS*/B.JOINTS={"sc":{"t":"Sterno-clavicular joint","ty":"Synovial · saddle type","d":"clavicle-এর sternal end, manubrium-এর clavicular notch আর 1st costal cartilage মিলে। মাঝে fibrocartilage-এর articular disc joint-কে দুই ভাগ করে: উপরে-বাইরে menisco-clavicular, নিচে-ভেতরে menisco-sternal compartment। Datta, পৃ. ১০৭","l":["Movements: clavicle-এর gliding আর rotation (scapula-র elevation, depression, protraction, retraction-এর সাথে)","রেফারেন্স: Datta, Superior & Inferior Extremities খণ্ড"]},"ac":{"t":"Acromio-clavicular joint","ty":"Synovial · plane type","d":"clavicle-এর lateral end আর acromion-এর medial margin-এর ছোট oval facet; দুই তলই fibrocartilage-এ ঢাকা। কখনো অসম্পূর্ণ articular disc থাকে। Dislocation-এ acromion clavicle-এর নিচে চলে যায়। Datta, পৃ. ১০৯"},"ccl":{"t":"Coraco-clavicular ligament","ty":"Fibrous · syndesmosis","d":"joint cavity নেই: conoid আর trapezoid অংশ coracoid process থেকে clavicle-এর lateral third-এ যায়। Scapula-কে clavicle থেকে ঝুলিয়ে রাখে, তাই কাজে fibrous joint। ligament স্ক্যানে নেই; বিন্দুটা দুই হাড়ের সবচেয়ে কাছের জায়গায় মাপা। Datta, পৃ. ১০৯"}};/*/JOINTS*/
 window.BONE=B;
 }

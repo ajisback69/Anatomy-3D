@@ -333,5 +333,6 @@ B.render=(D,$)=>{
  const t=$('#tbl-att');if(t)t.innerHTML=Object.values(B.REG).filter(r=>r.k||r.lm).map(r=>`<tr><td><span class="sw" style="display:inline-block;vertical-align:-3px;margin-right:8px;background:${r.c}"></span>${r.t}</td><td>${r.w}</td></tr>`).join('');
  document.querySelectorAll('[data-spec-link]').forEach(a=>a.setAttribute('aria-pressed',a.dataset.specLink===(window.SPEC||'first')));
 };
+/*JOINTS*/B.JOINTS={"cv":{"t":"Joint of head of rib (costo-vertebral)","ty":"Synovial · plane","d":"typical rib-এর head-এর দুই facet: নিচেরটা নিজের নম্বরের vertebra-র body-র সাথে, উপরেরটা ঠিক উপরের vertebra-র সাথে; মাঝের crest intra-articular ligament দিয়ে intervertebral disc-এর সাথে বাঁধা। চারপাশে capsule, সামনে radiate ligament। 1st, 10th, 11th, 12th rib-এর head শুধু নিজের vertebra-র সাথে জোড়ে। Datta, পৃ. ১৬"},"ct":{"t":"Costo-transverse joint","ty":"Synovial · plane","d":"tubercle-এর articular অংশ নিজের নম্বরের vertebra-র transverse process-এর costal facet-এর সাথে। উপরের ছয়টায় তল বাঁকা, তাই rotation (pump-handle); ৮ম–১০ম-এ তল সমান, তাই gliding (bucket-handle)। 11th আর 12th rib-এ এই joint নেই। Datta, পৃ. ১৩, ১৭"},"cch":{"t":"Costo-chondral junction","ty":"Primary cartilaginous","d":"rib-এর sternal end-এর অবতল খাঁজে নিজের costal cartilage বসে; hyaline cartilage দিয়ে সরাসরি জোড়া, নড়াচড়া হয় না। Datta, পৃ. ১৬"}};/*/JOINTS*/
 window.BONE=B;
 }

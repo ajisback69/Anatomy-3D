@@ -88,5 +88,6 @@ const B={
  sideView:[0,0,-1],sideDist:380,sideHint:'Glenoid কোন দিকে, spine কোন পৃষ্ঠে আর coracoid কোন দিকে মুখ করা দেখুন।'
 };
 B.lmInfo=id=>{const o=LMS[id];return {inf:o,lab:o.t,kind:'lm',type:o.type,quiz:true,quizName:o.t,show:o.show}};
+/*JOINTS*/B.JOINTS={"shoulder":{"t":"Shoulder joint","ty":"Synovial · ball-and-socket (multi-axial)","d":"humerus-এর head আর scapula-র glenoid cavity (glenoidal labrum দিয়ে একটু গভীর)। Head বড়, cavity ছোট ও অগভীর, capsule ঢিলা: নড়াচড়া সবচেয়ে বেশি, কিন্তু dislocation-ও সহজ। Datta, পৃ. ১১১","l":["Movements: flexion-extension, abduction-adduction, medial-lateral rotation, circumduction"]},"ac":{"t":"Acromio-clavicular joint","ty":"Synovial · plane type","d":"clavicle-এর lateral end আর acromion-এর medial margin-এর ছোট oval facet; দুই তলই fibrocartilage-এ ঢাকা। কখনো অসম্পূর্ণ articular disc থাকে। Dislocation-এ acromion clavicle-এর নিচে চলে যায়। Datta, পৃ. ১০৯"}};/*/JOINTS*/
 window.BONE=B;
 }

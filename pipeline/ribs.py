@@ -225,6 +225,48 @@ def build(name, S):
     FL = Frame(ribL.vertices.mean(0)); FR = Frame(rv.mean(0))
     vL, fL = decimate(ribL, 3500); vR, fR = decimate(rib, 3500)
     core['side'] = dict(R=pack(FR, 'sideR', 'side', vR, fR), L=pack(FL, 'sideL', 'side', vL, fL))
+    # ---- joint-এর জায়গা (নাম আর ধরন দেখানোর জন্য) + 'ডান না বাম'-এর উত্তরের পর দুই পাশের সঙ্গী (vertebra, cartilage) ----
+    from limb import joint_point, left_of, crop_plane
+    vfm = list(dict.fromkeys(S['head_v'] + [S['tp_v']]))
+    def rib_joints(rm, Fr, ids):
+        v = rm.vertices
+        V = {f: load(ids(f)).vertices for f in vfm}
+        own = V[S['tp_v']]
+        d, _ = cKDTree(own).query(v)
+        close = v[d < d.min() + 2.5]
+        out = []
+        if has_tub:
+            g1, g2 = cluster2(v[d < 2.0] if (d < 2.0).sum() > 20 else close)
+            if np.abs(g1[:, 0]).mean() > np.abs(g2[:, 0]).mean(): g1, g2 = g2, g1
+            # head: মধ্যরেখার দিকের দল; tubercle: অন্যটা
+            hv = np.vstack([V[f] for f in S['head_v']])
+            ph, _ = joint_point(g1 if len(S['head_v']) == 1 else np.vstack([g1, v[cKDTree(hv).query(v)[0] < 2.0]]), hv, 2.0)
+            pt, _ = joint_point(g2, own, 2.0)
+            out += [dict(k='cv', p=Fr.tf(ph).round(1).tolist()), dict(k='ct', p=Fr.tf(pt).round(1).tolist())]
+        else:
+            ph, _ = joint_point(v, own, 2.0)
+            out.append(dict(k='cv', p=Fr.tf(ph).round(1).tolist()))
+        if S['cart']:
+            cm = load(ids(S['cart']))
+            dd = np.linalg.norm(v - ph, axis=1)
+            far = v[dd > .75 * dd.max()]
+            pc, _ = joint_point(far, cm.vertices, 2.0)
+            out.append(dict(k='cch', p=Fr.tf(pc).round(1).tolist()))
+        return out
+    core['joints'] = rib_joints(rib, F, lambda f: f)
+    core['side']['jR'] = rib_joints(rib, FR, lambda f: f)
+    core['side']['jL'] = rib_joints(ribL, FL, left_of)
+    for sd, rm, Fr, ids in (('R', rib, FR, lambda f: f), ('L', ribL, FL, left_of)):
+        lst = []
+        for f in vfm + ([S['cart']] if S['cart'] else []):
+            mm = load(ids(f))
+            if f == S['cart']:
+                d, _ = cKDTree(rm.vertices).query(mm.vertices)
+                kf = (d < 25)[mm.faces].all(1)
+                mm = trimesh.Trimesh(mm.vertices, mm.faces[kf], process=False); mm.remove_unreferenced_vertices()
+            vv, ff = decimate(mm, 1500)
+            lst.append(pack(Fr, 'nb', 'side', vv, ff))
+        core['side']['nb' + sd] = lst
     # ---- ল্যান্ডমার্ক ----
     lm = []
     def snap(p): i = T.query(p)[1]; return rv[i], rn[i]

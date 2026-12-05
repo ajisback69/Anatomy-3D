@@ -114,6 +114,23 @@ def build(name, n):
         for r in (n, n + 1):
             if r <= 12:
                 vv, ff = decimate(L(RIB[s][r]), 1500); core['meshes'].append(pack(F, f'rib{s}{r}', 'rib', vv, ff))
+    # ---- joint-এর জায়গা (নাম আর ধরন দেখানোর জন্য): দুই মুখোমুখি তলের মাঝখান
+    from limb import joint_point
+    js, seen = [], set()
+    def J(k, a, b, jt=2.0, **kw):
+        p, _ = joint_point(a, b, jt); js.append(dict(k=k, p=F.tf(p).round(1).tolist(), lab=k not in seen, **kw)); seen.add(k)
+    for f in discs:
+        J('ivd', v0[body_m], L(f).vertices)
+    for m_, other in ((up_m, n - 1), (lo_m, n + 1)):
+        if m_ is None or not m_.any() or other not in V:
+            continue
+        for sg in (-1, 1):   # BodyParts3D x: - = ডান
+            sel = m_ & (np.sign(v0[:, 0]) == sg) & ~body_m
+            if sel.sum() > 5:
+                J('zyg', v0[sel], L(V[other]).vertices)
+    for (sd, r, kind), P in sorted(facets.items(), key=lambda x: (x[0][0] != 'R', x[0][1], x[0][2])):
+        J('cv' if kind == 'head' else 'ct', P, L(RIB[sd][r]).vertices, rib=r)
+    core['joints'] = js
     # ---- ল্যান্ডমার্ক (ডান পাশের জোড়া জিনিস; মাঝের জিনিস মধ্যরেখায়)
     lm = []
     def add(id_, p):

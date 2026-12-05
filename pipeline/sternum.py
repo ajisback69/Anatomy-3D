@@ -191,6 +191,19 @@ def main():
             anchors['ita'] = F.tf(pts[3]).round(2).tolist()
     lay['anchors'] = anchors
 
+    # ---------- joint: নাম আর ধরন দেখানোর জায়গা (দুই তলের মাঝখান, স্ক্যানে মাপা) ----------
+    def jp(a, b, jt=2.5):
+        d, _ = cKDTree(b).query(a); d2, _ = cKDTree(a).query(b)
+        return (a[d < d.min() + jt].mean(0) + b[d2 < d2.min() + jt].mean(0)) / 2
+    js = []
+    for s in 'RL':
+        js.append(dict(k='sc', p=F.tf(jp(clav[s].vertices, orig['manubrium'].vertices)).round(1).tolist(), lab=(s == 'R')))
+        for n, m in enumerate(cc[s], 1):
+            js.append(dict(k='sc1' if n == 1 else 'csn', p=F.tf(jp(m.vertices, allv)).round(1).tolist(), lab=(s == 'R' and n in (1, 3)), n=n))
+    js.append(dict(k='ms', p=F.tf(J1.mean(0)).round(1).tolist()))
+    js.append(dict(k='xs', p=F.tf(J2.mean(0)).round(1).tolist()))
+    core['joints'] = js
+
     write_js(os.path.join(OUT, 'core.js'), 'window.DATA', core)
     write_js(os.path.join(OUT, 'layers.js'), 'window.LAYERS', lay)
 

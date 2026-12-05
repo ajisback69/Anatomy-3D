@@ -1,0 +1,115 @@
+"""সব joint-এর নাম, ধরন আর বর্ণনা: এক জায়গায় লেখা, প্রতিটা হাড়ের content.js-এ B.JOINTS হিসেবে বসানো হয়।
+ব্যবহার: python tools/joints_text.py
+লেখা A.K. Datta, Essentials of Human Anatomy (Superior & Inferior Extremities, অধ্যায় ১৩ "Joints of the upper limb";
+Thorax & Abdomen খণ্ডের thorax অংশ) থেকে, নিজের ভাষায়। পৃষ্ঠা = বইয়ের পৃষ্ঠা।
+t = নাম, ty = joint-এর ধরন (Datta-র শ্রেণিবিভাগ), d = বর্ণনা, l = তালিকা।"""
+import json, os, re
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', 'bones')
+BN = str.maketrans('0123456789', '০১২৩৪৫৬৭৮৯')
+
+
+def DT(p, vol='ul'):
+    return f"Datta{' (Thorax)' if vol == 'th' else ''}, পৃ. {str(p).translate(BN)}"
+
+
+J = {
+    # ---------------- shoulder girdle ও upper limb (Datta অধ্যায় ১৩)
+    'sc': dict(t='Sterno-clavicular joint', ty='Synovial · saddle type',
+               d=f'clavicle-এর sternal end, manubrium-এর clavicular notch আর 1st costal cartilage মিলে। মাঝে fibrocartilage-এর articular disc joint-কে দুই ভাগ করে: উপরে-বাইরে menisco-clavicular, নিচে-ভেতরে menisco-sternal compartment। {DT(107)}',
+               l=['Movements: clavicle-এর gliding আর rotation (scapula-র elevation, depression, protraction, retraction-এর সাথে)', 'রেফারেন্স: Datta, Superior & Inferior Extremities খণ্ড']),
+    'ac': dict(t='Acromio-clavicular joint', ty='Synovial · plane type',
+               d=f'clavicle-এর lateral end আর acromion-এর medial margin-এর ছোট oval facet; দুই তলই fibrocartilage-এ ঢাকা। কখনো অসম্পূর্ণ articular disc থাকে। Dislocation-এ acromion clavicle-এর নিচে চলে যায়। {DT(109)}'),
+    'ccl': dict(t='Coraco-clavicular ligament', ty='Fibrous · syndesmosis',
+                d=f'joint cavity নেই: conoid আর trapezoid অংশ coracoid process থেকে clavicle-এর lateral third-এ যায়। Scapula-কে clavicle থেকে ঝুলিয়ে রাখে, তাই কাজে fibrous joint। ligament স্ক্যানে নেই; বিন্দুটা দুই হাড়ের সবচেয়ে কাছের জায়গায় মাপা। {DT(109)}'),
+    'shoulder': dict(t='Shoulder joint', ty='Synovial · ball-and-socket (multi-axial)',
+                     d=f'humerus-এর head আর scapula-র glenoid cavity (glenoidal labrum দিয়ে একটু গভীর)। Head বড়, cavity ছোট ও অগভীর, capsule ঢিলা: নড়াচড়া সবচেয়ে বেশি, কিন্তু dislocation-ও সহজ। {DT(111)}',
+                     l=['Movements: flexion-extension, abduction-adduction, medial-lateral rotation, circumduction']),
+    'elbow': dict(t='Elbow joint', ty='Synovial · hinge',
+                  d=f'humero-ulnar (trochlea ↔ trochlear notch) আর humero-radial (capitulum ↔ radius-এর head) অংশ; superior radio-ulnar joint-এর সাথে একটাই synovial cavity (cubital articulation)। কাজের দিক থেকে hinge: শুধু flexion আর extension। {DT("116–117")}'),
+    'pru': dict(t='Superior radio-ulnar joint', ty='Synovial · pivot',
+                d=f'radius-এর head-এর articular circumference একটা রিং-এর ভেতরে ঘোরে: রিং-এর ১/৫ ulna-র radial notch, ৪/৫ annular ligament। Pronation আর supination। {DT(119)}'),
+    'mru': dict(t='Middle radio-ulnar joint', ty='Fibrous · syndesmosis',
+                d=f'interosseous membrane (আর oblique cord) দুই হাড়ের shaft জুড়ে রাখে। Membrane স্ক্যানে নেই; বিন্দুটা shaft-এর মাঝে দুই হাড়ের সবচেয়ে কাছের জায়গায়। {DT("119–120")}'),
+    'dru': dict(t='Inferior radio-ulnar joint', ty='Synovial · pivot (uni-axial)',
+                d=f'ulna-র head আর radius-এর ulnar notch। নিচে articular disc দুই হাড় জোড়ে এবং এই joint-কে wrist joint থেকে আলাদা রাখে। {DT(120)}'),
+    'wrist': dict(t='Wrist (radio-carpal) joint', ty='Synovial · ellipsoid (bi-axial)',
+                  d=f'উপরে radius-এর distal surface আর articular disc মিলে ডিম্বাকার socket; নিচে scaphoid, lunate আর triquetral। Ulna সরাসরি অংশ নেয় না। {DT(121)}',
+                  l=['Movements: flexion, extension, abduction, adduction, circumduction; axial rotation হয় না']),
+    'midcarpal': dict(t='Midcarpal joint', ty='Synovial · plane (S-shaped surface)',
+                      d=f'proximal আর distal সারির carpal-এর মাঝে। ভেতরের অংশে capitate-এর head আর hamate বসে scaphoid-lunate-triquetral-এর খাঁজে; বাইরের অংশে scaphoid ↔ trapezium আর trapezoid। Wrist-এর নড়াচড়ার বড় অংশ এখানে হয়। {DT(123)}'),
+    'intercarpal': dict(t='Intercarpal joints', ty='Synovial · plane',
+                        d=f'একই সারির পাশাপাশি carpal-গুলোর মাঝে; palmar, dorsal আর interosseous ligament দিয়ে বাঁধা। Midcarpal-এর সাথে একটাই cavity, যা CMC 2–5 আর intermetacarpal joint পর্যন্ত যায়। {DT(123)}'),
+    'pisotriq': dict(t='Pisiform-triquetral joint', ty='Synovial · plane',
+                     d=f'pisiform আর triquetral-এর মাঝের আলাদা ছোট joint; বাকি intercarpal cavity-র সাথে যুক্ত নয়। {DT(123)}'),
+    'cmc1': dict(t='Carpometacarpal joint of thumb', ty='Synovial · saddle (sellar)',
+                 d=f'trapezium-এর distal surface আর 1st metacarpal-এর base; দুটোই convexo-concave। আলাদা joint cavity। {DT(124)}',
+                 l=['Movements: flexion, extension, abduction, adduction, circumduction, rotation আর opposition']),
+    'cmc': dict(t='Carpometacarpal joints (2nd–5th)', ty='Synovial · plane',
+                d=f'distal সারির carpal আর 2nd–5th metacarpal-এর base; midcarpal-এর সাথে একই common cavity। {DT(123)}'),
+    'imc': dict(t='Intermetacarpal joints', ty='Synovial · plane',
+                d=f'2nd–5th metacarpal-এর base-গুলোর পাশাপাশি তলে; একই common cavity। {DT(123)}'),
+    'mcp': dict(t='Metacarpo-phalangeal joints', ty='Synovial · ellipsoid',
+                d=f'metacarpal-এর convex head আর proximal phalanx-এর base। Collateral ligament flexion-এ টানটান, extension-এ ঢিলা। {DT(125)}',
+                l=['Movements: flexion, extension, abduction, adduction']),
+    'mcp1': dict(t='Metacarpo-phalangeal joint of thumb', ty='Synovial · ellipsoid',
+                 d=f'1st metacarpal-এর head আর thumb-এর proximal phalanx-এর base। {DT(125)}'),
+    'pip': dict(t='Proximal interphalangeal joints', ty='Synovial · hinge (uni-axial)',
+                d=f'proximal আর middle phalanx; capsular, palmar আর collateral ligament; শুধু flexion আর extension। {DT(125)}'),
+    'dip': dict(t='Distal interphalangeal joints', ty='Synovial · hinge (uni-axial)',
+                d=f'middle আর distal phalanx; শুধু flexion আর extension। {DT(125)}'),
+    'ip1': dict(t='Interphalangeal joint of thumb', ty='Synovial · hinge (uni-axial)',
+                d=f'thumb-এ একটাই interphalangeal joint (proximal ↔ distal phalanx)। {DT(125)}'),
+}
+
+PAGES = {
+    'clavicle': ['sc', 'ac', 'ccl'],
+    'scapula': ['shoulder', 'ac'],
+    'humerus': ['shoulder', 'elbow'],
+    'radius': ['elbow', 'pru', 'mru', 'dru', 'wrist'],
+    'ulna': ['elbow', 'pru', 'mru', 'dru'],
+    'hand': ['wrist', 'midcarpal', 'intercarpal', 'pisotriq', 'cmc1', 'cmc', 'imc', 'mcp1', 'mcp', 'pip', 'dip', 'ip1'],
+    'ribs': ['cv', 'ct', 'cch'],
+    'thoracic-vertebrae': ['ivd', 'zyg', 'cv', 'ct'],
+    'sternum': ['sc', 'sc1', 'csn', 'ms', 'xs'],
+}
+EXTRA = {  # thorax (Datta-র Thorax & Abdomen খণ্ড)
+    'cv': dict(t='Joint of head of rib (costo-vertebral)', ty='Synovial · plane',
+               d=f'typical rib-এর head-এর দুই facet: নিচেরটা নিজের নম্বরের vertebra-র body-র সাথে, উপরেরটা ঠিক উপরের vertebra-র সাথে; মাঝের crest intra-articular ligament দিয়ে intervertebral disc-এর সাথে বাঁধা। চারপাশে capsule, সামনে radiate ligament। 1st, 10th, 11th, 12th rib-এর head শুধু নিজের vertebra-র সাথে জোড়ে। {DT(16)}'),
+    'ct': dict(t='Costo-transverse joint', ty='Synovial · plane',
+               d=f'tubercle-এর articular অংশ নিজের নম্বরের vertebra-র transverse process-এর costal facet-এর সাথে। উপরের ছয়টায় তল বাঁকা, তাই rotation (pump-handle); ৮ম–১০ম-এ তল সমান, তাই gliding (bucket-handle)। 11th আর 12th rib-এ এই joint নেই। {DT("13, 17")}'),
+    'cch': dict(t='Costo-chondral junction', ty='Primary cartilaginous',
+                d=f'rib-এর sternal end-এর অবতল খাঁজে নিজের costal cartilage বসে; hyaline cartilage দিয়ে সরাসরি জোড়া, নড়াচড়া হয় না। {DT(16)}'),
+    'sc1': dict(t='First chondro-sternal joint', ty='Primary cartilaginous',
+                d=f'1st costal cartilage আর manubrium-এর lateral border-এর খাঁজ; সাধারণত ২৫ বছরের পরে হাড়ে বদলে যায়। {DT(14)}'),
+    'csn': dict(t='Chondro-sternal joints (2nd–7th)', ty='Synovial',
+                d=f'2nd costal cartilage sternal angle-এ manubrium আর body-র দুই demifacet-এ বসে; 3rd–6th body-র পাশে; 7th body আর xiphoid-এর demifacet-এ। 1st ছাড়া সব chondro-sternal joint synovial। {DT(14)}'),
+    'ms': dict(t='Manubrio-sternal joint', ty='Secondary cartilaginous',
+               d=f'manubrium-এর নিচের border আর body-র উপরের প্রান্ত; সামনে sternal angle (of Louis), T4-এর নিচের border-এর লেভেলে। শ্বাসে hinge-এর মতো নড়ে (pump-handle); ৬০ বছরের পরে হাড়ে বদলে যেতে পারে। {DT("11, 14")}'),
+    'xs': dict(t='Xiphi-sternal joint', ty='Primary cartilaginous',
+               d=f'body-র নিচের প্রান্ত আর xiphoid process; ৪০ বছরের পরে সাধারণত হাড়ে বদলে যায়। {DT(11)}'),
+    'ivd': dict(t='Intervertebral disc joint', ty='Secondary cartilaginous',
+                d=f'পাশাপাশি দুই vertebra-র body intervertebral disc দিয়ে জোড়া; body-র উপর-নিচের তল hyaline cartilage-এর পাতে ঢাকা। Body দিয়ে শরীরের ভার নিচে যায়। {DT(121)}'),
+    'zyg': dict(t='Zygapophyseal (facet) joints', ty='Synovial · plane',
+                d=f'উপরের vertebra-র inferior articular process আর নিচেরটার superior articular process। Thoracic-এ superior facet পেছনে (একটু বাইরে-উপরে), inferior facet সামনে মুখ করা। {DT("12, 121")}'),
+}
+
+
+def inject(page, keys):
+    p = os.path.join(ROOT, page, 'content.js')
+    s = open(p, encoding='utf-8').read()
+    js = '/*JOINTS*/B.JOINTS=' + json.dumps({k: (J | EXTRA)[k] for k in keys}, ensure_ascii=False, separators=(',', ':')) + ';/*/JOINTS*/\n'
+    s = re.sub(r'/\*JOINTS\*/.*?/\*/JOINTS\*/\n', '', s, flags=re.S)
+    if 'window.BONE=B;' in s:
+        i = s.index('window.BONE=B;')
+        s = s[:i] + js + s[i:]
+    else:   # sternum: window.BONE={...}; — শেষের } এর আগে যোগ
+        i = s.rstrip().rindex('}')
+        s = s[:i] + js.replace('B.JOINTS=', 'window.BONE.JOINTS=') + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+    print(page, len(keys))
+
+
+if __name__ == '__main__':
+    for page, keys in PAGES.items():
+        inject(page, keys)
