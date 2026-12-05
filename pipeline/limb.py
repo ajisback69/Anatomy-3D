@@ -213,12 +213,13 @@ def part_names():
 
 
 def left_of(f):
-    """ডান পাশের FMA → বাম পাশের FMA (নাম মিলিয়ে); মাঝের গঠন (manubrium) একই থাকে"""
-    nm = part_names().get(f, '')
-    if not nm.lower().startswith('right'):
+    """ডান পাশের FMA → বাম পাশের FMA (নামে 'right' → 'left'); মাঝের গঠন (manubrium) একই থাকে"""
+    import re as _re
+    nm = part_names().get(f, '').lower()
+    if not _re.search(r'\bright\b', nm):
         return f
     inv = {v.lower(): k for k, v in part_names().items()}
-    return inv['left' + nm[5:].lower()]
+    return inv[_re.sub(r'\bright\b', 'left', nm)]
 
 
 def axis_t(v):
@@ -898,6 +899,28 @@ def hand():
             p, _ = joint_point(sm.vertices, np.vstack([nbm[x].vertices for x in grp]), 1.5)
             js.append(dict(k=k, p=Fr.tf(p).round(1).tolist()))
         core['side']['j' + side] = js
+    # joint mode-এর 'ডান | বাম' বোতাম: পুরো বাম হাত (২৭ হাড়), বাম radius-ulna-র নিচের অংশ আর বাম পাশের সব joint
+    DL = {k: load(left_of(f)) for k, f in allb}
+    VL = np.vstack([m.vertices for m in DL.values()])
+    FLh = Frame((VL.min(0) + VL.max(0)) / 2)
+    vs, fs, partL, offs = [], [], [], 0
+    for k, _ in allb:
+        n = 1400 if k in dict(CARP) else 1100 if k.startswith('mc') else 600
+        v, f = decimate(DL[k], n)
+        vs.append(v); fs.append(np.asarray(f) + offs); partL.append(np.full(len(v), core["ids"][k], np.uint8)); offs += len(v)
+    eL = pack(FLh, 'handL', 'lr', np.vstack(vs), np.vstack(fs))
+    eL['p'] = base64.b64encode(np.concatenate(partL).tobytes()).decode()
+    DL['radius'] = load(left_of(B_['radius'][0]))
+    nbL = []
+    for k, f in (('radius', B_['radius'][0]), ('ulna', B_['ulna'][0])):
+        m = crop_plane(load(left_of(f)), VL, 40)
+        vv, ff = decimate(m, 1500)
+        nbL.append(pack(FLh, k, 'lr', vv, ff, key=k))
+    seen = set(); jL = []
+    for k, a, b in pairs:
+        p, _ = joint_point(np.vstack([DL[x].vertices for x in a]), np.vstack([DL[x].vertices for x in b]), 1.5)
+        jL.append(dict(k=k, p=FLh.tf(p).round(1).tolist(), lab=k not in seen)); seen.add(k)
+    core['lr'] = dict(L=dict(bone=eL, nb=nbL, j=jL))
     save('hand', core, lay)
 
 

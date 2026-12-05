@@ -214,7 +214,7 @@ const lms=D.lm.map(o=>{
  return makePin({id:o.id,p:V3(o.p),n:V3(o.n).normalize(),inf:x.inf,lab:x.kind==='num'?(x.inf.t):x.lab,num:x.kind==='num'?x.lab:null,kind:x.kind,quiz:x.quiz,quizName:x.quizName,cls:'mk mk-'+type,mk:true,show:x.show||'lm',occ:true,cut:x.cut||o.cut||null,stage:o.stage??null});
 });
 /* ---------- Joint: প্রতিটা জোড়ায় বিন্দু + পাশে নাম আর ধরন (sprite লেবেল, মডেলের সাথে একই ফ্রেমে) ---------- */
-const JLAB=[];let jlOn=true,jlSel=null;const jlGroup=new THREE.Group();jlGroup.renderOrder=20;scene.add(jlGroup);
+const JLAB=[];let jlOn=true,jlSel=null,lrSide='R';const jlGroup=new THREE.Group();jlGroup.renderOrder=20;scene.add(jlGroup);
 function jlTex(t,ty){
  const c=document.createElement('canvas'),g=c.getContext('2d'),F1='700 30px "Hind Siliguri",system-ui,sans-serif',F2='500 25px "Hind Siliguri",system-ui,sans-serif';
  g.font=F1;const w1=g.measureText(t).width;g.font=F2;const w2=g.measureText(ty).width;
@@ -279,8 +279,9 @@ function setBoneOp(op){boneOp=op;for(const b of bone){b.material.transparent=op<
 /* ---------- ক্যামেরা ---------- */
 const TGT=V3(B.target||[0,0,0]),VIEWS=B.views;
 let anim=null;
-function fly(dir,dist,target,soft){
+function fly(dir,dist,target,soft,raw){
  const t=(target?(target.isVector3?target:V3(target)):TGT).clone(),d=(Array.isArray(dir)?V3(dir):dir.clone()).normalize();
+ if(lrSide==='L'&&!raw){d.x=-d.x;t.x=-t.x}
  if(soft)d.lerp(new THREE.Vector3(0,0,d.z<-.2?-1:1),.35).normalize();
  const p1=t.clone().add(d.multiplyScalar(dist||B.dist||420));
  if(reduce){cam.position.copy(p1);ctl.target.copy(t);ctl.update();dirty=occDirty=true;return}
@@ -290,7 +291,7 @@ const flyView=v=>fly(Array.isArray(v[0])?v[0]:VIEWS[v[0]],v[1],v[2]);
 cam.position.copy(TGT.clone().add(new THREE.Vector3(0,0,B.dist||420)));ctl.target.copy(TGT);
 
 /* ---------- মোড ---------- */
-function setMode(m){tapShow(null);growT0=performance.now();
+function setMode(m){tapShow(null);growT0=performance.now();if(lrSide==='L'&&![].concat(B.jointModes||['joint']).includes(m))setLR('R',false);
  const M=B.modes[m]||{};
  mode=m;sel=null;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
  pins.forEach(x=>x.el.classList.remove('on'));quizMark.visible=false;highlight(null);
@@ -308,7 +309,7 @@ function setMode(m){tapShow(null);growT0=performance.now();
  else if(M.paint==='terr')legend.innerHTML='<div class="legend">'+Object.entries(B.TERR).map(([k,o])=>`<button data-terr="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
  else if(m==='rel')legend.innerHTML='<div class="legend">'+B.relLegend.map(([k,c])=>`<button data-str="${k}"><span class="sw" style="background:${c}"></span>${B.STR[k].t}</button>`).join('')+'</div>';
  else if(m==='quiz'||m==='side'||m==='which')legend.innerHTML='<div class="quiz" id="qz"></div>';
- else if(m==='lm'||m==='joint'||M.markers){const used=new Set(lms.concat(jointPins).filter(x=>[].concat(x.show).includes(m)).map(x=>x.cls.split('mk-')[1]));legend.innerHTML=(M.cuts?cutBar(M):'')+'<div class="legend mkleg">'+MK.filter(t=>used.has(t[0])).map(([k,t])=>`<div><span class="pin mk mk-${k} demo"><i class="sh"></i>${k==='num'?'<b class="no">২</b>':''}</span>${t}</div>`).join('')+(jointPins.length&&[].concat(B.jointModes||['joint']).includes(m)?'<div class="jlist">'+[...new Set(jointPins.map(L=>L.jk))].map(k=>`<button data-jk="${k}" aria-pressed="${k===jlSel}"><span class="jd"></span><b>${esc(B.JOINTS[k].t)}</b><small>${esc(B.JOINTS[k].ty)}</small></button>`).join('')+`</div><div><button class="btn jlbtn" id="jlTog" aria-pressed="${jlOn}">সব joint-এর নাম ${jlOn?'লুকাও':'দেখাও'}</button></div>`:'')+'<div class="note" style="color:#b9d3cb">'+esc(B.mkNote||'মার্কে ট্যাপ করলে নাম দেখাবে। শুধু যে পাশ দেখছেন সেই পাশের মার্ক দেখায়; ঘোরালে অন্য পাশের মার্ক আসবে।')+'</div></div>'}
+ else if(m==='lm'||m==='joint'||M.markers){const used=new Set(lms.concat(jointPins).filter(x=>[].concat(x.show).includes(m)).map(x=>x.cls.split('mk-')[1]));legend.innerHTML=(M.cuts?cutBar(M):'')+(LRL&&[].concat(B.jointModes||['joint']).includes(m)?`<div class="lrseg" role="group" aria-label="পাশ"><button data-lr="R" aria-pressed="${lrSide==='R'}">ডান পাশ</button><button data-lr="L" aria-pressed="${lrSide==='L'}">বাম পাশ</button></div>`:'')+'<div class="legend mkleg">'+MK.filter(t=>used.has(t[0])).map(([k,t])=>`<div><span class="pin mk mk-${k} demo"><i class="sh"></i>${k==='num'?'<b class="no">২</b>':''}</span>${t}</div>`).join('')+(jointPins.length&&[].concat(B.jointModes||['joint']).includes(m)?'<div class="jlist">'+[...new Set(jointPins.map(L=>L.jk))].map(k=>`<button data-jk="${k}" aria-pressed="${k===jlSel}"><span class="jd"></span><b>${esc(B.JOINTS[k].t)}</b><small>${esc(B.JOINTS[k].ty)}</small></button>`).join('')+`</div><div><button class="btn jlbtn" id="jlTog" aria-pressed="${jlOn}">সব joint-এর নাম ${jlOn?'লুকাও':'দেখাও'}</button></div>`:'')+'<div class="note" style="color:#b9d3cb">'+esc(B.mkNote||'মার্কে ট্যাপ করলে নাম দেখাবে। শুধু যে পাশ দেখছেন সেই পাশের মার্ক দেখায়; ঘোরালে অন্য পাশের মার্ক আসবে।')+'</div></div>'}
  else legend.innerHTML='';
  if(M.view)flyView(M.view);
  setCut(M.cut||(M.cuts&&M.cuts[0])||null,!M.view);
@@ -338,6 +339,7 @@ legend.addEventListener('click',e=>{
  if(b.id==='nextSide')newSide();
  if(b.id==='jlTog'){jlOn=!jlOn;b.setAttribute('aria-pressed',jlOn);b.textContent='সব joint-এর নাম '+(jlOn?'লুকাও':'দেখাও');dirty=true}
  if(b.dataset.jk)jlPick(b.dataset.jk);
+ if(b.dataset.lr)setLR(b.dataset.lr);
  if(b.dataset.which)answerWhich(b.dataset.which);
  if(b.id==='nextWhich')newWhich();
 });
@@ -427,6 +429,33 @@ function answer(b){
 const sideGroup=new THREE.Group();sideGroup.visible=false;scene.add(sideGroup);
 const sideMesh={};
 if(D.side)for(const s of ['R','L']){const m=new THREE.Mesh(geo(D.side[s]),new THREE.MeshStandardMaterial({color:'#ece4d4',roughness:.78}));sideGroup.add(m);sideMesh[s]=m}
+/* joint mode-এর 'ডান | বাম': বাম পাশের আসল হাড় + বাম পাশের সঙ্গী হাড় + বাম পাশের joint (নাম ও ধরন)। আলাদা render layer 1-এ থাকে, তাই ডান পাশের সব কিছু (layer 0) এক ধাপে লুকায় */
+const LRL=D.lr&&D.lr.L||(D.side&&D.side.nbL&&D.side.jL?{bone:D.side.L,nb:D.side.nbL,j:D.side.jL}:null);
+let lrGroup=null;
+scene.traverse(o=>{if(o.isLight)o.layers.enableAll()});keyL.layers.enableAll();
+function lrBuild(){
+ lrGroup=new THREE.Group();scene.add(lrGroup);
+ lrGroup.add(new THREE.Mesh(geo(LRL.bone),new THREE.MeshStandardMaterial({color:'#ece4d4',roughness:.78})));
+ for(const m of LRL.nb||[])lrGroup.add(new THREE.Mesh(geo(m),new THREE.MeshStandardMaterial({color:'#bfc9c4',roughness:.85})));
+ lrGroup.traverse(o=>o.layers.set(1));
+ const bx=new THREE.Box3().setFromObject(lrGroup);lrGroup.userData.c=bx.getCenter(new THREE.Vector3());
+ (LRL.j||[]).filter(j=>B.JOINTS&&B.JOINTS[j.k]).forEach((j,i)=>{const J=B.JOINTS[j.k];
+  const L=makePin({id:'jtL'+i,p:V3(j.p),n:new THREE.Vector3(0,0,1),inf:{t:J.t,b:J.ty,d:J.d||'',l:J.l},lab:J.t+' · '+J.ty,cls:'mk mk-jnt',mk:true,noDepth:true,offs:0,show:B.jointModes||['joint'],occ:false});
+  L.lr='L';L.jk=j.k;L.spr.layers.set(1);L.onclick=()=>{pins.forEach(x=>x.el.classList.toggle('on',x===L));card('Joint',L.inf);dirty=true};
+  if(j.lab!==false){L.jl=jlSprite(J);L.jl.layers.set(1);JLAB.push(L)}jointPins.push(L)});
+ for(const L of jointPins)if(!L.lr)L.lr='R';
+}
+function setLR(sd,go=true){
+ if(!LRL||sd===lrSide)return;
+ if(!lrGroup)lrBuild();
+ const d=cam.position.clone().sub(ctl.target),dist=d.length();d.x=-d.x;
+ lrSide=sd;lrGroup.visible=sd==='L';cam.layers.set(sd==='L'?1:0);ray.layers.set(sd==='L'?1:0);
+ pins.forEach(x=>x.el.classList.remove('on'));tapShow(null);
+ document.querySelectorAll('[data-lr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lr===sd));
+ if(go){const t=ctl.target.clone();t.x=-t.x;fly(d,dist,t,false,true)}
+ card(sd==='L'?'বাম পাশ':'ডান পাশ',{t:sd==='L'?'বাম পাশের হাড় আর joint':'ডান পাশের হাড় আর joint',b:sd==='L'?'স্ক্যানের আসল বাম পাশের হাড় আর তার সঙ্গী হাড়, শরীরে যেভাবে থাকে':'ডান পাশের হাড় আর তার সঙ্গী হাড়, শরীরে যেভাবে থাকে',d:'হলুদ বিন্দু = joint; পাশে নাম আর joint-এর ধরন। ঘুরিয়ে দেখো: বাম পাশে সব কিছু আয়নার মতো উল্টো।'});
+ occDirty=dirty=true;
+}
 /* উত্তরের পর: ওই পাশেরই সঙ্গী হাড় (বাম হলে আসল বাম পাশের হাড়) আর joint-এর নাম ও ধরন, পুরো দল একসাথে শরীরের অবস্থানে ঘোরে */
 const sideNb={},SJ=[],SJD=[];
 if(D.side)for(const s of ['R','L']){
@@ -515,6 +544,7 @@ ctl.addEventListener('change',()=>{dirty=true;occDirty=true;lastMove=performance
 const v=new THREE.Vector3(),toCam=new THREE.Vector3(),occ=new THREE.Raycaster();
 function showIn(L,m){
  if(L.peelHide)return false;
+ if(L.lr&&L.lr!==lrSide)return false;
  if(L.stage!=null&&L.stage!==curStage)return false;
  if(!(Array.isArray(L.show)?L.show.includes(m):L.show===m))return false;
  const M=B.modes[m]||{};
