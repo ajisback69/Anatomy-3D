@@ -72,6 +72,50 @@ PAGES = {
     'ribs': ['cv', 'ct', 'cch'],
     'thoracic-vertebrae': ['ivd', 'zyg', 'cv', 'ct'],
     'sternum': ['sc', 'sc1', 'csn', 'ms', 'xs'],
+    'hipbone': ['hip', 'si', 'symph'],
+    'femur': ['hip', 'knee'],
+    'patella': ['knee'],
+    'tibia': ['knee', 'stf', 'mtf', 'itf', 'ankle'],
+    'fibula': ['stf', 'mtf', 'itf', 'ankle'],
+    'foot': ['ankle', 'subtalar', 'tcn', 'cc', 'it', 'tmt', 'imt', 'mtp', 'fpip', 'fdip', 'fip1'],
+}
+LOWER = {  # lower limb (Datta, Superior & Inferior Extremities খণ্ড, অধ্যায় ১৫)
+    'hip': dict(t='Hip joint', ty='Synovial · ball-and-socket (poly-axial)',
+                d=f'femur-এর head (গোলকের ২/৩) acetabulum-এর socket-এ; কিনারায় acetabular labrum। Shoulder joint-এর চেয়ে বেশি stable, বিনিময়ে circumduction-এর নড়াচড়া কিছু কম। {DT(138)}'),
+    'si': dict(t='Sacro-iliac joint', ty='Synovial · plane',
+               d=f'ilium-এর auricular surface আর sacrum-এর lateral mass। শরীরের ভার trunk থেকে lower limb-এ এখান দিয়ে যায়, তাই নড়াচড়া কমিয়ে stability বাড়ানো: শক্ত ligament (interosseous sacro-iliac সবচেয়ে শক্তগুলোর একটি)। {DT(134)}'),
+    'symph': dict(t='Pubic symphysis', ty='Secondary cartilaginous',
+                  d=f'দুই pubis-এর symphysial surface (hyaline cartilage) মাঝে fibro-cartilaginous interpubic disc। femur-এর head-এর ভেতরমুখী ধাক্কা শোষণ করে (shock-absorber)। {DT(137)}'),
+    'knee': dict(t='Knee joint', ty='Synovial · condylar, modified hinge (compound)',
+                 d=f'femur আর tibia-র condyle আর patella-র পেছনের পৃষ্ঠ; তিন primitive অংশ: femoro-patellar আর medial ও lateral condylar (meniscus দিয়ে অসম্পূর্ণভাবে ভাগ)। Modified hinge, কারণ (১) আড়াআড়ি অক্ষ সোজা করার সময় সামনে, ভাঁজে পেছনে সরে; (২) flexion-extension-এর সাথে conjunct rotation হয়। fibula অংশ নেয় না। {DT(232)}'),
+    'stf': dict(t='Superior tibio-fibular joint', ty='Synovial · plane',
+                d=f'tibia-র lateral condyle-এর পেছনে-বাইরের facet আর fibula-র head-এর facet। পায়ের dorsiflexion-এ fibula একটু উপরে পিছলে যায়। {DT(243)}'),
+    'mtf': dict(t='Middle tibio-fibular joint', ty='Fibrous (interosseous membrane)',
+                d=f'crural interosseous membrane দুই হাড়ের interosseous border জোড়ে; বেশিরভাগ fibre নিচে-বাইরে যায়। উপরের মুক্ত কিনারার উপর দিয়ে anterior tibial vessels সামনে যায়। membrane স্ক্যানে আছে, বিন্দুটা দুই হাড়ের মাঝখানে। {DT(243)}'),
+    'itf': dict(t='Inferior tibio-fibular joint', ty='Fibrous · syndesmosis',
+                d=f'tibia-র fibular notch আর fibula-র নিচের রুক্ষ ত্রিকোণ পৃষ্ঠ interosseous tibio-fibular ligament দিয়ে জোড়া; ankle-এর mortice শক্ত রাখে। {DT(243)}'),
+    'ankle': dict(t='Ankle (talo-crural) joint', ty='Synovial · uni-axial, modified hinge',
+                  d=f'উপরে tibia-র নিচের articular পৃষ্ঠ, medial malleolus আর fibula-র lateral malleolus মিলে tibio-fibular mortise; নিচে talus-এর body। অক্ষ আড়াআড়ি কিন্তু বাইরের দিকে একটু নিচে হেলানো, তাই modified hinge। Lateral malleolus-এর ডগা medial-এর চেয়ে নিচে। {DT("243–244")}'),
+    'subtalar': dict(t='Subtalar (posterior talo-calcanean) joint', ty='Synovial · modified multi-axial',
+                     d=f'talus-এর body-র নিচের তির্যক অবতল facet আর calcaneus-এর উপরের পৃষ্ঠের মাঝের ১/৩-এর উত্তল facet। Ligament: capsular, medial ও lateral talo-calcanean, interosseous talo-calcanean (sinus tarsi ভরে, eversion-এ টানটান) আর cervical (inversion-এ টানটান)। Inversion-eversion-এর বড় অংশ এখানে। {DT("২৪৮–২৪৯")}'),
+    'tcn': dict(t='Talo-calcaneo-navicular joint', ty='Synovial · restricted ball-and-socket',
+                d=f'Ball: talus-এর head; socket: navicular-এর অবতল পেছনের পৃষ্ঠ, spring (plantar calcaneo-navicular) ligament-এর উপরের পৃষ্ঠ আর sustentaculum tali-র দুই facet। Calcaneo-cuboid-এর সাথে মিলে mid-tarsal (transverse tarsal) joint; দুটোর গহ্বর আলাদা, bifurcated ligament দিয়ে যুক্ত। Spring ligament talus-এর head নিচে নামতে দেয় না; tibialis posterior নিচ থেকে ধরে রাখে। {DT("২৪৭–২৪৮")}'),
+    'cc': dict(t='Calcaneo-cuboid joint', ty='Synovial · saddle (sellar)',
+               d=f'calcaneus-এর সামনের আর cuboid-এর পেছনের পৃষ্ঠ, দুটোই অবতল-উত্তল। Ligament: capsule (dorsal calcaneo-cuboid), bifurcated-এর calcaneo-cuboid অংশ, short আর long plantar ligament। Mid-tarsal joint-এর বাইরের অংশ। {DT("২৪৮")}'),
+    'it': dict(t='Intertarsal joints (cuneo-navicular, intercuneiform, cuneo-cuboid)', ty='Synovial · plane',
+               d=f'পাশাপাশি cuneiform আর lateral cuneiform-cuboid-এর মাঝে plane synovial joint। Cuneo-navicular, cuneo-cuboid, intercuneiform আর ২য়-৩য় metatarsal-এর base একটা সাধারণ গহ্বরে। {DT("২৪৭")}'),
+    'tmt': dict(t='Tarso-metatarsal joints', ty='Synovial · plane',
+                d=f'পাঁচটা জোড়া কিন্তু তিন গহ্বর: ১ম (medial cuneiform–১ম metatarsal) আলাদা, ২য় আর ৩য় একসাথে, ৪র্থ আর ৫ম (cuboid) একসাথে। Dorsal, plantar আর interosseous cuneo-metatarsal ligament। সামান্য gliding। {DT("২৪৭")}'),
+    'imt': dict(t='Intermetatarsal joints', ty='Synovial · plane',
+                d=f'২য়, ৩য়, ৪র্থ metatarsal-এর base-এর মুখোমুখি পৃষ্ঠ; tarso-metatarsal-এর সাধারণ গহ্বরের অংশ। {DT("২৪৭")}'),
+    'mtp': dict(t='Metatarso-phalangeal joints', ty='Synovial · ellipsoid',
+                d=f'metatarsal-এর উত্তল head (plantar দিকে বেশি) আর proximal phalanx-এর অবতল base। Capsular, collateral, plantar আর deep transverse metatarsal ligament। Dorsiflexion (৫০°–৬০°) plantar flexion-এর (৩০°–৪০°) চেয়ে বেশি, হাঁটতে সুবিধা; abduction-adduction ২য় আঙুলের অক্ষ থেকে। ১ম জোড়ার নিচে দুই sesamoid। {DT("২৪৭")}'),
+    'fpip': dict(t='Proximal interphalangeal joints (toes)', ty='Synovial · hinge',
+                 d=f'Capsule আর collateral ligament; শুধু dorsiflexion আর plantar flexion। Proximal জোড়ায় নড়াচড়া বেশি। {DT("২৪৭")}'),
+    'fdip': dict(t='Distal interphalangeal joints (toes)', ty='Synovial · hinge',
+                 d=f'Proximal-এর মতো hinge, নড়াচড়া কম। {DT("২৪৭")}'),
+    'fip1': dict(t='Interphalangeal joint of great toe', ty='Synovial · hinge',
+                 d=f'বুড়ো আঙুলে একটাই interphalangeal joint। {DT("২৪৭, ১৫৫")}'),
 }
 EXTRA = {  # thorax (Datta-র Thorax & Abdomen খণ্ড)
     'cv': dict(t='Joint of head of rib (costo-vertebral)', ty='Synovial · plane',
@@ -98,7 +142,7 @@ EXTRA = {  # thorax (Datta-র Thorax & Abdomen খণ্ড)
 def inject(page, keys):
     p = os.path.join(ROOT, page, 'content.js')
     s = open(p, encoding='utf-8').read()
-    js = '/*JOINTS*/B.JOINTS=' + json.dumps({k: (J | EXTRA)[k] for k in keys}, ensure_ascii=False, separators=(',', ':')) + ';/*/JOINTS*/\n'
+    js = '/*JOINTS*/B.JOINTS=' + json.dumps({k: (J | EXTRA | LOWER)[k] for k in keys}, ensure_ascii=False, separators=(',', ':')) + ';/*/JOINTS*/\n'
     s = re.sub(r'/\*JOINTS\*/.*?/\*/JOINTS\*/\n', '', s, flags=re.S)
     if 'window.BONE=B;' in s:
         i = s.index('window.BONE=B;')

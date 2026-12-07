@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hip bone 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>hip bone <span style="font-weight:500;opacity:.8">· Os coxae</span></h1>
+  <p class="lead">আসল মানুষের স্ক্যান থেকে নেওয়া ডান hip bone, সাথে আসল sacrum, femur আর muscle। ঘুরিয়ে দেখুন, মার্কে ট্যাপ করুন। লেখা A.K. Datta অনুযায়ী।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="false">অংশ</button>
+     <button class="btn" data-mode="lm" aria-pressed="true">landmark</button>
+     <button class="btn" data-mode="att" aria-pressed="false">muscle</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">nerve ও নালী</button>
+     <button class="btn" data-mode="joint" aria-pressed="false">joint</button>
+     <button class="btn" data-mode="side" aria-pressed="false">ডান না বাম</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">কুইজ</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="lat">বাইরে থেকে</button>
+     <button class="btn" data-view="med">ভেতর থেকে</button>
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="sup">উপর থেকে</button>
+     <button class="btn" data-view="inf">নিচ থেকে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>muscle</label>
+     <label class="tog"><input type="checkbox" data-layer="nerve"><i class="dot" style="background:#f2c230"></i>nerve (স্কিম্যাটিক)</label>
+     <label class="tog"><input type="checkbox" data-layer="artery"><i class="dot" style="background:#e0443e"></i>artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>পাশের হাড়</label>
+     <label class="tog"><input type="checkbox" data-layer="organ"><i class="dot" style="background:#cfd6dc"></i>ligament ও অন্যান্য</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-gen">সাধারণ</a><a href="#s-feat">ফিচার</a><a href="#s-att">attachment</a><a href="#s-oss">ossification</a><a href="#s-viva">ভাইভা</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-gen"><div class="wrap two">
+ <div>
+  <h2>hip bone: সাধারণ কথা</h2>
+  <ul>
+   <li>Innominate bone; মাঝখানটা সরু (বাইরে acetabulum), উপরে-নিচে চওড়া। Acetabulum-এর নিচে-সামনে obturator foramen।</li>
+   <li><b>তিন অংশ:</b> dorsal অংশ <b>ilium</b>, ventral দুই অংশ <b>ischium</b> আর <b>pubis</b>। তিনটা acetabulum-এ মেলে; শুরুতে Y আকারের triradiate cartilage আলাদা রাখে।</li>
+   <li>Acetabulum-এ femur-এর head: hip joint; shoulder-এর চেয়ে বেশি stable, বিনিময়ে circumduction কিছুটা কম।</li>
+   <li>দুই hip bone মিলে pelvic girdle।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৩০</p>
+ </div>
+ <div>
+  <h2>শরীরে যেভাবে রাখবেন (ডান না বাম)</h2>
+  <ul>
+   <li>ASIS আর symphysis pubis-এর উপরের প্রান্ত একই coronal তলে।</li>
+   <li>Symphysial পৃষ্ঠ নিচে-সামনে-ভেতরে মুখ করা।</li>
+   <li>Acetabulum নিচে-সামনে-বাইরে মুখ করা।</li>
+   <li>Ischial tuberosity সবচেয়ে নিচে।</li>
+   <li>Iliac tubercle আর tuberosity-র নিচের বিন্দুর খাড়া রেখা acetabulum-এর কেন্দ্র দিয়ে যায়।</li>
+   <li>বসলে ASIS একটু পেছনে হেলে; তখন ওই খাড়া রেখা ASIS দিয়ে যায়।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৩৮</p>
+  <p class="note">"ডান না বাম" মোডে আসল ডান আর বাম হাড় এলোমেলো ঘুরিয়ে দেখায়; উত্তরের পর ওই পাশের sacrum আর femur-সহ।</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-feat"><div class="wrap two">
+ <div>
+  <h2>ilium</h2>
+  <ul>
+   <li><b>Iliac crest:</b> ASIS থেকে PSIS, উপরে উত্তল। সামনের ২/৩ ventral অংশ (বাইরে উত্তল; outer lip, intermediate area, inner lip), পেছনের ১/৩ dorsal অংশ। <b>Tubercle</b> outer lip-এ ASIS থেকে ~৫ সেমি পেছনে।</li>
+   <li>Ventral অংশে বাইরে থেকে ভেতরে: fascia lata (ilio-tibial tract), TFL, external oblique (সামনের ২/৩, পেছনে latissimus dorsi-র সাথে lumbar triangle-এর ফাঁক), internal oblique, transversus (সামনের ২/৩) ও quadratus lumborum (পেছনের ১/৩), fascia transversalis, fascia iliaca।</li>
+   <li>Dorsal অংশ: বাইরে gluteus maximus, ভেতরে erector spinae, মাঝের ridge-এ thoraco-lumbar fascia।</li>
+   <li><b>Supra-cristal plane:</b> দুই চূড়া (মাঝের একটু পেছনে) যোগ করলে L4-এর spine-এর নিচের border।</li>
+   <li>Crest পার হয় (সামনে থেকে পেছনে): subcostal আর ilio-hypogastric nerve-এর lateral cutaneous শাখা, উপরের তিন lumbar nerve-এর dorsal rami-র lateral শাখা।</li>
+   <li><b>Anterior border:</b> ASIS, তার নিচে খাঁজ (lateral femoral cutaneous nerve), AIIS (rectus femoris-এর straight head, ilio-femoral ligament)।</li>
+   <li><b>Posterior border:</b> PSIS থেকে PIIS (sacro-tuberous ligament), তারপর greater sciatic notch।</li>
+   <li><b>Medial border:</b> পেছনের ১/৩ খসখসে (ligament), মাঝের ১/৩ auricular surface-এর কিনারা, সামনের ১/৩ <b>arcuate line</b>।</li>
+   <li><b>Iliac fossa:</b> উপরের ২/৩-এ iliacus; fascia iliaca-র নিচে iliacus আর psoas-এর মাঝে femoral nerve।</li>
+   <li><b>Sacro-pelvic পৃষ্ঠ:</b> auricular surface (sacro-iliac joint), পেছনে iliac tuberosity, সামনে pre-auricular sulcus।</li>
+   <li><b>Gluteal পৃষ্ঠ:</b> তিন gluteal line (posterior, anterior, inferior) চার এলাকা: maximus, medius, minimus, rectus femoris-এর reflected head।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৩০–১৩৫</p>
+ </div>
+ <div>
+  <h2>ischium ও pubis</h2>
+  <ul>
+   <li><b>Ischium-এর body:</b> anterior border (obturator membrane), lateral border (ischio-femoral ligament, obturator externus-এর tendon), posterior border-এ <b>ischial spine</b> (উপরে greater, নিচে lesser sciatic notch)।</li>
+   <li><b>Ischial tuberosity:</b> transverse ridge-এর উপরে semimembranosus (উপরে-বাইরে) আর semitendinosus + biceps (নিচে-ভেতরে); নিচে বাইরে adductor magnus, ভেতরে বসার ভার।</li>
+   <li><b>Pelvic পৃষ্ঠ:</b> obturator internus; muscle আর fascia ischio-rectal fossa-র বাইরের দেয়াল, fascia ভাগ হয়ে pudendal canal (Alcock)।</li>
+   <li><b>Ischio-pubic ramus:</b> ৭–৮ বছরে জোড়া লাগে। বাইরে gracilis, adductor brevis, adductor magnus, obturator externus; ভেতরে perineum-এর গঠন।</li>
+   <li><b>Pubis-এর body:</b> সামনে adductor longus (গোল tendon), gracilis, adductor brevis, obturator externus; পেছনে levator ani আর obturator internus; ভেতরে symphysial পৃষ্ঠ।</li>
+   <li><b>Pubic crest</b> আর <b>pubic tubercle</b>: inguinal ligament-এর ভেতরের প্রান্ত, conjoint tendon ইত্যাদি।</li>
+   <li><b>Superior ramus:</b> obturator crest (সামনে), pecten pubis (পেছনে), নিচে obturator groove।</li>
+   <li><b>Obturator foramen:</b> পুরুষে ডিম্বাকার ও বড়, মহিলায় ত্রিকোণ ও ছোট।</li>
+   <li><b>Acetabulum:</b> lunate surface (কিনারায় labrum), নিচে acetabular notch (transverse acetabular ligament), মেঝে acetabular fossa (চর্বি)।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৩৫–১৩৮</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-att"><div class="wrap two">
+ <div>
+  <h2>muscle-এর attachment</h2>
+  <table class="cmp"><thead><tr><th>muscle</th><th>কোথায়</th></tr></thead><tbody id="tbl-att"></tbody></table>
+  <p class="note">"muscle" মোডে রঙিন জায়গায় ট্যাপ করুন। স্ক্যানে sacro-tuberous, sacro-spinous ligament আর obturator membrane নেই।</p>
+ </div>
+ <div>
+  <h2>বিশেষ কথা</h2>
+  <ol>
+   <li>Ilium-এর muscle (gluteal আর TFL) limb plexus-এর dorsal division থেকে nerve পায়: maximus inferior gluteal, বাকিরা superior gluteal।</li>
+   <li>Pubis আর ischium-এর muscle ventral division থেকে: adductor-রা obturator, hamstring sciatic-এর tibial অংশ।</li>
+   <li><b>Line of buttress:</b> দাঁড়ালে ভার sacro-iliac joint থেকে arcuate line ধরে acetabulum-এ; বসলে auricular surface থেকে খাড়া নিচে ischial tuberosity-তে। এই দুই রেখায় হাড় মোটা।</li>
+   <li>Greater sciatic foramen দিয়ে piriformis; উপরে superior gluteal vessels ও nerve, নিচে আটটা গঠন।</li>
+  </ol>
+  <p class="ref">Datta, পৃ. ১৩২, ১৩৮</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-oss"><div class="wrap two">
+ <div>
+  <h2>ossification</h2>
+  <ul>
+   <li><b>তিন primary centre:</b> ilium গর্ভের ২য় মাসে, ischium-এর body ৪র্থ মাসে, pubis-এর body ৪র্থ–৫ম মাসে। জন্মের সময় বাকিটা cartilage।</li>
+   <li>৭–৮ বছরে ischio-pubic ramus হাড় হয়।</li>
+   <li><b>Secondary:</b> বয়ঃসন্ধিতে iliac crest (২টা), triradiate cartilage (২টা), ischial tuberosity, AIIS আর symphysial পৃষ্ঠে।</li>
+   <li>পুরো হাড় জোড়া লাগে ১৫ থেকে ২৫ বছরের মধ্যে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৩৮</p>
+ </div>
+ <div>
+  <h2>clinical</h2>
+  <ul>
+   <li><b>Pubic tubercle:</b> inguinal hernia এর উপরে-ভেতরে, femoral hernia নিচে-বাইরে।</li>
+   <li><b>Meralgia paraesthetica:</b> lateral femoral cutaneous nerve ASIS-এর পাশে inguinal ligament-এর fibrous সুড়ঙ্গে চাপ খেলে thigh-এর বাইরে ব্যথা।</li>
+   <li>Pre-auricular sulcus সন্তান প্রসব করা মহিলায় বেশি স্পষ্ট।</li>
+   <li>দুই PSIS-এর রেখা S2: subarachnoid space-এর নিচের শেষ।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৩১, ১৩৪, ১৩৭, ১৫৮</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap">
+<h2>ভাইভায় যা জিজ্ঞেস করে</h2>
+ <details><summary>Hip bone-এর অংশ কী কী, acetabulum-এ কে কতটুকু?</summary><p>Ilium (উপরের ~২/৫), ischium (নিচের ~২/৫), pubis (সামনের ~১/৫)। (পৃ. ১৩১)</p></details>
+ <details><summary>Greater sciatic foramen দিয়ে piriformis-এর নিচে কী কী বেরোয়?</summary><p>বাইরে থেকে ভেতরে: sciatic nerve, nerve to quadratus femoris, posterior femoral cutaneous nerve, inferior gluteal nerve, inferior gluteal vessels, nerve to obturator internus, internal pudendal vessels, pudendal nerve; ভেতরের তিনটা spine ঘুরে lesser foramen-এ। (পৃ. ১৩২)</p></details>
+ <details><summary>Ischial tuberosity-তে কী কী লাগে?</summary><p>উপরের অংশে semimembranosus (উপরে-বাইরে), semitendinosus + biceps long head (নিচে-ভেতরে); নিচের বাইরে adductor magnus; quadratus femoris lateral border-এ; ভেতরের কিনারায় sacro-tuberous ligament। (পৃ. ১৩৫)</p></details>
+ <details><summary>Linea terminalis কী দিয়ে তৈরি?</summary><p>Arcuate line, pecten pubis আর pubic crest; pelvic inlet-এর পাশের সীমা। (পৃ. ১৩২)</p></details>
+ <details><summary>Supra-cristal plane কোথায়?</summary><p>দুই iliac crest-এর চূড়ার রেখা; L4-এর spine-এর নিচের border। (পৃ. ১৩১)</p></details>
+ <details><summary>Anatomical position-এ কীভাবে রাখবেন?</summary><p>ASIS আর symphysis-এর উপরের প্রান্ত একই coronal তলে, acetabulum নিচে-সামনে-বাইরে, ischial tuberosity সবচেয়ে নিচে। (পৃ. ১৩৮)</p></details>
+ <details><summary>Obturator canal দিয়ে কী যায়?</summary><p>উপর থেকে নিচে obturator nerve, artery আর vein। (পৃ. ১৩৭)</p></details>
+ <details><summary>Pubic symphysis কোন ধরনের joint?</summary><p>Secondary cartilaginous; femur-এর head-এর ভেতরমুখী ধাক্কা শোষণ করে। (পৃ. ১৩৭)</p></details>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i> (Superior &amp; Inferior Extremities), Bones of the Lower Limb with Special Comments, পৃ. ১৩০–১৩৮।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। অংশ, landmark আর জোড়ার তল মেশ থেকে মাপা। muscle-এর attachment: স্ক্যানের muscle যেখানে হাড় ছোঁয়, বইয়ে বলা এলাকার ভেতরে। nerve আর ছোট রক্তনালী স্ক্যানে নেই, সেগুলো স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>

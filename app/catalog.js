@@ -5,6 +5,7 @@ window.CATALOG = {
     { id: 'thorax', t: 'Thorax', vol: 'Datta খণ্ড ১', icon: 'thorax', bg: '#3a1d1a', fg: '#fff1ec', sub: '#e8b3a6', stroke: '#ff7a59', groups: [['bone', 'Bone'], ['viscera', 'Viscera']] },
     { id: 'abdomen', t: 'Abdomen ও pelvis', vol: 'Datta খণ্ড ১', icon: 'abdomen', bg: '#15302a', fg: '#eafff8', sub: '#94d6c3', stroke: '#5fd3b5', groups: [['gi', 'GI tract'], ['uri', 'Urinary'], ['gen', 'Genital'], ['peri', 'Peritoneum']] },
     { id: 'upper', t: 'Upper limb', vol: 'Datta খণ্ড ২', icon: 'limb', bg: '#2c2615', fg: '#fff7de', sub: '#d6c38f', stroke: '#e9c46a', groups: [] },
+    { id: 'lower', t: 'Lower limb', vol: 'Datta খণ্ড ২', icon: 'limb', bg: '#1c2433', fg: '#eef4ff', sub: '#a9bddc', stroke: '#7aa6d6', groups: [] },
     { id: 'embryo', t: 'Embryology', vol: 'Langman 14th', icon: 'embryo', bg: '#221d38', fg: '#f3f0ff', sub: '#b7acf0', stroke: '#a594ff', groups: [] }
   ],
   organs: [
@@ -37,6 +38,12 @@ window.CATALOG = {
     { id: 'radius', t: 'Radius', s: 'upper', sub: 'Head, tuberosity, styloid', dot: '#ece4d4' },
     { id: 'ulna', t: 'Ulna', s: 'upper', sub: 'Olecranon, coronoid, notch', dot: '#e8dfc9' },
     { id: 'hand', t: 'Hand bones', s: 'upper', sub: '২৭টা হাড়, carpal চেনার ট্রেনার', dot: '#d8cbb0' },
+    { id: 'hipbone', t: 'Hip bone', s: 'lower', sub: 'Ilium, ischium, pubis, acetabulum', dot: '#ece4d4' },
+    { id: 'femur', t: 'Femur', s: 'lower', sub: 'Head, neck, trochanter, condyle', dot: '#e8dfc9' },
+    { id: 'patella', t: 'Patella', s: 'lower', sub: 'Facet, quadriceps-এর attachment', dot: '#d8cbb0' },
+    { id: 'tibia', t: 'Tibia', s: 'lower', sub: 'Condyle, intercondylar area, malleolus', dot: '#ece4d4' },
+    { id: 'fibula', t: 'Fibula', s: 'lower', sub: 'Head, neck, lateral malleolus', dot: '#e8dfc9' },
+    { id: 'foot', t: 'Foot bones', s: 'lower', sub: '২৬টা হাড়, tarsal চেনার ট্রেনার', dot: '#d8cbb0' },
     { id: 'embryo-w1', t: 'সপ্তাহ ১', s: 'embryo', sub: 'Ovulation থেকে implantation, ১৫ ধাপ', dot: '#5c7cfa' }
   ]
 };

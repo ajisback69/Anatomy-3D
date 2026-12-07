@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Femur 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>femur <span style="font-weight:500;opacity:.8">· Thigh bone</span></h1>
+  <p class="lead">আসল মানুষের স্ক্যান থেকে নেওয়া ডান femur, সাথে আসল hip bone, tibia, patella আর muscle। ঘুরিয়ে দেখুন, মার্কে ট্যাপ করুন। লেখা A.K. Datta অনুযায়ী।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="false">অংশ</button>
+     <button class="btn" data-mode="lm" aria-pressed="true">landmark</button>
+     <button class="btn" data-mode="att" aria-pressed="false">muscle</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">nerve ও নালী</button>
+     <button class="btn" data-mode="joint" aria-pressed="false">joint</button>
+     <button class="btn" data-mode="side" aria-pressed="false">ডান না বাম</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">কুইজ</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="lat">বাইরে থেকে</button>
+     <button class="btn" data-view="med">ভেতর থেকে</button>
+     <button class="btn" data-view="sup">উপর থেকে</button>
+     <button class="btn" data-view="inf">নিচ থেকে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>muscle</label>
+     <label class="tog"><input type="checkbox" data-layer="artery"><i class="dot" style="background:#e0443e"></i>artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#4a78e0"></i>vein</label>
+     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>পাশের হাড়</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-gen">সাধারণ</a><a href="#s-feat">ফিচার</a><a href="#s-att">attachment</a><a href="#s-oss">ossification</a><a href="#s-viva">ভাইভা</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-gen"><div class="wrap two">
+ <div>
+  <h2>femur: সাধারণ কথা</h2>
+  <ul>
+   <li>শরীরের সবচেয়ে লম্বা হাড়; গড় পুরুষে প্রায় ৪৫ সেমি, উচ্চতার প্রায় ১/৪।</li>
+   <li>Shaft muscle-এ ঢাকা আর তির্যক: দুই femur উপরে pelvis দিয়ে দূরে, হাঁটুতে কাছে।</li>
+   <li>উপরের প্রান্ত (head, neck, দুই trochanter, intertrochanteric line ও crest), shaft আর নিচের প্রান্ত (দুই condyle)।</li>
+   <li><b>Neck-shaft angle:</b> প্রাপ্তবয়স্কে প্রায় ১২৫°, শিশুতে প্রায় ১৬০°।</li>
+   <li>Greater trochanter-এর ডগা, head-এর কেন্দ্র আর pubic tubercle একই অনুভূমিক তলে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৩৮–১৩৯</p>
+ </div>
+ <div>
+  <h2>শরীরে যেভাবে রাখবেন (ডান না বাম)</h2>
+  <ul>
+   <li>Head উপরে, ভেতরে আর একটু সামনে।</li>
+   <li>Shaft-এর উত্তল দিক সামনে।</li>
+   <li>দুই condyle-এর নিচের পৃষ্ঠ সমতলে রাখলে shaft নিচে-ভেতরে হেলে থাকে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৪</p>
+  <p class="note">"ডান না বাম" মোডে আসল ডান আর বাম হাড় এলোমেলো ঘুরিয়ে দেখায়; উত্তরের পর ওই পাশের hip bone, tibia আর patella-সহ।</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-feat"><div class="wrap two">
+ <div>
+  <h2>উপরের প্রান্ত</h2>
+  <ul>
+   <li><b>Head:</b> গোলকের ২/৩; fovea-য় ligamentum teres।</li>
+   <li><b>Neck:</b> প্রায় ৫ সেমি; সামনে retinacular fibre-এর ridge, পেছনে obturator externus-এর খাঁজ (bursa)।</li>
+   <li><b>Greater trochanter:</b> anterior পৃষ্ঠে gluteus minimus; lateral পৃষ্ঠের তির্যক ridge-এ gluteus medius; medial পৃষ্ঠে trochanteric fossa (obturator externus) আর তার উপরে-সামনে obturator internus + gemelli; upper border-এ piriformis।</li>
+   <li><b>Lesser trochanter:</b> ডগার সামনে psoas major, গোড়ায় iliacus।</li>
+   <li><b>Intertrochanteric line:</b> capsular ও ilio-femoral ligament, vastus lateralis আর medialis-এর সবচেয়ে উঁচু origin।</li>
+   <li><b>Intertrochanteric crest:</b> মাঝখানে quadrate tubercle (quadratus femoris)।</li>
+   <li><b>Hip joint-এর capsule:</b> সামনে intertrochanteric line, পেছনে crest-এর প্রায় ১ সেমি ভেতরে; পেছনে কলারের মতো আঁটসাঁট, ফাঁক দিয়ে synovial membrane বেরিয়ে obturator externus-এর bursa।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৩৯–১৪১</p>
+  <h2>shaft</h2>
+  <ul>
+   <li>তিন পৃষ্ঠ (anterior, medial, lateral) আর তিন border; posterior border মাঝের ১/৩-এ <b>linea aspera</b>। উপরে দুই lip ছড়িয়ে posterior পৃষ্ঠ (medial lip spiral line-এ, lateral lip gluteal tuberosity-তে), নিচে popliteal পৃষ্ঠ।</li>
+   <li><b>Vastus intermedius:</b> anterior ও lateral পৃষ্ঠের উপরের ৩/৪; নিচে articularis genu।</li>
+   <li><b>Vastus medialis</b> আর <b>lateralis</b>: রেখার মতো origin; medial পৃষ্ঠ শুধু ঢাকা।</li>
+   <li><b>Linea aspera</b> (ভেতর থেকে বাইরে): vastus medialis, medial septum, adductor brevis (উপরে) / longus (নিচে), adductor magnus, posterior septum, biceps-এর short head, lateral septum, vastus lateralis।</li>
+   <li><b>Popliteal পৃষ্ঠ:</b> popliteal vessels; নিচে-ভেতরে gastrocnemius-এর medial head, নিচে-বাইরে plantaris।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪১–১৪২</p>
+ </div>
+ <div>
+  <h2>নিচের প্রান্ত</h2>
+  <ul>
+   <li>দুই condyle, পেছনে intercondylar fossa দিয়ে আলাদা; বাইরের উত্তল পৃষ্ঠের সবচেয়ে উঁচু বিন্দু epicondyle।</li>
+   <li><b>V আকারের articular পৃষ্ঠ:</b> মাথায় patellar surface (জিনের মতো, বাইরের অংশ বড় ও উঁচু); বাকিটা tibial surface (meniscus দিয়ে tibia-র সাথে)।</li>
+   <li><b>Lateral epicondyle:</b> fibular collateral ligament; নিচে popliteus-এর খাঁজ (capsule-এর ভেতরে); উপরে gastrocnemius-এর lateral head।</li>
+   <li><b>Medial epicondyle:</b> tibial collateral ligament; উপরে <b>adductor tubercle</b>।</li>
+   <li><b>Intercondylar fossa:</b> lateral দেয়ালে পেছনে-উপরে ACL, medial দেয়ালে সামনে-নিচে PCL।</li>
+   <li>Lateral condyle বেশি ভারী কিন্তু কম বেরোনো: বেশি ভার বহন করে।</li>
+   <li><b>Knee-র capsule:</b> condyle-এর articular কিনারার ~১ সেমি উপরে; বাইরে popliteus-এর খাঁজের উপরে কিন্তু gastrocnemius-এর গর্তের নিচে; সামনে patellar surface-এর উপরে ফাঁক (suprapatellar bursa)।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৩–১৪৪</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-att"><div class="wrap two">
+ <div>
+  <h2>muscle-এর attachment</h2>
+  <table class="cmp"><thead><tr><th>muscle</th><th>কোথায়</th></tr></thead><tbody id="tbl-att"></tbody></table>
+  <p class="note">"muscle" মোডে রঙিন জায়গায় ট্যাপ করুন। articularis genu স্ক্যানে নেই।</p>
+ </div>
+ <div>
+  <h2>বিশেষ কথা</h2>
+  <ol>
+   <li><b>Trabeculae:</b> head-এর articular পৃষ্ঠ থেকে compression lamellae মাঝের ঘন অংশে মেলে; lesser trochanter থেকে neck-এর উপরের কিনারায় বাঁকানো tension lamellae। <b>Calcar femorale</b>: linea aspera থেকে neck-এর ভেতরে খাড়া পাত। গড় পুরুষের neck হাঁটার সময় প্রায় ৩০০ কেজি সয়; বার্ধক্যে osteoporosis-এ সামান্য আঘাতেই ভাঙে।</li>
+   <li>Linea aspera-য় তিন intermuscular septum: thigh তিন compartment (extensor-femoral nerve, adductor-obturator nerve, flexor-sciatic nerve)। Lateral septum সবচেয়ে মোটা (ilio-tibial tract-এর সাথে মেশে)।</li>
+   <li>hip bone থেকে সরাসরি leg-এর হাড়ে যায় ছয় muscle: rectus femoris, sartorius, gracilis, semitendinosus, semimembranosus, biceps long head (আর ilio-tibial tract)।</li>
+  </ol>
+  <p class="ref">Datta, পৃ. ১৪৪–১৪৫</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-oss"><div class="wrap two">
+ <div>
+  <h2>ossification</h2>
+  <ul>
+   <li><b>Primary:</b> shaft-এর মাঝে, গর্ভের ৭ম সপ্তাহে। Neck shaft-এরই বাড়তি অংশ।</li>
+   <li><b>উপরের প্রান্ত (৩টা):</b> head ৬ মাস থেকে ১ বছর, greater trochanter ৪ বছর, lesser trochanter ১৪ বছর। জোড়া: lesser ১৬, greater ১৭, head প্রায় ১৮ বছরে।</li>
+   <li><b>নিচের প্রান্ত:</b> জন্মের ঠিক আগে, গর্ভের ৯ম মাসে: ভ্রূণ পরিণত কিনা বোঝার medico-legal প্রমাণ। ~২০ বছরে জোড়া; তাই <b>নিচের প্রান্ত growing end</b>।</li>
+   <li>Head আর নিচের প্রান্ত pressure epiphysis; দুই trochanter traction epiphysis।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৪</p>
+ </div>
+ <div>
+  <h2>clinical</h2>
+  <ul>
+   <li>বার্ধক্যে trabeculae কমে যাওয়ায় neck of femur সামান্য আঘাতে ভাঙে।</li>
+   <li>Popliteal artery হাড়ের সবচেয়ে কাছে: নিচের প্রান্ত ভাঙলে আঘাত পেতে পারে; হাঁটু ভাঁজে রক্তপ্রবাহ ধীর হয়, তাই চারপাশে anastomosis।</li>
+   <li>Adductor tubercle: নিচের epiphyseal line-এর জায়গা চেনার landmark।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪২–১৪৪</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap">
+<h2>ভাইভায় যা জিজ্ঞেস করে</h2>
+ <details><summary>Neck-shaft angle কত, কেন দরকার?</summary><p>প্রাপ্তবয়স্কে প্রায় ১২৫°, শিশুতে ~১৬০°; লম্বা neck আর এই কোণ limb-কে pelvis থেকে দূরে দুলতে দেয়, hip-এর নড়াচড়া বাড়ায়। (পৃ. ১৩৯)</p></details>
+ <details><summary>Greater trochanter-এ কোথায় কী লাগে?</summary><p>Anterior: gluteus minimus; lateral ridge: gluteus medius; trochanteric fossa: obturator externus; তার উপরে-সামনে obturator internus + gemelli; upper border-এ piriformis। (পৃ. ১৩৯–১৪০)</p></details>
+ <details><summary>Linea aspera-য় ভেতর থেকে বাইরে কী কী?</summary><p>Vastus medialis, medial septum, adductor brevis/longus, adductor magnus, posterior septum, biceps short head, lateral septum, vastus lateralis। (পৃ. ১৪২)</p></details>
+ <details><summary>Adductor tubercle কেন বিশেষ?</summary><p>Adductor magnus-এর hamstring অংশের tendon, নিচের epiphyseal line এর মধ্য দিয়ে যায়, surface anatomy-র landmark। (পৃ. ১৪৩)</p></details>
+ <details><summary>Femur-এর growing end কোনটা?</summary><p>নিচের প্রান্ত; ৯ম মাসে centre আসে, ~২০ বছরে জোড়া। (পৃ. ১৪৪)</p></details>
+ <details><summary>Calcar femorale কী?</summary><p>Linea aspera-র compact দেয়াল থেকে neck-এর ভেতরে খাড়া হাড়ের পাত; neck শক্ত রাখে। (পৃ. ১৪৪)</p></details>
+ <details><summary>ACL আর PCL femur-এর কোথায় লাগে?</summary><p>ACL: intercondylar fossa-র lateral দেয়ালের পেছনে-উপরে; PCL: medial দেয়ালের সামনে-নিচে। (পৃ. ১৪৩)</p></details>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i> (Superior &amp; Inferior Extremities), Bones of the Lower Limb with Special Comments, পৃ. ১৩৮–১৪৫।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। অংশ, landmark আর জোড়ার তল মেশ থেকে মাপা। muscle-এর attachment: স্ক্যানের muscle যেখানে হাড় ছোঁয়, বইয়ে বলা এলাকার ভেতরে। nerve আর ছোট রক্তনালী স্ক্যানে নেই, সেগুলো স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>

@@ -89,7 +89,7 @@
     const s = SYS[id]; if (!s) return go('#/');
     const all = C.organs.filter(o => o.s === id);
     const list = grp ? all.filter(o => o.g === grp) : all;
-    const hero = { thorax: 'heart', abdomen: 'peritoneum', upper: 'humerus', embryo: 'embryo-w1' }[id];
+    const hero = { thorax: 'heart', abdomen: 'peritoneum', upper: 'humerus', lower: 'femur', embryo: 'embryo-w1' }[id];
     $app.innerHTML = `<main class="scr">
       <div class="banner"><img src="${thumb(hero)}" alt=""><a class="ibtn back" href="#/" aria-label="ফিরে যান">${svg('back', 20)}</a>
         <div class="cap"><small style="color:${s.stroke}">${esc(s.vol)}</small><b class="disp">${esc(s.t)}</b><span>${bn(all.length)}টা পেজ · স্ক্যান থেকে মাপা</span></div></div>

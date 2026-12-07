@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fibula 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>fibula <span style="font-weight:500;opacity:.8">· Calf bone</span></h1>
+  <p class="lead">আসল মানুষের স্ক্যান থেকে নেওয়া ডান fibula, সাথে আসল tibia, talus আর muscle। ঘুরিয়ে দেখুন, মার্কে ট্যাপ করুন। লেখা A.K. Datta অনুযায়ী।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="false">অংশ</button>
+     <button class="btn" data-mode="lm" aria-pressed="true">landmark</button>
+     <button class="btn" data-mode="att" aria-pressed="false">muscle</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">nerve ও নালী</button>
+     <button class="btn" data-mode="joint" aria-pressed="false">joint</button>
+     <button class="btn" data-mode="side" aria-pressed="false">ডান না বাম</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">কুইজ</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="lat">বাইরে থেকে</button>
+     <button class="btn" data-view="med">ভেতর থেকে</button>
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="sup">উপর থেকে</button>
+     <button class="btn" data-view="inf">নিচ থেকে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>muscle</label>
+     <label class="tog"><input type="checkbox" data-layer="nerve"><i class="dot" style="background:#f2c230"></i>nerve (স্কিম্যাটিক)</label>
+     <label class="tog"><input type="checkbox" data-layer="artery"><i class="dot" style="background:#e0443e"></i>artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>পাশের হাড়</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-gen">সাধারণ</a><a href="#s-feat">ফিচার</a><a href="#s-att">attachment</a><a href="#s-oss">ossification</a><a href="#s-viva">ভাইভা</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-gen"><div class="wrap two">
+ <div>
+  <h2>fibula: সাধারণ কথা</h2>
+  <ul>
+   <li>Tibia-র বাইরের সরু হাড়: head (উপরে), neck, shaft আর lateral malleolus।</li>
+   <li><b>কাজ:</b> (১) extensor, flexor আর peroneal muscle-এর বেশিরভাগের জায়গা; (২) ankle joint বাইরে থেকে সম্পূর্ণ করে; (৩) lateral malleolus peroneal tendon-এর কপিকল, না থাকলে eversion হত না; (৪) superior tibio-fibular joint: dorsiflexion-এ fibula উপরে পিছলায়।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৯, ১৫১</p>
+ </div>
+ <div>
+  <h2>শরীরে যেভাবে রাখবেন (ডান না বাম)</h2>
+  <ul>
+   <li>Non-articular malleolar fossa-ওয়ালা প্রান্ত নিচে।</li>
+   <li>Malleolar fossa medial পৃষ্ঠের পেছনে, ত্রিকোণ facet-এর পেছনে-নিচে: এটা দেখেই পাশ চেনা যায়।</li>
+   <li>যে পাশের fibula, সেই হাতে খাড়া ধরলে নিচের ত্রিকোণ facet ভেতরে মুখ করে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৫০–১৫১</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-feat"><div class="wrap two">
+ <div>
+  <h2>head, neck ও shaft</h2>
+  <ul>
+   <li><b>Head:</b> tibia-র সাথে facet, পেছনে-বাইরে styloid process (fibular collateral ও arcuate ligament), সামনে biceps femoris।</li>
+   <li><b>Neck:</b> বাইরে common peroneal nerve সরাসরি হাড় ছোঁয়; ভেতরে anterior tibial vessels।</li>
+   <li><b>Borders:</b> anterior (anterior septum), interosseous (membrane), posterior (posterior septum)।</li>
+   <li><b>Medial (extensor) পৃষ্ঠ:</b> EDL (উপরের ৩/৪), EHL (মাঝের ২/৪), peroneus tertius (নিচের ১/৪)।</li>
+   <li><b>Lateral (peroneal) পৃষ্ঠ:</b> peroneus longus (উপরের ২/৩), brevis (নিচের ২/৩)।</li>
+   <li><b>Posterior (flexor) পৃষ্ঠ:</b> medial crest দিয়ে ভাগ: সামনে tibialis posterior, পেছনে soleus (উপরের ১/৪) আর FHL (নিচের ৩/৪)।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৯–১৫০</p>
+ </div>
+ <div>
+  <h2>lateral malleolus</h2>
+  <ul>
+   <li><b>Lateral পৃষ্ঠ:</b> চামড়ার নিচে, উপরের ত্রিকোণ পৃষ্ঠের সাথে মেশে।</li>
+   <li><b>Medial পৃষ্ঠ:</b> সামনে talus-এর জন্য ত্রিকোণ facet, পেছনে-নিচে malleolar fossa (inferior transverse tibio-fibular, posterior talo-fibular ligament)।</li>
+   <li><b>Posterior পৃষ্ঠ:</b> peroneus brevis (গভীরে) ও longus-এর খাঁজ।</li>
+   <li><b>Anterior border:</b> anterior talo-fibular ligament।</li>
+   <li><b>ডগা:</b> medial malleolus-এর চেয়ে প্রায় ১ সেমি নিচে; calcaneo-fibular ligament-এর খাঁজ।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৫০</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-att"><div class="wrap two">
+ <div>
+  <h2>muscle-এর attachment</h2>
+  <table class="cmp"><thead><tr><th>muscle</th><th>কোথায়</th></tr></thead><tbody id="tbl-att"></tbody></table>
+  <p class="note">"muscle" মোডে রঙিন জায়গায় ট্যাপ করুন। ligament আর retinacula স্ক্যানে নেই।</p>
+ </div>
+ <div>
+  <h2>বিশেষ কথা</h2>
+  <ol>
+   <li>Leg-এর তিন compartment: extensor (membrane-এর সামনে; deep peroneal nerve), peroneal (fibula-র বাইরে; superficial peroneal), flexor (পেছনে; tibial nerve)।</li>
+   <li>Peroneal muscle-রা extensor-দের থেকে কাজে আলাদা, যদিও দুটোই sacral plexus-এর dorsal division থেকে nerve পায়।</li>
+  </ol>
+  <p class="ref">Datta, পৃ. ১৫১</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-oss"><div class="wrap">
+  <h2>ossification</h2>
+  <ul>
+   <li>তিন centre: shaft-এ primary (গর্ভের ৮ম সপ্তাহে), দুই প্রান্তে secondary।</li>
+   <li>নিচের প্রান্তের centre আগে (১–২ বছর), উপরেরটা পরে (৩–৪ বছর)।</li>
+   <li>জোড়া: নিচে ১৫–১৭ বছর, উপরে ১৭–১৯ বছর।</li>
+   <li><b>Law of union ভাঙে:</b> যে centre আগে আসে সেটা আগে জোড়া লাগার কথা। এখানে উপরেরটা traction (biceps), নিচেরটা pressure epiphysis; pressure-এর centre আগে আসে। আবার growing end উপরে (nutrient foramen-এর দিক অনুযায়ী), তাই উপরেরটা শেষে জোড়া লাগে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৫১</p>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap">
+<h2>ভাইভায় যা জিজ্ঞেস করে</h2>
+ <details><summary>Fibula-র কাজ কী কী?</summary><p>Muscle-এর জায়গা, ankle বাইরে থেকে সম্পূর্ণ করা, peroneal tendon-এর কপিকল (eversion), superior tibio-fibular joint-এ dorsiflexion-এ পিছলানো। (পৃ. ১৫১)</p></details>
+ <details><summary>Fibula-য় law of union কেন ভাঙে?</summary><p>নিচের pressure epiphysis-এর centre আগে আসে, কিন্তু growing end উপরে, তাই উপরেরটা শেষে জোড়া লাগে। (পৃ. ১৫১)</p></details>
+ <details><summary>Neck-এর পাশে কোন nerve?</summary><p>Common peroneal nerve, বাইরের পাশে সরাসরি হাড় ছোঁয়। (পৃ. ১৪৯–১৫০)</p></details>
+ <details><summary>কীভাবে পাশ চিনবেন?</summary><p>Malleolar fossa-ওয়ালা প্রান্ত নিচে; fossa medial পৃষ্ঠের পেছনে-নিচে। (পৃ. ১৫০)</p></details>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i> (Superior &amp; Inferior Extremities), Bones of the Lower Limb with Special Comments, পৃ. ১৪৯–১৫১।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। অংশ, landmark আর জোড়ার তল মেশ থেকে মাপা। muscle-এর attachment: স্ক্যানের muscle যেখানে হাড় ছোঁয়, বইয়ে বলা এলাকার ভেতরে। nerve আর ছোট রক্তনালী স্ক্যানে নেই, সেগুলো স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>

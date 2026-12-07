@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patella 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>patella <span style="font-weight:500;opacity:.8">· Knee-cap</span></h1>
+  <p class="lead">আসল মানুষের স্ক্যান থেকে নেওয়া ডান patella, সাথে আসল femur, tibia আর quadriceps। ঘুরিয়ে দেখুন, মার্কে ট্যাপ করুন। লেখা A.K. Datta অনুযায়ী।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="false">অংশ</button>
+     <button class="btn" data-mode="lm" aria-pressed="true">landmark</button>
+     <button class="btn" data-mode="att" aria-pressed="false">muscle</button>
+     <button class="btn" data-mode="joint" aria-pressed="false">joint</button>
+     <button class="btn" data-mode="side" aria-pressed="false">ডান না বাম</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">কুইজ</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="lat">বাইরে থেকে</button>
+     <button class="btn" data-view="med">ভেতর থেকে</button>
+     <button class="btn" data-view="sup">উপর থেকে</button>
+     <button class="btn" data-view="inf">নিচ থেকে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>muscle</label>
+     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>পাশের হাড়</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-gen">সাধারণ</a><a href="#s-feat">ফিচার</a><a href="#s-att">attachment</a><a href="#s-oss">ossification</a><a href="#s-viva">ভাইভা</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-gen"><div class="wrap two">
+ <div>
+  <h2>patella: সাধারণ কথা</h2>
+  <ul>
+   <li>শরীরের সবচেয়ে বড় sesamoid হাড়; quadriceps femoris-এর tendon-এ ossify হয়; হাঁটুর সামনে ("knee-cap")।</li>
+   <li>মোটামুটি ত্রিকোণ: apex (নিচে), base (উপরের border), medial ও lateral border, anterior ও posterior পৃষ্ঠ।</li>
+   <li>Apex-এ ligamentum patellae, যা tibial tuberosity-তে যায়।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৫</p>
+ </div>
+ <div>
+  <h2>শরীরে যেভাবে রাখবেন (ডান না বাম)</h2>
+  <ul>
+   <li>Apex নিচে, articular পৃষ্ঠ পেছনে।</li>
+   <li>Articular পৃষ্ঠের বড় lateral অংশ যে দিকে, হাড়টা সেই পাশের।</li>
+   <li>Articular পৃষ্ঠ সমতলে রেখে apex নিজের থেকে দূরে রাখলে হাড়টা নিজের পাশে হেলে পড়ে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৬</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-feat"><div class="wrap two">
+ <div>
+  <h2>border ও পৃষ্ঠ</h2>
+  <ul>
+   <li><b>Base:</b> সামনে থেকে পেছনে rectus femoris, vastus medialis ও lateralis (একই তলে), vastus intermedius। Medialis ভেতরের ১/৩, lateralis বাইরের ২/৩।</li>
+   <li><b>Medial border:</b> উপরের ২/৩-এ vastus medialis, নিচের ১/৩-এ medial patellar retinaculum।</li>
+   <li><b>Lateral border:</b> উপরের ১/৩-এ vastus lateralis, বাকিটা lateral retinaculum।</li>
+   <li><b>Anterior পৃষ্ঠ:</b> চামড়ার নিচে, pre-patellar bursa; লম্বা ridge = tendon-এর ossified fibre।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৫–১৪৬</p>
+ </div>
+ <div>
+  <h2>articular পৃষ্ঠ</h2>
+  <ul>
+   <li>খাড়া ridge দিয়ে বড় lateral আর ছোট medial অংশ; medial অংশের ভেতরে আরেকটা ridge দিয়ে সরু <b>odd facet</b> (পুরো ভাঁজে femur-এর medial condyle-এর সাথে)।</li>
+   <li>দুই অনুভূমিক রেখায় তিন জোড়া এলাকা: সাধারণ extension-এ নিচের, আধা ভাঁজে মাঝের, ভাঁজে উপরের জোড়া femur ছোঁয়।</li>
+   <li>পুরো সোজা ঢিলা হাঁটুতে patella ভাসে, femur ছোঁয় না।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৬</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-att"><div class="wrap two">
+ <div>
+  <h2>muscle-এর attachment</h2>
+  <table class="cmp"><thead><tr><th>muscle</th><th>কোথায়</th></tr></thead><tbody id="tbl-att"></tbody></table>
+  <p class="note">ligamentum patellae আর retinacula স্ক্যানে নেই।</p>
+ </div>
+ <div>
+  <h2>বিশেষ কথা</h2>
+  <ol>
+   <li>হাঁটু সোজা করার সময় patella উপরে আর একটু বাইরে সরে; vastus medialis-এর লম্বা medial attachment ভেতরে টেনে বাইরে সরে যাওয়া ঠেকায়।</li>
+   <li>একই কারণে femur-এ vastus medialis-এর origin lateralis-এর চেয়ে বেশি নিচে নামে।</li>
+  </ol>
+  <p class="ref">Datta, পৃ. ১৪৬</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-oss"><div class="wrap">
+  <h2>ossification</h2>
+  <ul>
+   <li>৩ থেকে ৬ বছরের মধ্যে শুরু; প্রথমে কয়েকটা centre, দ্রুত মিশে যায়।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৬</p>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap">
+<h2>ভাইভায় যা জিজ্ঞেস করে</h2>
+ <details><summary>Patella কোন ধরনের হাড়?</summary><p>শরীরের সবচেয়ে বড় sesamoid; quadriceps-এর tendon-এ। (পৃ. ১৪৫)</p></details>
+ <details><summary>কীভাবে পাশ চিনবেন?</summary><p>Apex নিচে, articular পৃষ্ঠ পেছনে; বড় lateral অংশ যে দিকে সেই পাশ। (পৃ. ১৪৬)</p></details>
+ <details><summary>Vastus medialis কেন বেশি নিচে লাগে?</summary><p>সোজা করার সময় patella-র বাইরে সরে যাওয়া ঠেকাতে ভেতরে টানে। (পৃ. ১৪৬)</p></details>
+ <details><summary>Odd facet কখন femur ছোঁয়?</summary><p>পুরো ভাঁজে, medial condyle-এর নিচের পৃষ্ঠে intercondylar fossa বরাবর। (পৃ. ১৪৬)</p></details>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i> (Superior &amp; Inferior Extremities), Bones of the Lower Limb with Special Comments, পৃ. ১৪৫–১৪৬।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। অংশ, landmark আর জোড়ার তল মেশ থেকে মাপা। muscle-এর attachment: স্ক্যানের muscle যেখানে হাড় ছোঁয়, বইয়ে বলা এলাকার ভেতরে। nerve আর ছোট রক্তনালী স্ক্যানে নেই, সেগুলো স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>

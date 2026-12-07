@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tibia 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>tibia <span style="font-weight:500;opacity:.8">· Shin bone</span></h1>
+  <p class="lead">আসল মানুষের স্ক্যান থেকে নেওয়া ডান tibia, সাথে আসল femur, fibula, talus আর muscle। ঘুরিয়ে দেখুন, মার্কে ট্যাপ করুন। লেখা A.K. Datta অনুযায়ী।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="false">অংশ</button>
+     <button class="btn" data-mode="lm" aria-pressed="true">landmark</button>
+     <button class="btn" data-mode="att" aria-pressed="false">muscle</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">nerve ও নালী</button>
+     <button class="btn" data-mode="joint" aria-pressed="false">joint</button>
+     <button class="btn" data-mode="side" aria-pressed="false">ডান না বাম</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">কুইজ</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+     <button class="btn" data-view="lat">বাইরে থেকে</button>
+     <button class="btn" data-view="med">ভেতর থেকে</button>
+     <button class="btn" data-view="sup">উপর থেকে</button>
+     <button class="btn" data-view="inf">নিচ থেকে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>muscle</label>
+     <label class="tog"><input type="checkbox" data-layer="nerve"><i class="dot" style="background:#f2c230"></i>nerve (স্কিম্যাটিক)</label>
+     <label class="tog"><input type="checkbox" data-layer="artery"><i class="dot" style="background:#e0443e"></i>artery</label>
+     <label class="tog"><input type="checkbox" data-layer="vein"><i class="dot" style="background:#4a78e0"></i>vein</label>
+     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>পাশের হাড়</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-gen">সাধারণ</a><a href="#s-feat">ফিচার</a><a href="#s-att">attachment</a><a href="#s-oss">ossification</a><a href="#s-viva">ভাইভা</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-gen"><div class="wrap two">
+ <div>
+  <h2>tibia: সাধারণ কথা</h2>
+  <ul>
+   <li>পায়ের দুই long bone-এর ভেতরেরটা; বেশি ভারী, pre-axial (fibula post-axial)।</li>
+   <li>শুধু tibia-ই knee joint-এ অংশ নেয়; নিচে fibula-র সাথে mortise বানিয়ে talus ধরে (ankle)। তাই ভারের বেশিরভাগ বহন করে।</li>
+   <li>উপরের প্রান্ত (দুই condyle, intercondylar area, tuberosity), shaft আর নিচের প্রান্ত (medial malleolus)।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৬</p>
+ </div>
+ <div>
+  <h2>শরীরে যেভাবে রাখবেন (ডান না বাম)</h2>
+  <ul>
+   <li>বড় উপরের প্রান্ত উপরে; tuberosity আর shin border সামনে।</li>
+   <li>Medial malleolus ভেতরে, নিচে।</li>
+   <li>ধারালো interosseous border বাইরে, fibula-র দিকে।</li>
+  </ul>
+  <p class="note">"ডান না বাম" মোডে আসল ডান আর বাম হাড়; উত্তরের পর ওই পাশের femur, fibula, patella আর talus-সহ।</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-feat"><div class="wrap two">
+ <div>
+  <h2>উপরের প্রান্ত</h2>
+  <ul>
+   <li>দুই condyle-এর উপরের পৃষ্ঠ articular, অগভীর অবতল: medial বড় ও ডিম্বাকার, lateral ছোট ও গোল। কিনারার সমতল অংশে meniscus বসে।</li>
+   <li><b>Intercondylar area</b> (সামনে থেকে পেছনে): medial meniscus anterior horn, ACL, lateral meniscus anterior horn, lateral posterior horn, medial posterior horn, PCL।</li>
+   <li><b>Lateral condyle:</b> সামনে ilio-tibial tract, পেছনে popliteus-এর খাঁজ (capsule নেই), নিচে-বাইরে fibula-র facet।</li>
+   <li><b>Medial condyle:</b> পেছনে semimembranosus-এর প্রধান insertion-এর খাঁজ।</li>
+   <li><b>Tibial tuberosity:</b> ligamentum patellae।</li>
+   <li><b>Capsule:</b> দুই condyle-এর articular কিনারা বরাবর; ব্যতিক্রম: lateral condyle-এর পেছনে popliteus-এর জন্য ফাঁক, আর সামনে tuberosity পর্যন্ত নামে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৬–১৪৭</p>
+ </div>
+ <div>
+  <h2>shaft ও নিচের প্রান্ত</h2>
+  <ul>
+   <li><b>Anterior border:</b> পুরো চামড়ার নিচে, আঁকাবাঁকা (shin)।</li>
+   <li><b>Medial border:</b> tibial collateral ligament, popliteus-এর fascia, soleus (মাঝের ১/৩), flexor retinaculum।</li>
+   <li><b>Interosseous border:</b> interosseous membrane; নিচে fibular notch।</li>
+   <li><b>Medial পৃষ্ঠ:</b> চামড়ার নিচে; উপরে sartorius, gracilis, semitendinosus; নিচের ১/৩ পার হয় great saphenous vein আর saphenous nerve।</li>
+   <li><b>Lateral পৃষ্ঠ:</b> উপরের ২/৩ tibialis anterior।</li>
+   <li><b>Posterior পৃষ্ঠ:</b> soleal line; উপরে popliteus, নিচে FDL (ভেতরে) আর tibialis posterior (বাইরে)।</li>
+   <li><b>Medial malleolus:</b> পেছনে tibialis posterior-এর খাঁজ; নিচে deltoid ligament।</li>
+   <li>নিচের প্রান্তের সামনে (ভেতর থেকে বাইরে): TA, EHL, anterior tibial artery, deep peroneal nerve, EDL, peroneus tertius। Malleolus-এর পেছনে: TP, FDL, posterior tibial artery, tibial nerve, FHL।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৭–১৪৯</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-att"><div class="wrap two">
+ <div>
+  <h2>muscle-এর attachment</h2>
+  <table class="cmp"><thead><tr><th>muscle</th><th>কোথায়</th></tr></thead><tbody id="tbl-att"></tbody></table>
+  <p class="note">"muscle" মোডে রঙিন জায়গায় ট্যাপ করুন। ligamentum patellae, collateral ligament আর menisci স্ক্যানে নেই।</p>
+ </div>
+ <div>
+  <h2>বিশেষ কথা</h2>
+  <ol>
+   <li>Sartorius, gracilis আর semitendinosus-এর origin, nerve আর কাজ আলাদা (femoral, obturator, sciatic); কিন্তু tibia থেকে তিনটা একসাথে pelvis-কে তিন "guy rope"-এর মতো স্থির রাখে।</li>
+   <li>Leg তিন compartment: extensor (deep peroneal nerve), peroneal (superficial peroneal), flexor (tibial nerve)।</li>
+  </ol>
+  <p class="ref">Datta, পৃ. ১৪৯, ১৫১</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-oss"><div class="wrap">
+  <h2>ossification</h2>
+  <ul>
+   <li>তিন centre: shaft-এ একটা primary, দুই প্রান্তে একটা করে secondary।</li>
+   <li><b>Shaft:</b> গর্ভের ৭ম সপ্তাহে, মাঝে।</li>
+   <li><b>উপরের প্রান্ত:</b> জন্মের সময় বা ঠিক পরে; জিভের মতো নেমে tuberosity-র উপরের অংশও নেয়। জোড়া ১৭–১৮ বছরে।</li>
+   <li><b>নিচের প্রান্ত:</b> ১–২ বছরে; জোড়া ১৫–১৬ বছরে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৪৯</p>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap">
+<h2>ভাইভায় যা জিজ্ঞেস করে</h2>
+ <details><summary>Intercondylar area-য় সামনে থেকে পেছনে কী কী?</summary><p>Medial meniscus anterior horn, ACL, lateral meniscus anterior horn, lateral posterior horn, medial posterior horn, PCL। (পৃ. ১৪৭)</p></details>
+ <details><summary>Pes anserinus-এর তিন muscle কী কী, nerve?</summary><p>Sartorius (femoral), gracilis (obturator), semitendinosus (sciatic-এর tibial অংশ)। (পৃ. ১৪৯)</p></details>
+ <details><summary>Medial malleolus-এর পেছনে ভেতর থেকে বাইরে?</summary><p>Tibialis posterior, FDL, posterior tibial artery, tibial nerve, FHL। (পৃ. ১৪৯)</p></details>
+ <details><summary>Soleal line কোথায় শেষ হয়?</summary><p>Medial border-এর উপরের ১/৩ আর নিচের ২/৩-এর জোড়ায়। (পৃ. ১৪৮–১৪৯)</p></details>
+ <details><summary>কোন প্রান্ত আগে জোড়া লাগে?</summary><p>নিচের প্রান্ত ১৫–১৬ বছরে, উপরের ১৭–১৮ বছরে। (পৃ. ১৪৯)</p></details>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i> (Superior &amp; Inferior Extremities), Bones of the Lower Limb with Special Comments, পৃ. ১৪৬–১৪৯।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। অংশ, landmark আর জোড়ার তল মেশ থেকে মাপা। muscle-এর attachment: স্ক্যানের muscle যেখানে হাড় ছোঁয়, বইয়ে বলা এলাকার ভেতরে। nerve আর ছোট রক্তনালী স্ক্যানে নেই, সেগুলো স্কিম্যাটিক।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>

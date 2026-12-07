@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foot bones 3D অ্যাটলাস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../viewer/viewer.css">
+<style>
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}
+table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.spec a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#eef5f2;text-decoration:none;font-weight:600}
+.spec a[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<script src="data/core.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section class="band stage">
+ <div class="wrap">
+  <h1>পায়ের হাড় <span style="font-weight:500;opacity:.8">· Bones of the Foot</span></h1>
+  <p class="lead">আসল মানুষের স্ক্যান থেকে নেওয়া ডান পায়ের ২৬টা হাড়, সাথে আসল muscle, tendo calcaneus আর long plantar ligament। Tarsal চেনার প্র্যাকটিস "কোনটা?" মোডে। লেখা A.K. Datta অনুযায়ী।</p>
+  
+  <div class="grid">
+   <div>
+    <div class="view" id="view"><div class="load" id="load">মডেল লোড হচ্ছে…</div><div id="pins"></div><div class="hint">এক আঙুলে ঘোরান · দুই আঙুলে জুম/সরান</div></div>
+    <div class="bar" role="group" aria-label="মোড">
+     <button class="btn" data-mode="parts" aria-pressed="true">অংশ</button>
+     <button class="btn" data-mode="lm" aria-pressed="false">landmark</button>
+     <button class="btn" data-mode="att" aria-pressed="false">muscle</button>
+     <button class="btn" data-mode="rel" aria-pressed="false">nerve ও নালী</button>
+     <button class="btn" data-mode="joint" aria-pressed="false">joint</button>
+     <button class="btn" data-mode="which" aria-pressed="false">কোনটা?</button>
+     <button class="btn" data-mode="side" aria-pressed="false">ডান না বাম</button>
+     <button class="btn" data-mode="quiz" aria-pressed="false">কুইজ</button>
+    </div>
+    <div class="bar" role="group" aria-label="দৃশ্য">
+     <button class="btn" data-view="fdors">পায়ের পিঠ</button>
+     <button class="btn" data-view="plan">সোল</button>
+     <button class="btn" data-view="med">ভেতর থেকে</button>
+     <button class="btn" data-view="lat">বাইরে থেকে</button>
+     <button class="btn" data-view="ant">সামনে</button>
+     <button class="btn" data-view="post">পেছনে</button>
+    </div>
+    <div class="layers" role="group" aria-label="লেয়ার"><span class="lt">লেয়ার:</span>
+     <label class="tog"><input type="checkbox" data-layer="muscle"><i class="dot" style="background:#d1495b"></i>muscle</label>
+     <label class="tog"><input type="checkbox" data-layer="nerve"><i class="dot" style="background:#f2c230"></i>nerve (স্কিম্যাটিক)</label>
+     <label class="tog"><input type="checkbox" data-layer="artery"><i class="dot" style="background:#e0443e"></i>artery</label>
+     <label class="tog"><input type="checkbox" data-layer="organ"><i class="dot" style="background:#cfd6dc"></i>ligament ও অন্যান্য</label>
+     <label class="tog"><input type="checkbox" data-layer="vert"><i class="dot" style="background:#d9d0bd"></i>পাশের হাড়</label>
+    </div>
+   </div>
+   <div class="side">
+    <div class="info" id="info" aria-live="polite"></div>
+    <div id="legend"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<nav class="nav" aria-label="বিভাগ"><div class="scroll">
+<a href="#s-gen">সাধারণ</a><a href="#s-tars">Tarsal</a><a href="#s-cmp">তুলনা</a><a href="#s-mt">Metatarsal ও phalanx</a><a href="#s-att">attachment</a><a href="#s-viva">ভাইভা</a><a href="#s-credit">সূত্র</a>
+</div></nav>
+<section class="band sec" id="s-gen"><div class="wrap two">
+ <div>
+  <h2>পায়ের কঙ্কাল</h2>
+  <ul>
+   <li>পা leg-এর সাথে সমকোণে, তাই সোল মাটি ভালো ধরে।</li>
+   <li><b>Tarsal:</b> ৭টা ছোট হাড়, তিন সারিতে: পেছনে talus আর calcaneus, মাঝে navicular, সামনে তিন cuneiform (medial, intermediate, lateral) আর cuboid।</li>
+   <li><b>Metatarsal:</b> ৫টা ছোট long bone, ভেতর থেকে বাইরে নম্বর; head, shaft, base।</li>
+   <li><b>Phalanx:</b> ১৪টা; বুড়ো আঙুলে ২টা, বাকিগুলোতে ৩টা।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৫১, ১৫৪–১৫৫</p>
+ </div>
+ <div>
+  <h2>Talus: যোগসূত্র</h2>
+  <ul>
+   <li>calcaneus-এর সামনের ২/৩-এর উপরে; head, neck, body।</li>
+   <li>কোনো muscle লাগে না, সব ligament।</li>
+   <li>চার হাড়ের সাথে (tibia, fibula, calcaneus, navicular) তিন joint: <b>supra-talar</b> (ankle), <b>sub-talar</b> (posterior talo-calcanean), <b>pre-talar</b> (talo-calcaneo-navicular)।</li>
+   <li>Neck body থেকে সামনে-ভেতরে প্রায় ১৫০° (নবজাতকে ১৩০°–১৪০°)।</li>
+   <li>Head-এর নিচে spring ligament: head-এর socket = navicular + sustentaculum tali + spring ligament।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৫১–১৫২</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-tars"><div class="wrap two">
+ <div>
+  <h2>বাকি tarsal</h2>
+  <ul>
+   <li><b>Calcaneus:</b> সবচেয়ে বড়; পেছনে tendo calcaneus আর plantaris (মাঝের ১/৩); নিচে তিন tubercle (medial-টা মাটি ছোঁয়); ভেতরে sustentaculum tali (উপরে talus-এর head, নিচে FHL-এর খাঁজ); বাইরে peroneal trochlea (উপরে PB, নিচে PL); সামনে saddle facet।</li>
+   <li><b>Navicular:</b> ভেতরের কিনারায়; পেছনে talus-এর head, সামনে তিন cuneiform; ভেতরে tuberosity: tibialis posterior।</li>
+   <li><b>Cuneiform:</b> কীলক; medial-এর কিনারা পিঠে, বাকি দুটোর নিচে। Intermediate-টা ছোট, তাই ২য় metatarsal-এর base খাঁজে আটকে স্থির: পায়ের অক্ষ ২য় আঙুল দিয়ে।</li>
+   <li><b>Cuboid:</b> বাইরের কিনারায়; পেছনে saddle facet (calcaneus), সামনে ৪র্থ-৫ম metatarsal; নিচে তির্যক ridge (long plantar ligament) আর PL-এর খাঁজ।</li>
+  </ul>
+  <p class="note">"কোনটা?" মোডে আসল tarsal হাড় এলোমেলো ঘুরিয়ে দেখায়; চিনে বলুন।</p>
+  <p class="ref">Datta, পৃ. ১৫২–১৫৪</p>
+ </div>
+ <div>
+  <h2>Ossification (tarsal)</h2>
+  <p>বেশিরভাগ জন্মের পরে ২–৩ বছরের মধ্যে; তিনটা গর্ভেই:</p>
+  <table class="cmp"><thead><tr><th>হাড়</th><th>শুরু</th></tr></thead><tbody>
+   <tr><td>Talus</td><td>গর্ভের ৬ষ্ঠ মাস</td></tr><tr><td>Calcaneus</td><td>গর্ভের ৭ম মাস</td></tr><tr><td>Cuboid</td><td>গর্ভের ৯ম মাস</td></tr>
+   <tr><td>বাকিগুলো</td><td>জন্মের পর ২–৩ বছর</td></tr><tr><td>Calcaneus-এর পেছনের পৃষ্ঠ</td><td>secondary centre (আঁশের মতো) ~১০ বছর</td></tr>
+  </tbody></table>
+  <p class="ref">Datta, পৃ. ১৫৪</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-cmp"><div class="wrap two">
+ <div>
+  <h2>Carpal আর tarsal-এর তুলনা</h2>
+  <table class="cmp"><thead><tr><th>Tarsal</th><th>Carpal</th></tr></thead><tbody>
+   <tr><td>Talus</td><td>Scaphoid</td></tr><tr><td>Calcaneus</td><td>Triquetral</td></tr><tr><td>Talus-এর lateral tubercle</td><td>Lunate (os intermedium)</td></tr>
+   <tr><td>নেই</td><td>Pisiform (FCU-র sesamoid)</td></tr><tr><td>Medial cuneiform</td><td>Trapezium</td></tr><tr><td>Intermediate cuneiform</td><td>Trapezoid</td></tr>
+   <tr><td>Lateral cuneiform</td><td>Capitate</td></tr><tr><td>Cuboid</td><td>Hamate (৪র্থ+৫ম মিলে)</td></tr><tr><td>Navicular (os centrale)</td><td>Scaphoid-এর পিঠের tubercle</td></tr>
+  </tbody></table>
+  <p class="ref">Datta, পৃ. ১৫৪</p>
+ </div>
+ <div>
+  <h2>Metatarsal বনাম metacarpal</h2>
+  <table class="cmp"><thead><tr><th></th><th>Metatarsal</th><th>Metacarpal</th></tr></thead><tbody>
+   <tr><td>Head</td><td>base-এর চেয়ে ছোট, সামনে মুখ করা</td><td>base-এর চেয়ে বড়, নিচে মুখ করা</td></tr>
+   <tr><td>Shaft</td><td>base থেকে head-এ সরু; অবতল দিক নিচে; পিঠে চ্যাপ্টা জায়গা নেই</td><td>head-এর দিকে মোটা; অবতল দিক সামনে; পিঠে ত্রিকোণ চ্যাপ্টা জায়গা</td></tr>
+   <tr><td>নম্বর</td><td>ভেতর থেকে বাইরে</td><td>বাইরে থেকে ভেতরে</td></tr>
+  </tbody></table>
+  <p class="ref">Datta, পৃ. ১৫৫</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-mt"><div class="wrap two">
+ <div>
+  <h2>Metatarsal</h2>
+  <ul>
+   <li><b>১ম:</b> সবচেয়ে ছোট আর মোটা; head-এর নিচে দুই খাঁজ (FHB-এর tendon, sesamoid); base-এ TA (নিচে-ভেতরে) আর PL (নিচে-বাইরে)।</li>
+   <li><b>২য়:</b> সবচেয়ে লম্বা; base cuneiform-এর খাঁজে, সবচেয়ে স্থির।</li>
+   <li><b>৫ম:</b> base-এর বাইরে tuberosity (PB), পিঠে PT3, নিচে FDMB-এর origin আর ADM-এর খাঁজ।</li>
+   <li><b>Interossei:</b> চার dorsal (bipennate) পাশাপাশি দুই shaft থেকে; তিন plantar (unipennate) ৩য়–৫ম-এর plantar পৃষ্ঠের ভেতর থেকে।</li>
+   <li><b>Ossification:</b> দুই centre; secondary head-এর দিকে, শুধু ১ম-এ base-এ; ২–৩ বছরে আসে, ১৭–১৮ বছরে মেশে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৫৪–১৫৫</p>
+ </div>
+ <div>
+  <h2>Phalanx</h2>
+  <ul>
+   <li>১৪টা; middle আর distal প্রায় অবশিষ্ট, কড়ে আঙুলে কখনো জোড়া লাগা।</li>
+   <li>Secondary centre সব base-এ (১ম metatarsal-এর মতো), ১৭–১৮ বছরে মেশে।</li>
+   <li>Proximal phalanx-এর base-এ muscle: বুড়ো আঙুলে ৪, ২য়–৪র্থ আঙুলে ২ করে, কড়ে আঙুলে ৩।</li>
+   <li>Middle phalanx: পিঠে EDL-এর মাঝের slip, নিচে দুই পাশে FDB।</li>
+   <li>Distal phalanx: নিচে FDL (বুড়ো আঙুলে FHL), পিঠে EDL-এর শেষ slip (বুড়ো আঙুলে EHL)।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ১৫৫–১৫৬</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-att"><div class="wrap two">
+ <div>
+  <h2>muscle-এর attachment</h2>
+  <table class="cmp"><thead><tr><th>muscle</th><th>কোথায়</th></tr></thead><tbody id="tbl-att"></tbody></table>
+  <p class="note">"muscle" মোডে রঙিন জায়গায় ট্যাপ করুন। Tendo calcaneus স্ক্যান থেকে; EHL-এর insertion স্কিম্যাটিক।</p>
+ </div>
+ <div>
+  <h2>বিশেষ কথা</h2>
+  <ol>
+   <li>Dorsal interossei ২য় আঙুলের দুই পাশে আর ৩য়-৪র্থ-এর বাইরে: মাঝের তিন আঙুলের abductor। Plantar interossei ৩য়–৫ম-এর ভেতরে: ২য় আঙুলের দিকে adductor।</li>
+   <li>Spring ligament talus-এর head ধরে রাখে, নিচ থেকে tibialis posterior; স্থায়ীভাবে টেনে গেলে flat foot।</li>
+   <li>Inversion-eversion subtalar আর mid-tarsal জোড়ায়; inversion plantar flexion-এর সাথে, eversion dorsiflexion-এর সাথে।</li>
+  </ol>
+  <p class="ref">Datta, পৃ. ১৫৬, ২৪৮–২৪৯</p>
+ </div>
+</div></section>
+<section class="band sec" id="s-viva"><div class="wrap">
+<h2>ভাইভায় যা জিজ্ঞেস করে</h2>
+ <details><summary>Talus-এ কোনো muscle লাগে না কেন বিশেষ?</summary><p>সব attachment ligament-এর; চার হাড়ের সাথে তিন joint। (পৃ. ১৫২)</p></details>
+ <details><summary>Talus-এর head-এর socket কী দিয়ে?</summary><p>Navicular-এর পেছনের পৃষ্ঠ, sustentaculum tali-র দুই facet আর spring ligament। (পৃ. ১৫২, ২৪৭)</p></details>
+ <details><summary>পায়ের অক্ষ কোন আঙুল দিয়ে, কেন?</summary><p>২য় আঙুল: intermediate cuneiform ছোট, তাই ২য় metatarsal-এর base খাঁজে আটকে স্থির। (পৃ. ১৫৪)</p></details>
+ <details><summary>কোন tarsal গর্ভেই ossify হয়?</summary><p>Talus (৬ষ্ঠ মাস), calcaneus (৭ম), cuboid (৯ম)। (পৃ. ১৫৪)</p></details>
+ <details><summary>Mid-tarsal joint কী কী নিয়ে?</summary><p>Talo-calcaneo-navicular আর calcaneo-cuboid; গহ্বর আলাদা, bifurcated ligament দিয়ে যুক্ত। (পৃ. ২৪৭)</p></details>
+ <details><summary>Calcaneus-এর পাশ কীভাবে চিনবেন?</summary><p>বড় খসখসে প্রান্ত পেছনে, saddle facet সামনে, sustentaculum tali ভেতরে।</p></details>
+</div></section>
+<section class="band" id="s-credit"><div class="wrap">
+ <h2>সূত্র ও লাইসেন্স</h2>
+ <p><b>লেখার রেফারেন্স:</b> A.K. Datta, <i>Essentials of Human Anatomy</i> (Superior &amp; Inferior Extremities), Bones of the Lower Limb with Special Comments, পৃ. ১৫১–১৫৬, ২৪৬–২৪৯।</p>
+ <p><b>3D মেশ:</b> BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>। একজন প্রাপ্তবয়স্ক পুরুষের MRI থেকে তৈরি। অংশ, landmark আর জোড়ার তল মেশ থেকে মাপা। muscle-এর attachment: স্ক্যানের muscle যেখানে হাড় ছোঁয়, বইয়ে বলা এলাকার ভেতরে। nerve আর ছোট রক্তনালী স্ক্যানে নেই, সেগুলো স্কিম্যাটিক। Tendo calcaneus আর long plantar ligament স্ক্যান থেকে।</p>
+ <p class="note">এটি একটি খসড়া। ছাত্রদের দেওয়ার আগে anatomy বিভাগের একজন শিক্ষককে দিয়ে রিভিউ করিয়ে নিন।</p>
+</div></section>
+
+
+<script src="content.js"></script>
+<script type="module" src="../../viewer/viewer.js"></script>
+</body>
+</html>

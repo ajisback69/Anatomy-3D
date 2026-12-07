@@ -175,10 +175,7 @@ def layers(B, muscles, neighbours, tubes, extra=(), crop=35):
     for key, f, n, *rest in neighbours:
         m = load(f)
         if rest and rest[0]:
-            d, _ = T.query(m.vertices)
-            kf = (d < rest[0])[m.faces].all(1)
-            m = trimesh.Trimesh(m.vertices, m.faces[kf], process=False)
-            m.remove_unreferenced_vertices()
+            m = crop_plane(m, B.v, rest[0])   # লম্বা হাড় তল দিয়ে পরিষ্কার কাটা (দূরত্ব দিয়ে কাটলে কাঁটার মতো ধার হয়)
         v, ff = decimate(m, n)
         e = pack(B.F, key, 'vert', v, ff, key=key)
         e['layer'] = 'vert'
@@ -212,9 +209,14 @@ def part_names():
     return _PL
 
 
+LOVR = {}   # বিশেষ জোড়া: বাম পাশের হাড়ের সঙ্গী যদি উল্টো পাশের হাড় হয় (যেমন pubic symphysis: বাম hip bone-এর সঙ্গী ডান hip bone)
+
+
 def left_of(f):
     """ডান পাশের FMA → বাম পাশের FMA (নামে 'right' → 'left'); মাঝের গঠন (manubrium) একই থাকে"""
     import re as _re
+    if f in LOVR:
+        return LOVR[f]
     nm = part_names().get(f, '').lower()
     if not _re.search(r'\bright\b', nm):
         return f

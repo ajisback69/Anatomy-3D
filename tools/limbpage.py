@@ -57,7 +57,7 @@ table.cmp th{{font-size:13px;color:var(--mute);font-weight:600}}
 </html>
 '''
 MODE_NAMES = {'parts': 'অংশ', 'lm': 'landmark', 'att': 'muscle', 'rel': 'nerve ও নালী', 'joint': 'joint', 'side': 'ডান না বাম', 'which': 'কোনটা?', 'quiz': 'কুইজ', 'tunnel': 'carpal tunnel'}
-VIEW_NAMES = {'ant': 'সামনে', 'post': 'পেছনে', 'lat': 'বাইরে থেকে', 'med': 'ভেতর থেকে', 'sup': 'উপর থেকে', 'inf': 'নিচ থেকে', 'palm': 'হাতের তালু', 'dors': 'হাতের পিঠ'}
+VIEW_NAMES = {'ant': 'সামনে', 'post': 'পেছনে', 'lat': 'বাইরে থেকে', 'med': 'ভেতর থেকে', 'sup': 'উপর থেকে', 'inf': 'নিচ থেকে', 'palm': 'হাতের তালু', 'dors': 'হাতের পিঠ', 'fdors': 'পায়ের পিঠ', 'plan': 'সোল'}
 LAYER_ROWS = {'muscle': ('#d1495b', 'muscle'), 'vert': ('#d9d0bd', 'পাশের হাড়'), 'nerve': ('#f2c230', 'nerve (স্কিম্যাটিক)'),
               'artery': ('#e0443e', 'artery'), 'vein': ('#4a78e0', 'vein'), 'organ': ('#cfd6dc', 'ligament ও অন্যান্য')}
 
