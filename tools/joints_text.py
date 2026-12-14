@@ -80,8 +80,8 @@ PAGES = {
     'foot': ['ankle', 'subtalar', 'tcn', 'cc', 'it', 'tmt', 'imt', 'mtp', 'fpip', 'fdip', 'fip1'],
 }
 LOWER = {  # lower limb (Datta, Superior & Inferior Extremities খণ্ড, অধ্যায় ১৫)
-    'hip': dict(t='Hip joint', ty='Synovial · ball-and-socket (poly-axial)',
-                d=f'femur-এর head (গোলকের ২/৩) acetabulum-এর socket-এ; কিনারায় acetabular labrum। Shoulder joint-এর চেয়ে বেশি stable, বিনিময়ে circumduction-এর নড়াচড়া কিছু কম। {DT(138)}'),
+    'hip': dict(t='Hip joint', ty='Synovial · multi-axial ball-and-socket',
+                d=f'femur-এর head (গোলকের ২/৩) acetabulum-এর socket-এ; কিনারায় acetabular labrum। Shoulder joint-এর চেয়ে বেশি stable, বিনিময়ে circumduction-এর নড়াচড়া কিছু কম। {DT(138)}; joint-এর পুরো বিবরণ {DT("২২৫–২৩২")}'),
     'si': dict(t='Sacro-iliac joint', ty='Synovial · plane',
                d=f'ilium-এর auricular surface আর sacrum-এর lateral mass। শরীরের ভার trunk থেকে lower limb-এ এখান দিয়ে যায়, তাই নড়াচড়া কমিয়ে stability বাড়ানো: শক্ত ligament (interosseous sacro-iliac সবচেয়ে শক্তগুলোর একটি)। {DT(134)}'),
     'symph': dict(t='Pubic symphysis', ty='Secondary cartilaginous',

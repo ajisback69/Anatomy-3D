@@ -56,14 +56,17 @@ table.cmp th{{font-size:13px;color:var(--mute);font-weight:600}}
 </body>
 </html>
 '''
-MODE_NAMES = {'parts': 'অংশ', 'lm': 'landmark', 'att': 'muscle', 'rel': 'nerve ও নালী', 'joint': 'joint', 'side': 'ডান না বাম', 'which': 'কোনটা?', 'quiz': 'কুইজ', 'tunnel': 'carpal tunnel'}
-VIEW_NAMES = {'ant': 'সামনে', 'post': 'পেছনে', 'lat': 'বাইরে থেকে', 'med': 'ভেতর থেকে', 'sup': 'উপর থেকে', 'inf': 'নিচ থেকে', 'palm': 'হাতের তালু', 'dors': 'হাতের পিঠ', 'fdors': 'পায়ের পিঠ', 'plan': 'সোল'}
+MODE_NAMES = {'parts': 'অংশ', 'lm': 'landmark', 'att': 'muscle', 'rel': 'nerve ও নালী', 'joint': 'joint', 'side': 'ডান না বাম', 'which': 'কোনটা?', 'quiz': 'কুইজ', 'tunnel': 'carpal tunnel', 'lig': 'capsule ও ligament', 'inside': 'socket-এর ভেতরে', 'cut': 'section', 'move': 'নড়াচড়া', 'blood': 'রক্ত সরবরাহ', 'nerve': 'nerve supply', 'applied': 'ক্লিনিক্যাল রেখা', 'bones': 'হাড়'}
+VIEW_NAMES = {'ant': 'সামনে', 'post': 'পেছনে', 'lat': 'বাইরে থেকে', 'med': 'ভেতর থেকে', 'sup': 'উপর থেকে', 'inf': 'নিচ থেকে', 'palm': 'হাতের তালু', 'dors': 'হাতের পিঠ', 'fdors': 'পায়ের পিঠ', 'plan': 'সোল', 'acet': 'socket বরাবর'}
 LAYER_ROWS = {'muscle': ('#d1495b', 'muscle'), 'vert': ('#d9d0bd', 'পাশের হাড়'), 'nerve': ('#f2c230', 'nerve (স্কিম্যাটিক)'),
-              'artery': ('#e0443e', 'artery'), 'vein': ('#4a78e0', 'vein'), 'organ': ('#cfd6dc', 'ligament ও অন্যান্য')}
+              'artery': ('#e0443e', 'artery'), 'vein': ('#4a78e0', 'vein'), 'organ': ('#cfd6dc', 'ligament ও অন্যান্য'),
+              'cap': ('#ddd2b6', 'capsule'), 'caplig': ('#efe3c2', 'capsular ligament'), 'lab': ('#e4ddc7', 'labrum'), 'lig': ('#ede2c4', 'ligament of head'),
+              'fat': ('#f2cf5b', 'fat'), 'syn': ('#c77dce', 'synovial'), 'cart': ('#cfe8f2', 'cartilage'), 'app': ('#ffd166', 'রেখা'), 'axis': ('#ffd166', 'অক্ষ')}
 
 
-def page(path, title, h1, lead, modes, views, layers, nav, sections, start='lm', loader='<script src="data/core.js"></script>', specnav='', credit=''):
-    m = '\n'.join(f'     <button class="btn" data-mode="{k}" aria-pressed="{str(k == start).lower()}">{MODE_NAMES[k]}</button>' for k in modes)
+def page(path, title, h1, lead, modes, views, layers, nav, sections, start='lm', loader='<script src="data/core.js"></script>', specnav='', credit='', mode_names=None):
+    MN = {**MODE_NAMES, **(mode_names or {})}
+    m = '\n'.join(f'     <button class="btn" data-mode="{k}" aria-pressed="{str(k == start).lower()}">{MN[k]}</button>' for k in modes)
     vw = '\n'.join(f'     <button class="btn" data-view="{k}">{VIEW_NAMES[k]}</button>' for k in views)
     ly = '\n'.join(f'     <label class="tog"><input type="checkbox" data-layer="{k}"><i class="dot" style="background:{LAYER_ROWS[k][0]}"></i>{LAYER_ROWS[k][1]}</label>' for k in layers)
     nv = ''.join(f'<a href="#{a}">{b}</a>' for a, b in nav)

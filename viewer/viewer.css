@@ -145,3 +145,5 @@ html.app .info{background:#121b19;color:#eef3f1;border:1px solid #22302c;border-
 html.app .info .k{color:#8fa6a0}html.app .info .sub{color:#ff9b80}html.app .info h3{font-size:20px}
 html.app .legend,html.app .quiz{background:#121b19;border:1px solid #22302c}
 html.app .nav{border-color:var(--line)}
+
+.mvbar{display:flex;align-items:center;gap:10px;margin-top:10px}.mvbar input{flex:1}.mvbar b{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}

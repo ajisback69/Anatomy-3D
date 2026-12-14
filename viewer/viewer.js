@@ -110,6 +110,7 @@ function addMesh(g,group,key,name,layer){
  const st=STYLE[group]||['#ccc',1];let col=st[0];layer=layer||G2L[group]||'organ';
  if(group==='muscle')col=B.MUS_REG&&B.MUS_REG[key]!=null?B.REG[B.MUS_REG[key]].c:'#5b86c9';
  const op=group==='muscle'&&MUS_REAL?(B.muscleOp??.86):st[1],mat=group==='muscle'&&MUS_REAL?muscleMat(g,key,op):LOOK?organicMat(col,op,group):new THREE.MeshStandardMaterial({color:col,roughness:group==='artery'||group==='vein'?.45:.75,transparent:op<1,opacity:op,depthWrite:op>=.6});
+ if(B.polyOff&&B.polyOff[group]){mat.polygonOffset=true;mat.polygonOffsetFactor=B.polyOff[group][0];mat.polygonOffsetUnits=B.polyOff[group][1]}
  const mesh=new THREE.Mesh(g,mat);mesh.name=name;mesh.userData={group,key,op};mesh.visible=false;
  if(group==='lung')mesh.renderOrder=2;
  if(group==='mark'){mesh.renderOrder=3;mat.depthTest=false;mat.transparent=true}
@@ -151,6 +152,18 @@ function applyLayers(){
 boxes.forEach(b=>b.addEventListener('change',()=>{layerOn[b.dataset.layer]=b.checked;applyLayers();if(b.checked&&!layersReady&&!['rib','clav'].includes(b.dataset.layer))note('লেয়ার লোড হচ্ছে…')}));
 function note(t){if(!info.querySelector('.ld'))info.insertAdjacentHTML('beforeend',`<p class="ld" style="margin:8px 0 0;color:#7a4a35">${esc(t)}</p>`)}
 
+/* ---------- নড়াচড়া (B.MOVES, joint পেজ): একটা হাড় (B.moveBone) আর সাথের মেশ (B.moveWith-এর key) pivot ঘিরে ঘোরে;
+   M.ax অক্ষ, M.max ডিগ্রি; M.reg = যে muscle-এর এলাকা রঙিন থাকে ---------- */
+let mvK=null,mvF=0,mvPlay=true,mvT0=0,FS=null;
+const mvObjs=()=>scene.children.filter(o=>o.isMesh&&(o.name===B.moveBone||(B.moveWith||[]).includes(o.userData?.key)));
+function mvApply(f){const M=B.MOVES&&B.MOVES[mvK];if(!M)return;mvF=f;const ax=V3(M.ax).normalize(),pv=V3(B.movePivot||[0,0,0]),q=new THREE.Quaternion().setFromAxisAngle(ax,THREE.MathUtils.degToRad(M.max*f));
+ for(const o of mvObjs()){if(!o.userData.p0)o.userData.p0=o.position.clone();o.quaternion.copy(q);o.position.copy(o.userData.p0.clone().sub(pv).applyQuaternion(q).add(pv))}
+ const sl=document.getElementById('mvSl');if(sl&&document.activeElement!==sl)sl.value=Math.round(f*100);const o=document.getElementById('mvDeg');if(o)o.textContent=Math.round(M.max*f)+'°';dirty=occDirty=true}
+function mvReset(){for(const o of mvObjs()){o.quaternion.identity();if(o.userData.p0)o.position.copy(o.userData.p0)}mvK=null;FS=null;dirty=occDirty=true}
+function mvSet(k){mvK=k;const M=B.MOVES[k];FS=new Set(M.reg||[]);mvT0=performance.now();mvPlay=true;
+ document.querySelectorAll('[data-mv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===k));const pb=document.getElementById('mvPlay');if(pb)pb.textContent='❚❚ থামান';
+ card('নড়াচড়া',M);mvApply(0);paint();if(M.view)flyView(M.view)}
+const mvBar=()=>'<div class="legend">'+Object.entries(B.MOVES).map(([k,o])=>`<button data-mv="${k}"><span class="sw" style="background:${o.c||'#ffd166'}"></span>${esc(o.t)}</button>`).join('')+'</div><div class="mvbar"><button class="btn" id="mvPlay">❚❚ থামান</button><input type="range" id="mvSl" min="0" max="100" value="0" aria-label="কতটা"><b id="mvDeg">0°</b></div>';
 const paintKind=()=>(B.modes[mode]||{}).paint||(mode==='parts'?'parts':mode==='att'?'reg':null);
 const CHM=()=>(B.CH||{})[(B.modes[mode]||{}).chan]||{},CHA=g=>(g.userData.ch||{})[(B.modes[mode]||{}).chan];
 function RM(x){const m=(B.modes[mode]||{}).regMap;return m&&m[x]!=null?m[x]:x}
@@ -163,7 +176,7 @@ function paint(){
    if(pk==='parts')col=pa?tmp.set(B.PARTS[pa[i]]?.c||'#ccc'):pc;
    else if(pk==='ch'&&CHA(g)&&CHM()[CHA(g)[i]]){const q=CHA(g)[i];col=tmp.set(CHM()[q].c);if(focus&&q!==focus)col.lerp(BONE_C,.75)}
    else if(pk==='terr'&&tt&&B.TERR[tt[i]]){col=tmp.set(B.TERR[tt[i]].c);if(inner)col.lerp(INNER_C,.5);if(focus&&tt[i]!==focus)col.lerp(BONE_C,.75)}
-   else if(pk==='reg'&&r[i]&&B.REG[RM(r[i])]){const q=RM(r[i]);col=tmp.set(B.REG[q].c);if(focus&&q!==focus)col.lerp(BONE_C,.78)}
+   else if(pk==='reg'&&r[i]&&B.REG[RM(r[i])]){const q=RM(r[i]);col=tmp.set(B.REG[q].c);if((focus&&q!==focus)||(FS&&!FS.has(q)))col.lerp(BONE_C,FS&&!focus?.92:.78)}
    else if(pk!=='reg'&&pk!=='parts'&&r[i]&&(r[i]===8||B.REG[r[i]]?.lm))col=tmp.set(B.REG[r[i]].c);
    c.setXYZ(i,col.r,col.g,col.b);
   }
@@ -262,7 +275,7 @@ function applyClip(){
  for(const m of all){m.material.clippingPlanes=null;m.material.needsUpdate=true}
  if(clipOn)for(const m of clipTargets()){m.material.clippingPlanes=[clipPlane];m.material.side=THREE.DoubleSide;m.material.needsUpdate=true}
  for(const b of bone){b.material.side=clipOn&&!B.cutCap?THREE.DoubleSide:THREE.FrontSide}
- if(B.capAll){for(const m of bone.concat(...Object.values(byLayer))){const on=clipOn&&!!m.material.clippingPlanes&&m.visible;if(on&&!m.userData.cap){const ghost=LOOK?(B.look.ghost||[]).includes(m.userData.group):m.material.opacity<.35;const cm=LOOK?organicCap(m,ghost,m.userData.op):new THREE.MeshStandardMaterial({color:m.material.color.clone().multiplyScalar(.62),roughness:.95,side:THREE.BackSide,transparent:ghost,opacity:ghost?m.material.opacity:1,depthWrite:!ghost});const t=new THREE.Mesh(m.geometry,cm);t.raycast=()=>{};m.add(t);m.userData.cap=t}if(m.userData.cap){m.userData.cap.visible=on;m.userData.cap.material.clippingPlanes=on?[clipPlane]:null;m.userData.cap.material.needsUpdate=true;if(on){m.material.side=THREE.FrontSide;if((LOOK?!(B.look.ghost||[]).includes(m.userData.group):m.material.opacity>=.35)&&m.material.transparent){m.userData.op0=m.material.opacity;m.material.opacity=1;m.material.transparent=false;m.material.depthWrite=true;m.material.needsUpdate=true}}else if(m.userData.op0){m.material.opacity=m.userData.op0;m.material.transparent=true;m.material.depthWrite=m.userData.op0>=.6;m.userData.op0=null;m.material.needsUpdate=true}}}}
+ if(B.capAll){for(const m of bone.concat(...Object.values(byLayer))){const on=clipOn&&!!m.material.clippingPlanes&&m.visible;if(on&&!m.userData.cap){const ghost=LOOK?(B.look.ghost||[]).includes(m.userData.group):m.material.opacity<.35;const cm=LOOK?organicCap(m,ghost,m.userData.op):new THREE.MeshStandardMaterial({color:m.userData.group==='bone'&&B.boneCap?new THREE.Color(B.boneCap):m.material.color.clone().multiplyScalar(B.capDark??.62),roughness:.95,side:THREE.BackSide,transparent:ghost,opacity:ghost?m.material.opacity:1,depthWrite:!ghost});const t=new THREE.Mesh(m.geometry,cm);t.raycast=()=>{};m.add(t);m.userData.cap=t}if(m.userData.cap){m.userData.cap.visible=on;m.userData.cap.material.clippingPlanes=on?[clipPlane]:null;m.userData.cap.material.needsUpdate=true;if(on){m.material.side=THREE.FrontSide;if((LOOK?!(B.look.ghost||[]).includes(m.userData.group):m.material.opacity>=.35)&&m.material.transparent){m.userData.op0=m.material.opacity;m.material.opacity=1;m.material.transparent=false;m.material.depthWrite=true;m.material.needsUpdate=true}}else if(m.userData.op0){m.material.opacity=m.userData.op0;m.material.transparent=true;m.material.depthWrite=m.userData.op0>=.6;m.userData.op0=null;m.material.needsUpdate=true}}}}
  if(B.cutCap){for(const b of bone){if(!b.userData.cap){const cm=new THREE.MeshStandardMaterial({color:B.cutCap,roughness:.9,side:THREE.BackSide});const t=new THREE.Mesh(b.geometry,cm);b.add(t);b.userData.cap=t}const t=b.userData.cap;t.visible=clipOn;t.material.clippingPlanes=clipOn?[clipPlane]:null;t.material.needsUpdate=true}}
  dirty=occDirty=true;
 }
@@ -291,7 +304,7 @@ const flyView=v=>fly(Array.isArray(v[0])?v[0]:VIEWS[v[0]],v[1],v[2]);
 cam.position.copy(TGT.clone().add(new THREE.Vector3(0,0,B.dist||420)));ctl.target.copy(TGT);
 
 /* ---------- মোড ---------- */
-function setMode(m){tapShow(null);growT0=performance.now();if(lrSide==='L'&&![].concat(B.jointModes||['joint']).includes(m))setLR('R',false);
+function setMode(m){tapShow(null);if(mvK!==null&&!(B.modes[m]||{}).move)mvReset();growT0=performance.now();if(lrSide==='L'&&![].concat(B.jointModes||['joint']).includes(m))setLR('R',false);
  const M=B.modes[m]||{};
  mode=m;sel=null;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
  pins.forEach(x=>x.el.classList.remove('on'));quizMark.visible=false;highlight(null);
@@ -303,6 +316,7 @@ function setMode(m){tapShow(null);growT0=performance.now();if(lrSide==='L'&&![].
  if(M.card)card(names[m]||'',M.card);
  if(m==='parts')legend.innerHTML='<div class="legend">'+Object.entries(B.PARTS).map(([k,o])=>`<button data-part="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
  else if(m==='att')legend.innerHTML='<div class="legend">'+Object.entries(B.REG).map(([k,o])=>`<button data-reg="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
+ else if(M.move)legend.innerHTML=mvBar();
  else if(M.legend)legend.innerHTML=(M.cuts?cutBar(M):'')+(M.paint==='terr'?'<div class="legend" style="margin-bottom:8px">'+Object.entries(B.TERR).map(([k,o])=>`<button data-terr="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>':'')+'<div class="legend">'+M.legend.map(([k,c])=>`<button data-str="${k}"><span class="sw" style="background:${c}"></span>${B.STR[k].t}</button>`).join('')+'</div>';
  else if(M.paint==='reg')legend.innerHTML='<div class="legend">'+Object.entries(B.REG).map(([k,o])=>`<button data-reg="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
  else if(M.paint==='ch')legend.innerHTML='<div class="legend">'+Object.entries(CHM()).map(([k,o])=>`<button data-chv="${k}"><span class="sw" style="background:${o.c}"></span>${o.t}</button>`).join('')+'</div>';
@@ -313,6 +327,7 @@ function setMode(m){tapShow(null);growT0=performance.now();if(lrSide==='L'&&![].
  else legend.innerHTML='';
  if(M.view)flyView(M.view);
  setCut(M.cut||(M.cuts&&M.cuts[0])||null,!M.view);
+ if(M.move)mvSet(mvK&&B.MOVES[mvK]?mvK:Object.keys(B.MOVES)[0]);
  if(m==='quiz')newQ();
  if(m==='side')newSide();
  if(m==='which')loadWhich(newWhich);
@@ -325,6 +340,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>fly(VIEWS[b.dataset.view],(B.modes[mode]||{}).viewDist||B.dist||420)));
 function showMuscle(r){const o=B.REG[r];sel={reg:r};card('Muscle',{t:o.t,b:o.b,d:o.d,l:['হাড়ে কোথায় লাগে: '+o.w]});paint();highlight(o.k)}
 function showStr(k){sel=null;card('Relation',B.STR[k]);highlight(k)}
+legend.addEventListener('input',e=>{if(e.target.id==='mvSl'){mvPlay=false;const pb=document.getElementById('mvPlay');if(pb)pb.textContent='▶ চালান';mvApply(+e.target.value/100)}});
 legend.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.part)card('Part',B.PARTS[b.dataset.part]);
@@ -332,6 +348,8 @@ legend.addEventListener('click',e=>{
  if(b.dataset.chv){const k=+b.dataset.chv;sel={reg:k};card((B.modes[mode]||{}).chLabel||'',CHM()[k]);paint()}
  if(b.dataset.terr){const k=+b.dataset.terr;sel={reg:k};card(B.terrLabel||'রক্ত সরবরাহ',B.TERR[k]);paint();highlight(B.TERR[k].k)}
  if(b.dataset.cut)setCut(b.dataset.cut);
+ if(b.dataset.mv)mvSet(b.dataset.mv);
+ if(b.id==='mvPlay'){mvPlay=!mvPlay;b.textContent=mvPlay?'❚❚ থামান':'▶ চালান';if(mvPlay)mvT0=performance.now()-Math.acos(1-2*mvF)/(2*Math.PI)*4200}
  if(b.dataset.str)showStr(b.dataset.str);
  if(b.dataset.opt)answer(b);
  if(b.id==='nextQ')newQ();
@@ -597,6 +615,7 @@ function size(){const W=view.clientWidth,H=view.clientHeight;renderer.setSize(W,
 const ro=new ResizeObserver(size);ro.observe(view);
 function tick(now){
  if(GROW.length){const T=(now-growT0)/1000;for(const g of GROW){if(!g.visible)continue;const d=g.userData.grow,f=reduce?1:Math.min(1,(T%(d+2.5))/d),n=g.geometry.index.count;g.geometry.setDrawRange(0,Math.floor(n*f/6)*6);if(f<1||T%(d+2.5)<d+.1)dirty=true}}
+ if(mvK&&mvPlay&&(B.modes[mode]||{}).move&&!reduce){const T=(now-mvT0)/4200;mvApply((1-Math.cos(2*Math.PI*T))/2)}
  if(anim){let k=Math.min(1,(now-anim.s)/700);k=k<.5?2*k*k:1-((-2*k+2)**2)/2;cam.position.lerpVectors(anim.p0,anim.p1,k);ctl.target.lerpVectors(anim.t0,anim.t1,k);if(k>=1)anim=null;dirty=occDirty=true;lastMove=now}
  ctl.update();
  if(rotAnim){let k=reduce?1:Math.min(1,(now-rotAnim.s)/900);rotAnim.g.quaternion.slerpQuaternions(rotAnim.q0,rotAnim.q1,k<.5?2*k*k:1-((-2*k+2)**2)/2);dirty=true;if(k>=1)rotAnim=null}

@@ -42,7 +42,7 @@ const REG={
  29:{c:'#a8dadc',k:'la',t:'Coccygeus',b:'coccygeus',w:'Ischial spine-এর pelvic পৃষ্ঠ',d:`সাথে levator ani-র পেছনের fibre। এর পাশে ureter-এর pelvic অংশ। ${DT('১৩৫')}`},
  8:{c:'#8fd3d6',lm:1,t:'জোড়ার তল',b:'Articular surface',w:'Lunate surface, auricular surface, symphysial surface',d:'Hip joint, sacro-iliac joint আর pubic symphysis।'}
 };
-const MUS_REG={gmax:1,gmed:2,gmin:3,tfl:4,sart:5,rf:6,abd:8,ql:10,ld:11,es:12,iliacus:13,pir:14,oi:15,oe:16,gem:17,qf:19,ham:20,am:22,al:23,ab:24,gr:25,pect:26,ra:27,la:28};
+const MUS_REG={gmax:1,gmed:2,gmin:3,tfl:4,sart:5,rf:6,abd:7,ql:10,ld:11,es:12,iliacus:13,pir:14,oi:15,oe:16,gem:17,qf:19,ham:20,am:22,al:23,ab:24,gr:25,pect:26,ra:27,la:28};
 const STR={
  supGlutN:{t:'Superior gluteal nerve',b:'superior gluteal nerve',d:`Greater sciatic foramen দিয়ে piriformis-এর উপরে বেরোয়; gluteus medius, minimus আর TFL-কে nerve দেয়। ${DT('১৩২, ১৩৮')}`,l:[SCH]},
  supGlutA:{t:'Superior gluteal artery',b:'superior gluteal artery',d:`Nerve-এর সাথে piriformis-এর উপরে। ${DT('১৩২')}`,l:[SCH]},
@@ -114,6 +114,6 @@ const B={
  sideView:[-1,0,.0001],sideDist:520,sideHint:'Acetabulum কোন দিকে আর obturator foramen কোথায় দেখুন।'
 };
 B.lmInfo=id=>{const o=LMS[id];return {inf:o,lab:o.t,kind:'lm',type:o.type,quiz:true,quizName:o.t,show:o.show}};
-/*JOINTS*/B.JOINTS={"hip":{"t":"Hip joint","ty":"Synovial · ball-and-socket (poly-axial)","d":"femur-এর head (গোলকের ২/৩) acetabulum-এর socket-এ; কিনারায় acetabular labrum। Shoulder joint-এর চেয়ে বেশি stable, বিনিময়ে circumduction-এর নড়াচড়া কিছু কম। Datta, পৃ. ১৩৮"},"si":{"t":"Sacro-iliac joint","ty":"Synovial · plane","d":"ilium-এর auricular surface আর sacrum-এর lateral mass। শরীরের ভার trunk থেকে lower limb-এ এখান দিয়ে যায়, তাই নড়াচড়া কমিয়ে stability বাড়ানো: শক্ত ligament (interosseous sacro-iliac সবচেয়ে শক্তগুলোর একটি)। Datta, পৃ. ১৩৪"},"symph":{"t":"Pubic symphysis","ty":"Secondary cartilaginous","d":"দুই pubis-এর symphysial surface (hyaline cartilage) মাঝে fibro-cartilaginous interpubic disc। femur-এর head-এর ভেতরমুখী ধাক্কা শোষণ করে (shock-absorber)। Datta, পৃ. ১৩৭"}};/*/JOINTS*/
+/*JOINTS*/B.JOINTS={"hip":{"t":"Hip joint","ty":"Synovial · multi-axial ball-and-socket","d":"femur-এর head (গোলকের ২/৩) acetabulum-এর socket-এ; কিনারায় acetabular labrum। Shoulder joint-এর চেয়ে বেশি stable, বিনিময়ে circumduction-এর নড়াচড়া কিছু কম। Datta, পৃ. ১৩৮; joint-এর পুরো বিবরণ Datta, পৃ. ২২৫–২৩২"},"si":{"t":"Sacro-iliac joint","ty":"Synovial · plane","d":"ilium-এর auricular surface আর sacrum-এর lateral mass। শরীরের ভার trunk থেকে lower limb-এ এখান দিয়ে যায়, তাই নড়াচড়া কমিয়ে stability বাড়ানো: শক্ত ligament (interosseous sacro-iliac সবচেয়ে শক্তগুলোর একটি)। Datta, পৃ. ১৩৪"},"symph":{"t":"Pubic symphysis","ty":"Secondary cartilaginous","d":"দুই pubis-এর symphysial surface (hyaline cartilage) মাঝে fibro-cartilaginous interpubic disc। femur-এর head-এর ভেতরমুখী ধাক্কা শোষণ করে (shock-absorber)। Datta, পৃ. ১৩৭"}};/*/JOINTS*/
 window.BONE=B;
 }

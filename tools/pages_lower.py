@@ -450,6 +450,106 @@ def foot():
          credit=credit(REF + ', পৃ. ১৫১–১৫৬, ২৪৬–২৪৯।', MESHNOTE + ' Tendo calcaneus আর long plantar ligament স্ক্যান থেকে।'))
 
 
+REFJ = 'A.K. Datta, <i>Essentials of Human Anatomy</i> (Superior &amp; Inferior Extremities), Joints of the Lower Limb'
+
+
+def hipjoint():
+    s = sec('s-gen', """  <h2>Hip joint: সাধারণ কথা</h2>
+  <ul>
+   <li><b>ধরন:</b> multi-axial ball-and-socket synovial joint।</li>
+   <li><b>Ball:</b> femur-এর head: গোলকের প্রায় ২/৩, উপরের তল একটু চ্যাপ্টা; fovea বাদে পুরোটা hyaline cartilage-এ ঢাকা (মাঝে পুরু, কিনারায় পাতলা; neck-এর সামনেও একটু)।</li>
+   <li><b>Neck:</b> উপরে, ভেতরে আর একটু সামনে; neck-shaft কোণ প্রাপ্তবয়স্কে প্রায় ১২৫°, শিশুতে প্রায় ১৬০°; সামনে হেলানো ১২°–১৫° (নবজাতকে ৩৫°)। এই কোণ নড়াচড়ার পরিসর ঠিক করে।</li>
+   <li><b>Socket:</b> acetabulum; ilium, ischium আর pubis Y-আকার triradiate cartilage-এ মেলে (১২ বছরের পরে ossify শুরু, ২০ বছরে শেষ)।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ২২৫–২২৬</p>""", """  <h2>Acetabulum</h2>
+  <ul>
+   <li>নিচে notch বাদে চারদিকে কিনারা (margin); কিনারায় labrum, notch-এ transverse ligament আর ligament of head-এর গোড়া।</li>
+   <li>Notch আর transverse ligament-এর মাঝের ফাঁক দিয়ে obturator আর medial circumflex femoral-এর acetabular শাখা।</li>
+   <li><b>Lunate surface:</b> ঘোড়ার নালের মতো articular অংশ, সামনে-পেছনে-উপরে; সবচেয়ে পুরু postero-superior অংশ দাঁড়ালে তাকের মতো ভার নেয় (গর্ভের ২য় মাসে তৈরি; না হলে congenital dislocation, মেয়েদের বেশি)।</li>
+   <li><b>Acetabular fossa:</b> non-articular মেঝে, Haversian fat-এ ভরা; fat synovial membrane-এ ঢাকা: intra-capsular কিন্তু extra-synovial; দেহের তাপে প্রায় তরল, ফাঁক বাড়লে vacuum ভরে।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ২২৬</p>""")
+    s += sec('s-lig', """  <h2>Ligament</h2>
+  <ol>
+   <li><b>Capsular ligament</b> ও synovial membrane</li>
+   <li><b>Acetabular labrum</b> ও transverse acetabular ligament</li>
+   <li><b>Ligament of head of femur</b> (ligamentum teres)</li>
+   <li><b>Ilio-femoral, pubo-femoral, ischio-femoral</b></li>
+  </ol>
+  <table class="cmp"><thead><tr><th>Ligament</th><th>উপরে</th><th>নিচে / বিশেষ কথা</th></tr></thead><tbody>
+   <tr><td>Ilio-femoral (Bigelow, উল্টো Y)</td><td>AIIS (stem)</td><td>Lateral band: intertrochanteric line-এর উপরের tubercle; medial band (খাড়া): line-এর নিচের অংশ; মাঝে পাতলা intermediate stratum। Hyper-extension ঠেকায়।</td></tr>
+   <tr><td>Pubo-femoral</td><td>Ilio-pubic eminence, obturator crest</td><td>Capsule-এর নিচ-ভেতরে; medial band-এর নিচে মেশে।</td></tr>
+   <tr><td>Ischio-femoral</td><td>Acetabular margin-এর কাছে ischium</td><td>প্যাঁচিয়ে উপরে-বাইরে neck-এর পেছনে; কিছু fibre zona orbicularis-এ।</td></tr>
+   <tr><td>Ligament of head</td><td>Notch-এর দুই প্রান্ত, transverse ligament</td><td>Fovea; stability দেয় না, head-এ নালী নেয়। আধা-ভাঁজ adduction-এ টানটান।</td></tr>
+  </tbody></table>
+  <p class="ref">Datta, পৃ. ২২৬–২২৮</p>""", """  <h2>Capsule আর synovial membrane</h2>
+  <ul>
+   <li><b>উপরে:</b> acetabular margin-এর কাছে, labrum-এর ৫–৬ মিমি ওপরে।</li>
+   <li><b>নিচে, সামনে:</b> intertrochanteric line, neck পুরো ঢাকা। <b>পেছনে:</b> trochanteric crest-এর প্রায় ১ সেমি ভেতরে কলারের মতো; neck-এর ভেতরের অংশটুকুই ঢাকা।</li>
+   <li><b>Retinacular fibre:</b> intertrochanteric line থেকে neck ধরে উপরে, synovial membrane-এর নিচে; neck আর head-এর নালী বয়ে নেয়। Intra-capsular fracture-এ নালী ছিঁড়ে non-union।</li>
+   <li><b>Zona orbicularis:</b> গভীর গোল fibre, neck-এ বালিঘড়ির কোমর।</li>
+   <li><b>দুর্বল অংশ:</b> infero-medial; hyper-abduction-এ এখানে ছিঁড়ে dislocation।</li>
+   <li><b>Synovial membrane:</b> capsule-এর ভেতর, labrum-এর দুই পৃষ্ঠ, intra-capsular neck; cartilage-এর কিনারায় থামে; পেছনে obturator externus-এর bursa, কখনো সামনে psoas bursa।</li>
+  </ul>
+  <p class="note">"section" মোডে neck-এর অক্ষ বরাবর কেটে স্তরগুলো দেখুন।</p>
+  <p class="ref">Datta, পৃ. ২২৬–২২৭</p>""")
+    s += sec('s-move', """  <h2>নড়াচড়া</h2>
+  <table class="cmp"><thead><tr><th>নড়াচড়া</th><th>অক্ষ</th><th>Muscle</th><th>কিসে থামে</th></tr></thead><tbody>
+   <tr><td>Flexion</td><td>Neck-এর অক্ষ (প্রায় আড়াআড়ি), head-এর কেন্দ্র</td><td>Ilio-psoas (প্রধান); pectineus-এর বাইরের অংশ, rectus femoris, sartorius; শুরুতে adductor longus</td><td>হাঁটু সোজায় hamstrings, প্রায় ৯০°; হাঁটু ভাঁজে প্রায় ১২০°</td></tr>
+   <tr><td>Extension</td><td>একই</td><td>Gluteus maximus (বাধার বিরুদ্ধে), hamstrings (দাঁড়ানো, হাঁটা)</td><td>Ilio-femoral ligament; সোজার পরে ১০°–২০°; close-packed</td></tr>
+   <tr><td>Abduction</td><td>সামনে-পেছনে, head-এর কেন্দ্র</td><td>Gluteus medius ও minimus-এর সামনের অংশ, TFL, sartorius</td><td>Coxa vara-য় trochanter ilium-এ ঠেকে আগে</td></tr>
+   <tr><td>Adduction</td><td>একই</td><td>Adductor longus, brevis, magnus (ischium-বিহীন), pectineus-এর ভেতরের অংশ, gracilis</td><td>উল্টো thigh, lateral band, ligamentum teres</td></tr>
+   <tr><td>Medial rotation</td><td>খাড়া: head-এর কেন্দ্র → lateral condyle</td><td>Gluteus medius ও minimus-এর সামনের fibre, TFL; পা মাটিতে psoas</td><td></td></tr>
+   <tr><td>Lateral rotation</td><td>একই</td><td>Gluteus maximus, piriformis, obturator internus ও externus, gemelli, quadratus femoris</td><td></td></tr>
+  </tbody></table>
+  <p class="note">"নড়াচড়া" মোডে femur নিজে ঘোরে; যে muscle কাজ করে তাদের হাড়ের attachment রঙিন হয়। Slider দিয়ে নিজে ঘোরান।</p>
+  <p class="ref">Datta, পৃ. ২২৮–২২৯</p>""", """  <h2>সম্পর্ক, রক্ত আর nerve</h2>
+  <ul>
+   <li><b>সামনে:</b> pectineus (বাইরের অংশ), psoas major, iliacus, rectus femoris-এর straight head; femoral nerve (psoas-iliacus খাঁজে), femoral artery (psoas tendon-এর সামনে), femoral vein (pectineus-এর সামনে)।</li>
+   <li><b>পেছনে:</b> piriformis, obturator externus ও internus, gemelli, quadratus femoris, gluteus maximus; piriformis-এর উপরে superior gluteal vessels ও nerve, নিচে sciatic, posterior femoral cutaneous, nerve to quadratus femoris, inferior gluteal।</li>
+   <li><b>উপরে:</b> rectus femoris-এর reflected head, gluteus minimus। <b>নিচে:</b> pectineus, obturator externus।</li>
+   <li><b>Artery:</b> medial ও lateral circumflex femoral, obturator, superior ও inferior gluteal। Head-এ: medial epiphyseal (ligamentum teres দিয়ে), lateral epiphyseal (retinacular, প্রধান), metaphyseal (নিচ-ভেতরের retinacular)।</li>
+   <li><b>Nerve:</b> femoral (nerve to rectus femoris), obturator (anterior division), accessory obturator (থাকলে), nerve to quadratus femoris, কখনো sciatic, superior gluteal। Segment L2–L5।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ২২৯–২৩১</p>""")
+    s += sec('s-app', """  <h2>Applied anatomy</h2>
+  <ul>
+   <li><b>Ossification:</b> head-এর secondary centre প্রথম বছরে; neck diaphysis-এর অংশ, primary centre গর্ভের ৭ম সপ্তাহে। Epiphyseal cartilage প্রথমে আনুভূমিক, পরে নিচে-ভেতরে হেলে; diaphysis-এর spur তাকের মতো epiphysis ধরে; spur দেরিতে হলে neck বেঁকে coxa vara।</li>
+   <li><b>Perthes' disease:</b> শৈশবে head-এর avascular necrosis।</li>
+   <li><b>Coxa vara:</b> neck-shaft কোণ কম (Perthes, rickets, spur দেরিতে); gluteus medius দুর্বল কাজ করে, অসমর্থিত পাশে pelvis ঝুলে পড়ে, abduction কম।</li>
+   <li><b>Congenital dislocation:</b> মেয়েদের বেশি: pelvis-এর পাশের দেয়াল বেশি খাড়া, socket অগভীর, উপরের buttress দুর্বল; head ilium-এর gluteal পৃষ্ঠে সরে, coxa valga, adduction কম।</li>
+   <li><b>Tuberculosis:</b> প্রাথমিক কেন্দ্র প্রায়ই Babcock's triangle-এ (neck-এর নিচে, epiphyseal cartilage-এর কাছে)।</li>
+  </ul>
+  <p class="ref">Datta, পৃ. ২৩১</p>""", """  <h2>Neck-এর fracture আর রেখা</h2>
+  <ul>
+   <li><b>Subcapital fracture:</b> বয়স্কদের সামান্য আঘাতে; পুরো intra-capsular। Impacted হলে জোড়া লাগে। আলাদা হলে পা ছোট আর বাইরে ঘোরা (gluteus maximus ও lateral rotator)। Reduction: traction, তারপর বেশি abduction, তারপর জোরে medial rotation। তবু বয়স্কদের avascular necrosis-এ non-union।</li>
+   <li><b>Neck-এর বাইরের অংশের fracture:</b> বড়দের, trochanter-এ জোর আঘাতে; সহজে জোড়ে।</li>
+   <li><b>Nelaton's line:</b> ASIS → ischial tuberosity; greater trochanter-এর চূড়া দিয়ে যায়।</li>
+   <li><b>Bryant's line:</b> trochanter-এর চূড়া থেকে দুই ASIS-এর আনুভূমিক রেখা পর্যন্ত খাড়া দূরত্ব, প্রায় ৫ সেমি।</li>
+   <li><b>Shenton's line:</b> x-ray-এ obturator foramen-এর উপরের কিনারা থেকে neck-এর নিচের কিনারা পর্যন্ত একটানা বাঁক।</li>
+  </ul>
+  <p class="note">"ক্লিনিক্যাল রেখা" মোডে তিনটা রেখাই এই স্ক্যানের হাড়ে টানা।</p>
+  <p class="ref">Datta, পৃ. ২৩১–২৩২</p>""")
+    s += sec('s-viva', '<h2>ভাইভায় যা জিজ্ঞেস করে</h2>\n' + viva([
+        ('Hip joint কোন ধরনের?', 'Multi-axial ball-and-socket synovial joint। (পৃ. ২২৫)'),
+        ('Hip joint-এর সবচেয়ে শক্ত ligament কোনটা, কাজ কী?', 'Ilio-femoral (Bigelow, উল্টো Y); দাঁড়ালে pelvis পেছনে হেলে যাওয়া আর hyper-extension ঠেকায়। (পৃ. ২২৮)'),
+        ('Capsule-এর দুর্বল অংশ কোথায়?', 'Infero-medial; hyper-abduction-এ ছিঁড়ে dislocation। (পৃ. ২২৬)'),
+        ('Ligamentum teres-এর কাজ কী?', 'Stability দেয় না; head-এ নালী (medial epiphyseal artery) নেয়। (পৃ. ২২৮)'),
+        ('Femur-এর head-এর রক্ত কোথা থেকে?', 'Obturator-এর acetabular শাখা (ligamentum teres দিয়ে), medial circumflex femoral-এর retinacular শাখা (lateral epiphyseal, প্রধান), আর নিচ-ভেতরের retinacular (metaphyseal)। (পৃ. ২৩০)'),
+        ('Subcapital fracture-এ non-union কেন?', 'Retinacular নালী ছিঁড়ে head-এর avascular necrosis। (পৃ. ২২৬, ২৩১)'),
+        ('Close-packed position কোনটা?', 'Extension: সব ligament টানটান, head socket-এ পুরো মিলে বসে। (পৃ. ২২৯)'),
+        ("Nelaton's line কী?", 'ASIS থেকে ischial tuberosity; স্বাভাবিকে greater trochanter-এর চূড়া দিয়ে যায়। (পৃ. ২৩১)'),
+        ('Hip-এর নড়াচড়া কোন segment নিয়ন্ত্রণ করে?', 'L2–L5; L2, L3 flexion, adduction, medial rotation; L4, L5 extension, abduction, lateral rotation। (পৃ. ২৩১)'),
+    ]))
+    page(os.path.join(ROOT, 'hipjoint', 'index.html'), 'Hip joint 3D অ্যাটলাস', 'Hip joint <span style="font-weight:500;opacity:.8">· ball-and-socket</span>',
+         'আসল মানুষের স্ক্যান থেকে নেওয়া ডান hip bone আর femur, সাথে capsule, ligament, labrum, রক্তনালী আর nerve। Femur নিজে নড়িয়ে দেখুন কোন muscle কাজ করে। লেখা A.K. Datta অনুযায়ী।',
+         ['parts', 'lig', 'inside', 'cut', 'move', 'rel', 'blood', 'nerve', 'applied', 'quiz'], ['ant', 'post', 'lat', 'med', 'sup', 'inf', 'acet'],
+         ['cap', 'caplig', 'lab', 'lig', 'fat', 'syn', 'cart', 'muscle', 'nerve', 'artery', 'vein', 'vert'],
+         [('s-gen', 'সাধারণ'), ('s-lig', 'Ligament'), ('s-move', 'নড়াচড়া'), ('s-app', 'Applied'), ('s-viva', 'ভাইভা'), ('s-credit', 'সূত্র')], s,
+         start='lig', mode_names={'parts': 'হাড়'},
+         credit=credit(REFJ + ', পৃ. ২২৫–২৩২।', 'হাড়, muscle, aorta আর iliac নালী স্ক্যান থেকে। Cartilage, labrum, capsule, ligament, synovial membrane, fat আর thigh-এর নালী ও nerve স্কিম্যাটিক: মাপা হাড়ের বিন্দু থেকে বইয়ের বর্ণনামতো বসানো।'))
+
+
 if __name__ == '__main__':
     for nm in sys.argv[1:] or ['hipbone']:
         globals()[nm]()
